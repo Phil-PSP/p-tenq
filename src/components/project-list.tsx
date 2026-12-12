@@ -32,7 +32,7 @@ export function ProjectList({items,locale,query,category,stage,path,technology,o
         {(query||category||stage||technology||order)&&<Link href={localized(locale,path)}>{t.reset}</Link>}</div>
     </form>
     <p className="notice" role="status">{filtered.length} {filtered.length===1?"project":"projects"}</p>
-    {filtered.length?<div className="entry-grid">{shown.map(entry=><EntryCard key={entry.id} entry={entry} locale={locale} art/>)}</div>:
+    {filtered.length?<div className="entry-grid">{shown.map(entry=><EntryCard key={entry.id} entry={entry} locale={locale}/>)}</div>:
       <p className="empty">No projects match these filters.</p>}
     {pages>1&&<nav className="actions" aria-label="Project pagination">
       {current>1&&<Button asChild><Link href={pageHref(current-1)}>Previous page</Link></Button>}

@@ -18,6 +18,7 @@ import { sectionCopy } from "@/i18n/sections";
 import { localized } from "@/i18n/routing";
 import { detailSections,locales,sections,type Section,type Locale,type Entry } from "@/lib/content/model";
 import { entries,findEntry,searchPublished } from "@/lib/content/repository";
+import { editorialPhoto } from "@/lib/content/editorial-photo";
 import { contactEnabled,localDrafts,siteUrl } from "@/lib/config";
 import { searchSchema } from "@/lib/forms";
 import { publicClient } from "@/lib/supabase/server";
@@ -41,16 +42,19 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
     section==="search"?t.search:section==="resume"?t.resume:section==="services"?t.services:undefined;
   const title=seo?.title||dynamic?.title||localizedTitle||sectionMeta?.[0]||"P-Tenq — Qhophi Etornam";
   const description=seo?.summary||dynamic?.summary||sectionMeta?.[2]||t.intro;
+  const socialImage=dynamic?.media_url?{url:dynamic.media_url,alt:dynamic.media_alt}:
+    !section?{url:editorialPhoto.src,alt:t.editorialPhotoAlt}:undefined;
   return {title,description,alternates:{canonical:localized(locale,path),
     languages:Object.fromEntries(locales.map(language=>[language,localized(language,path)]))},
-    openGraph:{title,description,url:localized(locale,path),siteName:"P-Tenq",type:section==="journal"&&slug?"article":"website",locale},
-    twitter:{card:"summary_large_image",title,description,images:["/editorial/circuit.jpg"]},
+    openGraph:{title,description,url:localized(locale,path),siteName:"P-Tenq",type:section==="journal"&&slug?"article":"website",locale,
+      images:socialImage?[socialImage]:undefined},
+    twitter:{card:socialImage?"summary_large_image":"summary",title,description,images:socialImage?[socialImage]:undefined},
     robots:localDrafts||section==="search"?{index:false,follow:false}:undefined};
 }
 
-function EntryList({items,locale,detail=false}:{items:Entry[];locale:Locale;detail?:boolean}) {
+function EntryList({items,locale}:{items:Entry[];locale:Locale}) {
   if(!items.length) return <p className="empty">{messages[locale].empty}</p>;
-  return <div className="entry-grid">{items.map(item=><EntryCard key={item.id} entry={item} locale={locale} art={detail}/>)}</div>;
+  return <div className="entry-grid">{items.map(item=><EntryCard key={item.id} entry={item} locale={locale}/>)}</div>;
 }
 
 function Fallback({locale,items}:{locale:Locale;items:Entry[]}){

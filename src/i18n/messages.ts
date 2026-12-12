@@ -8,7 +8,8 @@ export const messages = {
     fallback:"This content is available in English.", empty:"No published entries yet.", inquiry:"Get in touch",
     footer:"Built with purpose. Driven by innovation.", top:"Back to top", filter:"Search entries", categories:"All categories", reset:"Clear filters",
     privacy:"Privacy", terms:"Terms", assistant:"Portfolio assistant", story:"The person behind P-Tenq",
-    projectNote:"Concept artwork", searchPlaceholder:"Try a project, skill or topic", unavailable:"This feature is currently unavailable." },
+    editorialPhotoAlt:"Close-up of a computer motherboard lit in blue",editorialPhotoCredit:"Cropped photo by",
+    searchPlaceholder:"Try a project, skill or topic", unavailable:"This feature is currently unavailable." },
   fr:{home:"Accueil",about:"À propos",work:"Projets",explore:"Explorer",services:"Services",resume:"CV",contact:"Contact",
     search:"Rechercher",theme:"Apparence",recruiter:"Mode recruteur",menu:"Ouvrir le menu",close:"Fermer",skip:"Aller au contenu",
     workCta:"Découvrir mes projets",aboutCta:"Mon parcours",greeting:"Bonjour, je suis",region:"Basé au Ghana",fields:"Logiciels · Systèmes · Innovation",
@@ -18,7 +19,8 @@ export const messages = {
     fallback:"Ce contenu est disponible en anglais.",empty:"Aucun contenu publié pour le moment.",inquiry:"Me contacter",
     footer:"Conçu avec soin. Guidé par l’innovation.",top:"Retour en haut",filter:"Filtrer les résultats",categories:"Toutes les catégories",reset:"Effacer les filtres",
     privacy:"Confidentialité",terms:"Conditions",assistant:"Assistant du portfolio",story:"La personne derrière P-Tenq",
-    projectNote:"Illustration conceptuelle",searchPlaceholder:"Un projet, une compétence ou un sujet",unavailable:"Cette fonctionnalité est actuellement indisponible."},
+    editorialPhotoAlt:"Gros plan d’une carte mère éclairée en bleu",editorialPhotoCredit:"Photo recadrée de",
+    searchPlaceholder:"Un projet, une compétence ou un sujet",unavailable:"Cette fonctionnalité est actuellement indisponible."},
   de:{home:"Start",about:"Über mich",work:"Projekte",explore:"Entdecken",services:"Leistungen",resume:"Lebenslauf",contact:"Kontakt",
     search:"Suchen",theme:"Darstellung",recruiter:"Für Personalverantwortliche",menu:"Navigation öffnen",close:"Schließen",skip:"Zum Inhalt",
     workCta:"Meine Projekte entdecken",aboutCta:"Mein Werdegang",greeting:"Hallo, ich bin",region:"Ansässig in Ghana",fields:"Software · Systeme · Innovation",
@@ -28,5 +30,6 @@ export const messages = {
     fallback:"Diese Inhalte sind auf Englisch verfügbar.",empty:"Es wurden noch keine Inhalte veröffentlicht.",inquiry:"Kontakt aufnehmen",
     footer:"Mit Sorgfalt entwickelt. Von Innovation geleitet.",top:"Nach oben",filter:"Einträge filtern",categories:"Alle Kategorien",reset:"Filter zurücksetzen",
     privacy:"Datenschutz",terms:"Nutzungsbedingungen",assistant:"Portfolio-Assistent",story:"Der Mensch hinter P-Tenq",
-    projectNote:"Konzeptillustration",searchPlaceholder:"Ein Projekt, eine Fähigkeit oder ein Thema",unavailable:"Diese Funktion ist derzeit nicht verfügbar."}
+    editorialPhotoAlt:"Nahaufnahme einer blau beleuchteten Hauptplatine",editorialPhotoCredit:"Bildausschnitt von",
+    searchPlaceholder:"Ein Projekt, eine Fähigkeit oder ein Thema",unavailable:"Diese Funktion ist derzeit nicht verfügbar."}
 } as const;

@@ -82,7 +82,10 @@ dialog::backdrop {background:#000a}
 .hero-art {position:relative;min-height:min(36vw,470px);overflow:hidden;isolation:isolate;border-radius:15px;border:1px solid #304871;background:#0b1425;box-shadow:0 25px 65px #03060c42}
 .hero-art img {object-fit:cover}
 .hero-art::after {position:absolute;z-index:0;inset:0;content:"";pointer-events:none;box-shadow:inset 0 0 80px #02050fa0;background:linear-gradient(0deg,#050a14a8,transparent 24%)}
-.art-note {position:absolute;left:16px;bottom:14px;z-index:1;color:#dde9ff;font-size:10px}
+.art-note {position:absolute;left:16px;right:auto;max-width:calc(100% - 32px);bottom:14px;z-index:1;color:#dde9ff;background:#050810d9;
+  font-size:10px;padding:5px 8px;border-radius:5px}
+.art-note a {text-decoration:underline;text-underline-offset:2px}
+.art-note a:focus-visible {outline-color:#a7c3ff}
 .hero-corner {position:absolute;inset:11px;z-index:1;pointer-events:none;border:1px solid #9ebeff24;border-radius:8px}
 .expertise-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 23px}
 .expertise-strip>a {border-top:1px solid var(--line);border-right:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:23px 1fr;gap:10px 13px;align-items:center}
@@ -98,15 +101,8 @@ dialog::backdrop {background:#000a}
 .entry-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .entry-card {min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden;transition:border-color .2s}
 .entry-card:has(a:hover) {border-color:var(--blue)}
-.entry-art {height:190px;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(ellipse at 60% 44%,#234a9a,#101c35 80%);border-bottom:1px solid var(--line)}
-.entry-art-1 {background:radial-gradient(ellipse at 58% 44%,#204b67,#101f34 80%)}
-.entry-art-2 {background:radial-gradient(ellipse at 60% 44%,#403a78,#1a1d38 80%)}
-.entry-art-3 {background:radial-gradient(ellipse at 60% 44%,#20586a,#102733 80%)}
-.card-drawing {height:100%;width:100%;display:grid;place-items:center;isolation:isolate;color:#b9d8ff;
-  background-image:linear-gradient(#9cbcf414 1px,transparent 1px),linear-gradient(90deg,#9cbcf414 1px,transparent 1px);background-size:27px 27px}
-.card-drawing i {position:absolute;width:163px;height:163px;border:1px solid #a8cafd52;transform:rotate(45deg);border-radius:19px}
-.card-drawing i:nth-child(2) {width:113px;height:113px;background:#8aaffe14}
-.card-drawing svg {z-index:1;filter:drop-shadow(0 0 18px #66b0ff)}
+.entry-art {height:190px;overflow:hidden;position:relative;background:var(--raised);border-bottom:1px solid var(--line)}
+.entry-art img {object-fit:cover}
 .entry-info {display:block;padding:21px;min-width:0}
 .entry-info h3 {font-size:25px;line-height:1.16;display:flex;gap:10px;justify-content:space-between;align-items:center}
 .entry-info h3 svg {color:var(--blue);flex:none}

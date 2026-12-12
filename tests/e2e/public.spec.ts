@@ -5,7 +5,10 @@ test("homepage links, brand art, and responsive width",async({page})=>{
   await page.goto("/");
   await expect(page.getByRole("heading",{level:1})).toContainText("Engineering ideas");
   await expect(page.getByText("Local draft preview.")).toBeVisible();
-  await expect.poll(()=>page.locator(".hero-art img").evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const photo=page.getByRole("img",{name:"Close-up of a computer motherboard lit in blue"});
+  await expect(photo).toHaveAttribute("src",/motherboard\.webp/);
+  await expect.poll(()=>photo.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(page.getByRole("link",{name:"Nenad Stojković"})).toBeVisible();
   const fits=await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth);
   expect(fits).toBe(true);
   await page.getByRole("link",{name:"Explore my work"}).click();

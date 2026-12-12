@@ -24,7 +24,8 @@ try{
       await page.waitForFunction(()=>globalThis.previewMetrics.lcp>0,undefined,{timeout:3000}).catch(()=>{});
       const measurements=await page.evaluate(()=>{
         const navigation=performance.getEntriesByType("navigation")[0];
-        const image=performance.getEntriesByType("resource").find(entry=>entry.name.includes("circuit.jpg"));
+        const source=document.querySelector(".hero-art img")?.currentSrc;
+        const image=performance.getEntriesByName(source??"","resource")[0];
         const {lcp,shifts}=globalThis.previewMetrics;
         let cls=0,session=0,first=-Infinity,last=-Infinity;
         for(const [time,score] of shifts){

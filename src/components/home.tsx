@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Blocks, BookOpen, Code2, Cpu, FlaskConical, Github, MapPin, Network, Users } from "lucide-react";
 import { entries } from "@/lib/content/repository";
 import { type Locale } from "@/lib/content/model";
+import { editorialPhoto } from "@/lib/content/editorial-photo";
 import { messages } from "@/i18n/messages";
 import { localized } from "@/i18n/routing";
 import { sectionCopy } from "@/i18n/sections";
@@ -47,12 +48,13 @@ export async function Home({locale}:{locale:Locale}) {
           </div>
           <div className="hero-meta"><span className="hero-location"><MapPin size={14}/>{t.region}</span><a href="https://github.com/Phil-PSP"><Github size={14}/>GitHub<ArrowUpRight size={11}/></a></div>
         </div>
-        <div className="hero-art">
-          <Image src={portrait?.media_url??"/editorial/circuit.jpg"} alt={portrait?.media_alt??""}
+        <figure className="hero-art">
+          <Image src={portrait?.media_url??editorialPhoto.src} alt={portrait?portrait.media_alt??"":t.editorialPhotoAlt}
             fill sizes="(max-width:680px) 95vw, 48vw" preload/>
           <div className="hero-corner"/>
-          {!portrait&&<span className="art-note">{t.projectNote}</span>}
-        </div>
+          {!portrait&&<figcaption className="art-note">{t.editorialPhotoCredit} <a href={editorialPhoto.source}>{editorialPhoto.author}</a>
+            {" · "}<a href={editorialPhoto.license}>CC BY 2.0</a></figcaption>}
+        </figure>
       </div>
       <div className="site-width expertise-strip">{capabilities.map(([title,copy,Icon,path])=>
         <Link href={href(path)} key={path} lang={locale==="en"?undefined:"en"}><Icon size={20}/><strong>{title}</strong><span>{copy}</span></Link>)}</div>
@@ -60,7 +62,7 @@ export async function Home({locale}:{locale:Locale}) {
     <section className="site-width section-block" aria-labelledby="selected">
       <div className="section-top"><div><p className="eyebrow">{t.selected}</p><h2 id="selected">{sectionCopy(locale,"projects")[1]}</h2></div>
         <Button asChild><Link href={href("/projects")}>{t.projects}<ArrowUpRight size={16}/></Link></Button></div>
-      {featured.length?<Reveal className="entry-grid">{featured.map(project=><EntryCard key={project.id} entry={project} locale={locale} art/>)}</Reveal>:
+      {featured.length?<Reveal className="entry-grid">{featured.map(project=><EntryCard key={project.id} entry={project} locale={locale}/>)}</Reveal>:
         <p className="empty">{t.empty}</p>}
     </section>
     <section className="divider-top"><div className="site-width section-block">
