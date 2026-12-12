@@ -32,11 +32,22 @@ try{
           if(time-last>1000||time-first>5000){session=0;first=time;}
           session+=score;last=time;cls=Math.max(cls,session);
         }
+        const resources=performance.getEntriesByType("resource");
         return {ttfbMs:Math.round(navigation.responseStart),lcpMs:lcp?Math.round(lcp):null,cls,
-          heroBytes:image?.encodedBodySize,transferBytes:performance.getEntriesByType("resource").reduce((total,entry)=>total+entry.transferSize,0)};
+          heroBytes:image?.encodedBodySize,transferBytes:resources.reduce((total,entry)=>total+entry.transferSize,0),
+          jsBytes:resources.filter(entry=>new URL(entry.name).pathname.endsWith(".js")).reduce((total,entry)=>total+entry.encodedBodySize,0)};
       });
       samples.push(measurements);
-      if(index===0)await page.screenshot({path:`test-results/preview/${label}.png`});
+      if(index===0){
+        await page.screenshot({path:`test-results/preview/${label}.png`});
+        if(process.env.P_TENQ_CAPTURE_IMMERSIVE==="1"){
+          for(const route of ["os","playground","presentation"]){
+            const visit=await page.goto(new URL(route,url.endsWith("/")?url:url+"/").href,{waitUntil:"networkidle"});
+            if(!visit?.ok())throw new Error("Immersive screenshot route did not return HTTP 200: "+route);
+            await page.screenshot({path:`test-results/preview/${label}-${route}.png`});
+          }
+        }
+      }
       await context.close();
     }
     const median=Object.fromEntries(Object.keys(samples[0]).map(key=>{

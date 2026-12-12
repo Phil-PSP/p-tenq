@@ -38,6 +38,7 @@ beforeAll(async()=>{
       ('d0887b62-adf7-483a-9979-cd72ef54ca94','published-media','d0887b62-adf7-483a-9979-cd72ef54ca94.webp'),
       ('e0887b62-adf7-483a-9979-cd72ef54ca94','private-media','e0887b62-adf7-483a-9979-cd72ef54ca94.webp');
   `);
+  await db.exec(await readFile("supabase/migrations/202612120002_immersive.sql","utf8"));
 });
 afterAll(async()=>db.close());
 
@@ -75,5 +76,45 @@ it("stores aggregate events and enforces daily AI reservation limits",async()=>{
     const reserve=()=>db.query("select reserve_ai(2,0.06,0.04)");
     expect((await reserve()).rows).toEqual([{reserve_ai:true}]);
     expect((await reserve()).rows).toEqual([{reserve_ai:false}]);
+  }finally{await db.exec("reset role");}
+});
+
+it("protects guestbook moderation and subscriber details with RLS and MFA",async()=>{
+  await db.exec(`insert into guestbook_entries(display_name,message) values ('Visitor','A public guestbook message');
+    insert into feature_flags values ('desktop_os',true,now());
+    set role anon;`);
+  try{
+    expect((await db.query("select display_name from guestbook_entries")).rows).toEqual([]);
+    expect((await db.query("select enabled from feature_flags where feature_key='desktop_os'")).rows).toEqual([{enabled:true}]);
+    await expect(db.query("select email from newsletter_subscribers")).rejects.toThrow(/permission denied/);
+  }finally{await db.exec("reset role");}
+  await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub','${user}',false);
+    select set_config('request.jwt.claims','{"aal":"aal1"}',false);`);
+  try{
+    expect((await db.query("update feature_flags set enabled=false where feature_key='desktop_os' returning enabled")).rows).toEqual([]);
+    await db.exec(`select set_config('request.jwt.claims','{"aal":"aal2"}',false);`);
+    await db.query("update guestbook_entries set moderation_status='approved',approved_at=now() where display_name='Visitor'");
+    expect((await db.query("update feature_flags set enabled=false where feature_key='desktop_os' returning enabled")).rows).toEqual([{enabled:false}]);
+  }finally{await db.exec("reset role");}
+  await db.exec("set role anon");
+  try{expect((await db.query("select display_name from guestbook_entries")).rows).toEqual([{display_name:"Visitor"}]);}
+  finally{await db.exec("reset role");}
+});
+
+it("queues a confirmed newsletter subscriber and claims a delivery only once in an active lease",async()=>{
+  const challenge="a".repeat(64);
+  const campaign="aad87b62-adf7-483a-9979-cd72ef54ca94";
+  await db.exec("set role service_role");
+  try{
+    const {rows}=await db.query<{id:string}>("select request_newsletter('subscriber@example.test','engineering',$1) as id",[challenge]);
+    expect(rows[0].id).toBeTruthy();
+    await db.query("insert into newsletter_campaigns(id,subject,body,topic) values ($1,'Sample newsletter','A technical update for testing.','engineering')",[campaign]);
+    await db.query("update newsletter_subscribers set status='subscribed',confirmed_at=now(),challenge_hash=null where id=$1",[rows[0].id]);
+    await db.query("select start_newsletter($1)",[campaign]);
+    expect((await db.query("select email from claim_newsletter($1)",[campaign])).rows).toEqual([{email:"subscriber@example.test"}]);
+    expect((await db.query("select email from claim_newsletter($1)",[campaign])).rows).toEqual([]);
+    await db.query("update newsletter_deliveries set status='sent',delivered_at=now() where campaign_id=$1",[campaign]);
+    await db.query("select finish_newsletter($1)",[campaign]);
+    expect((await db.query("select status from newsletter_campaigns where id=$1",[campaign])).rows).toEqual([{status:"sent"}]);
   }finally{await db.exec("reset role");}
 });

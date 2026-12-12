@@ -18,6 +18,8 @@ P-Tenq uses the Next.js App Router with TypeScript, Tailwind CSS, local fonts an
 
 The public API serves health, contact, search, chat, approved media, resume and resource downloads, and aggregate analytics events. Admin endpoints handle publication, media upload and preview, GitHub sync, published index diagnostics, and approved export. Cron and Auth callbacks have dedicated handlers in the API router.
 
+See [the immersive route guide](IMMERSIVE_EXPERIENCE.md) for the additional public and administrator workflows in 3.0.
+
 ## Persistence and publication
 
 The migration uses one typed, localized `content_entries` editorial table with a kind, slug and locale key. Media, contacts, administrator membership, resume versions, GitHub metadata, audits, revisions and day-level metrics use dedicated tables. Database types are maintained alongside the migration. A generated full-text vector and partial GIN index reflect publication and withdrawal automatically. The public repository tags cached published collections for invalidation and independently filters verified published rows. The database repeats the filter in RLS.

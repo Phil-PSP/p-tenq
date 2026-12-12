@@ -1,11 +1,7 @@
 import Markdown from "react-markdown";
-import { Children,isValidElement,type ReactNode } from "react";
 import { CopyCode } from "./copy-code";
-
-function plain(children:ReactNode):string{
-  return Children.toArray(children).map(child=>typeof child==="string"||typeof child==="number"?String(child):
-    isValidElement<{children?:ReactNode}>(child)?plain(child.props.children):"").join("");
-}
+import rehypeHighlight from "rehype-highlight";
+import {ReadingControls} from "./immersive/reading-controls";
 const anchor=(position:number|undefined)=>"section-"+(position??0);
 function extractHeadings(body:string){
   let fence="";
@@ -22,18 +18,18 @@ function extractHeadings(body:string){
   }
   return headings;
 }
-export function ArticleBody({body,toc=false,locale}:{body:string;toc?:boolean;locale:string}){
+export function ArticleBody({body,toc=false,locale,journal=false,slug=""}:{body:string;toc?:boolean;locale:string;journal?:boolean;slug?:string}){
   const headings=toc?extractHeadings(body):[];
-  return <div className="prose" lang={locale}>
-    {headings.length>1&&<nav className="notice" aria-label="Article contents"><strong>On this page</strong><ul>
+  return <>{journal&&<ReadingControls slug={slug}/>}<div className={headings.length>1?"article-grid":undefined} lang={locale}>
+    {headings.length>1&&<nav className="notice article-toc" aria-label="Article contents"><strong>On this page</strong><ul>
       {headings.map(({label,line})=><li key={line}><a href={"#"+anchor(line)}>{label}</a></li>)}</ul></nav>}
-    <Markdown disallowedElements={["img"]} components={{
+    <div className={journal?"prose journal-body":"prose"} id={journal?"journal-body":undefined}>
+    <Markdown disallowedElements={["img"]} rehypePlugins={[rehypeHighlight]} components={{
       h2:({node,children})=><h2 id={anchor(node?.position?.start.line)}>{children}</h2>,
       h3:({node,children})=><h3 id={anchor(node?.position?.start.line)}>{children}</h3>,
-      pre:({children})=><CopyCode>{children}</CopyCode>,
-      code:({className,children})=><code className={className} aria-label={className?.startsWith("language-")?"Code in "+className.slice(9):undefined}>{plain(children)}</code>
+      pre:({children})=><CopyCode>{children}</CopyCode>
     }}>{body}</Markdown>
-  </div>;
+  </div></div></>;
 }
 
 export function Highlight({value,query}:{value:string;query:string}){

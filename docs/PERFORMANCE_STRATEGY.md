@@ -1,0 +1,5 @@
+# Performance strategy
+
+The initial hero image stays a locally stored, optimized photograph. Use an approved owner portrait through the profile editor when ready. Load the decorative scene only after critical content. Use route boundaries for the desktop and dynamic imports for individual playground demonstrations. Server-render public content and use the existing published-content repository cache. Configuration changes invalidate the experience cache and affected routes. [Next.js lazy loading guide](https://nextjs.org/docs/app/guides/lazy-loading)
+
+Run the production build, start a local preview and run `node scripts/measure-preview.mjs`. The script captures desktop and mobile screenshots and reports TTFB, LCP, CLS, encoded image size and transfer size. Lighthouse and browser reports belong in the ignored workspace testing directories. Review the actual results in [progress](PROGRESS.md). Local lab measurements depend on the host and the configured preview. Use deployed field data for production INP and real-traffic performance.

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import {chatModes} from "@/lib/immersive/model";
 
 export const enquiryTypes = ["Employment Opportunity","Software Development Project","Website Development",
   "Technology Consultation","Business Collaboration","Technical Support","General Enquiry"] as const;
@@ -12,7 +13,8 @@ export const contactSchema = z.object({
   website:z.string().max(200)
 });
 export const searchSchema = z.string().trim().max(120);
-export const chatSchema = z.object({question:z.string().trim().min(2).max(500),locale:z.enum(["en","fr","de"])});
+export const chatSchema = z.object({question:z.string().trim().min(2).max(500),locale:z.enum(["en","fr","de"]),
+  mode:z.enum(chatModes).default("General Portfolio"),project:z.string().regex(/^[a-z0-9-]{1,90}$/).optional()});
 export const eventNames = ["page_view","project_view","case_study_view","article_view","resume_download",
   "contact_submission","github_link_click","demo_link_click","ai_request"] as const;
 export const eventSchema = z.object({event:z.enum(eventNames),path:z.string().max(160).regex(/^\/(?:[a-z0-9-]+\/?)*$/)});

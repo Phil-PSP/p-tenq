@@ -1,4 +1,4 @@
-# P-Tenq 2.0
+# P-Tenq 3.0
 
 P-Tenq is Qhophi Etornam’s professional portfolio, engineering journal and technology workspace.
 
@@ -21,3 +21,4 @@ Open http://localhost:3000. The unconfigured local preview includes editable dra
 - [Progress and verification](docs/PROGRESS.md)
 - [Architecture and route map](docs/ARCHITECTURE.md)
 - [Deployment, environment and administrator setup](docs/DEPLOYMENT.md)
+- [Immersive routes and authoring](docs/IMMERSIVE_EXPERIENCE.md)

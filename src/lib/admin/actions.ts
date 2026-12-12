@@ -8,6 +8,7 @@ import { requireAdmin } from "./auth";
 import { invalidatePublic,setPublication } from "./content";
 import { approveMedia,uploadMedia } from "./media";
 import { repoName,syncGithub } from "./github";
+import {readDiagram} from "@/lib/immersive/architecture";
 
 const text=(form:FormData,key:string)=>String(form.get(key)??"");
 const idSchema=z.uuid();
@@ -29,6 +30,12 @@ export async function saveContent(group:keyof typeof groups,id:string|null,form:
     sort_order:Number(text(form,"sort_order")),href:text(form,"href")||null,media_id:text(form,"media_id")||null,file_id:text(form,"file_id")||null,
     scheduled_at:date?new Date(stamp).toISOString():null});
   if(!entry.success)notice(path,entry.error.issues.map(issue=>issue.path.join(".")+": "+issue.message).slice(0,3).join(" · "));
+  if(group==="project-architecture"&&(!readDiagram(entry.data.body)||!["Proposed","Implemented"].includes(entry.data.stage))){
+    notice(path,"Architecture needs valid node and edge JSON and a Proposed or Implemented stage.");
+  }
+  if(group==="roadmap"&&!["Planned","In Progress","Completed","Paused"].includes(entry.data.stage)){
+    notice(path,"Use a Planned, In Progress, Completed or Paused stage.");
+  }
   if(entry.data.scheduled_at&&(!entry.data.verified||stamp<=Date.now()))notice(path,"Scheduling requires a verified draft and a future time.");
   if(id){
     if(!idSchema.safeParse(id).success) redirect(listing);

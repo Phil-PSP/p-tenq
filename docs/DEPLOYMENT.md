@@ -14,7 +14,7 @@ Open http://localhost:3000. The preview is marked as drafts when no Supabase con
 ## Supabase
 
 1. Prepare an isolated development project and a separate approved production project. Keep email signup disabled for this portfolio.
-2. Apply [the migration](../supabase/migrations/202612120001_portfolio.sql) through the Supabase CLI or SQL Editor. Verify RLS and storage access as an anonymous visitor, authenticated user and administrator.
+2. Apply [the portfolio migration](../supabase/migrations/202612120001_portfolio.sql) followed by [the additive immersive migration](../supabase/migrations/202612120002_immersive.sql) through the Supabase CLI or SQL Editor. On an existing instance, apply only pending migrations. Verify RLS and storage access as an anonymous visitor, authenticated user and administrator.
 3. Create the administrator account in Supabase Auth. Copy its UUID from the Auth user list and add membership using the SQL Editor. Do this through the project owner account with an approved user UUID.
 
    ```sql
@@ -45,6 +45,8 @@ Copy [.env.example](../.env.example) to `.env.local` locally. Configure Vercel e
 | `ANALYTICS_ENABLED`, `ANALYTICS_RETENTION_DAYS` | Enable aggregate counters and define retention from 7 to 365 days. Page analytics require visitor opt-in on the privacy page. |
 
 ## Release and rollback
+
+Configure optional booking, moderation, newsletter delivery and appearance in [the immersive settings guide](FEATURE_FLAGS.md).
 
 Run the CI checks, validate configuration with `npm run check:production`, then obtain approval to link or upload the project to Vercel. Automatic Git deployments are disabled in the project configuration. Choose the domain and hosting plan after the owner reviews eligibility and costs. Vercel cron is configured for 01:00 UTC daily. Approve a plan and change cadence if publication requires more precision. [Vercel Git configuration](https://vercel.com/docs/project-configuration/git-configuration)
 

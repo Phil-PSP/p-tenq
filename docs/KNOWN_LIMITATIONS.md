@@ -1,0 +1,7 @@
+# Known limitations and release blockers
+
+- Add approved portraits, project screenshots, gallery images, diagrams, qualifying documents, career dates and professional milestones through the existing verification workflow. The visual identity still uses the text wordmark pending approved logo assets. The current homepage photograph is the credited real image.
+- Booking hands visitors to the configured provider for timezone conversion, available appointments, confirmation and cancellation. Until a provider URL is configured, the route provides a contact link.
+- Live MFA sessions, remote database and Storage behavior, actual collaboration delivery, newsletter emails and assistant provider responses require configured integrations and a staging project. The local SQL tests use PGlite with Supabase-shaped authentication and storage schemas. The live migration has not been run against a production database.
+- Newsletters are sent in explicitly approved batches. The optional decorative cursor and advanced seasonal scheduling are outside this implementation. Gallery zoom and swipe are available, while before-and-after overlays require curated paired media. Language-specific source content requires published translations.
+- New immersive explanatory copy currently appears in English within the existing localized shell. Production field INP, real-traffic Lighthouse results and manual screen-reader acceptance remain deployment checks.

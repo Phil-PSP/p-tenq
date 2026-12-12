@@ -6,6 +6,8 @@ import "@fontsource-variable/geist";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "../globals.css";
+import "../immersive.css";
+import "../immersive-features.css";
 export const metadata:Metadata={title:"P-Tenq Command Centre",robots:{index:false,follow:false}};
 export default function AdminLayout({children}:{children:ReactNode}){
   return <html lang="en" suppressHydrationWarning><body><Providers>

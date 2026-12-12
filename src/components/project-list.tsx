@@ -4,6 +4,7 @@ import { EntryCard } from "./entry-card";
 import Link from "next/link";
 import { localized } from "@/i18n/routing";
 import { Button } from "./ui/button";
+import {ProjectComparison} from "./immersive/project-comparison";
 
 export function ProjectList({items,locale,query,category,stage,path,technology,order,page}:{items:Entry[];locale:Locale;query:string;category:string;stage:string;path:string;technology:string;order:string;page:number}) {
   const t=messages[locale];
@@ -39,5 +40,6 @@ export function ProjectList({items,locale,query,category,stage,path,technology,o
       <span>Page {current} of {pages}</span>
       {current<pages&&<Button asChild><Link href={pageHref(current+1)}>Next page</Link></Button>}
     </nav>}
+    <ProjectComparison locale={locale} items={items.map(({slug,title,category,stage,summary,tags})=>({slug,title,category,stage,summary,tags}))}/>
   </>;
 }

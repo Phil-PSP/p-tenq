@@ -38,7 +38,9 @@ export const groups = {
   leadership:"leadership", skills:"skills", certifications:"certifications", services:"services",
   labs:"labs", journal:"journal", gallery:"gallery", workspace:"workspace", now:"now", resources:"resources",
   translations:"translations", navigation:"navigation", seo:"seo", settings:"settings", philosophy:"philosophy",
-  "beyond-the-screen":"beyond-the-screen"
+  "beyond-the-screen":"beyond-the-screen", achievements:"achievements",roadmap:"roadmap",playground:"playground",
+  "project-architecture":"project-architecture","project-changelog":"project-changelog",
+  "business-card":"business-card",presentation:"presentation"
 } as const;
 
 export const safeUrl = z.string().max(2048).refine(value => {

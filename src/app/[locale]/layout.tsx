@@ -12,10 +12,15 @@ import { Assistant } from "@/components/assistant";
 import { Analytics } from "@/components/analytics";
 import { aiConfig, analyticsEnabled, localDrafts, siteUrl } from "@/lib/config";
 import { entries } from "@/lib/content/repository";
+import { experienceLinks } from "@/lib/immersive/model";
+import { experienceSettings } from "@/lib/immersive/settings";
+import { AmbientAudio } from "@/components/immersive/optional-effects";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "../globals.css";
+import "../immersive.css";
+import "../immersive-features.css";
 
 export const metadata:Metadata={
   metadataBase:new URL(siteUrl),title:{default:"P-Tenq — Qhophi Etornam",template:"%s · P-Tenq"},
@@ -29,15 +34,18 @@ export default async function LocaleLayout({children,params}:{children:ReactNode
   if(!hasLocale(routing.locales,locale)) notFound();
   setRequestLocale(locale);
   const t=messages[locale];
-  const nav=(await entries("navigation",locale)).filter(item=>item.href&&item.verified).slice(0,3)
+  const [items,{flags,appearance}]=await Promise.all([entries("navigation",locale),experienceSettings()]);
+  const nav=items.filter(item=>item.href&&item.verified).slice(0,3)
     .map(item=>({title:item.title,href:item.href!}));
-  return <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning><body><Providers>
+  const ambient=flags.ambient_audio&&/^\/editorial\/[a-z0-9-]+\.(mp3|ogg|m4a)$/i.test(process.env.P_TENQ_AMBIENT_AUDIO_PATH??"")?process.env.P_TENQ_AMBIENT_AUDIO_PATH:undefined;
+  return <html lang={locale} data-seasonal={flags.seasonal_effects} data-scroll-behavior="smooth" suppressHydrationWarning><body><Providers motion={appearance.motion}>
     <a className="skip" href="#main-content">{t.skip}</a>
-    <Navigation locale={locale} custom={nav}/>
+    <Navigation locale={locale} custom={nav} immersive={experienceLinks(flags)}/>
     {localDrafts&&<div className="preview-note">{t.preview}</div>}
     <main id="main-content" tabIndex={-1}>{children}</main>
     <Footer locale={locale}/>
-    <Assistant locale={locale} enabled={Boolean(aiConfig())}/>
+    {ambient&&<div className="site-width"><AmbientAudio src={ambient}/></div>}
+    <Assistant locale={locale} enabled={Boolean(aiConfig())} speech={flags.ai_speech}/>
     {analyticsEnabled&&<Analytics/>}
   </Providers></body></html>;
 }

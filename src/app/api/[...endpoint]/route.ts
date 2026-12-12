@@ -5,6 +5,7 @@ import { analytics,contact,publicMedia,resource,resume,search } from "@/lib/publ
 import { serviceClient,sessionClient } from "@/lib/supabase/server";
 import { invalidatePublic } from "@/lib/admin/content";
 import { siteUrl } from "@/lib/config";
+import { immersiveApi } from "@/lib/immersive/api";
 
 export const runtime="nodejs";
 export const maxDuration=30;
@@ -35,9 +36,13 @@ export async function GET(request:Request,context:Context){
       const days=Number.isInteger(requestedDays)?requestedDays:90;
       const {data,error}=await client.rpc("run_maintenance",{retention_days:days});
       if(error)return apiError("Publication maintenance failed.",503);
+      const {error:pruning}=await client.rpc("prune_experience");
+      if(pruning)return apiError("Community retention maintenance could not run.",503);
       if(data)invalidatePublic();
       return Response.json({published:data});
     }
+    const response=await immersiveApi(request,endpoint);
+    if(response)return response;
   }catch{return apiError("The request could not be completed.",503);}
   return apiError("Route not found.",404);
 }
@@ -50,6 +55,8 @@ export async function POST(request:Request,context:Context){
     if(path==="chat")return await chat(request);
     if(path==="analytics/event")return await analytics(request);
     if(endpoint[0]==="admin")return await adminApi(request,endpoint.slice(1));
+    const response=await immersiveApi(request,endpoint);
+    if(response)return response;
   }catch{return apiError("The request could not be completed.",503);}
   return apiError("Route not found.",404);
 }

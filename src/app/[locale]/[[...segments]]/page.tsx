@@ -13,6 +13,13 @@ import { ContactForm } from "@/components/contact-form";
 import { Gallery } from "@/components/gallery";
 import { PrintButton } from "@/components/print-button";
 import { ArticleBody,Highlight } from "@/components/article-body";
+import { ExperiencePage } from "@/components/immersive/experience-page";
+import { ArchitectureExplorer } from "@/components/immersive/architecture";
+import { CaseStudyFullscreen,ShareActions } from "@/components/immersive/professional";
+import { GitHubActivity } from "@/components/immersive/github-activity";
+import {experienceRoutes,type ExperienceRoute} from "@/lib/immersive/model";
+import {experiments,type Experiment} from "@/lib/immersive/playground";
+import {readDiagram} from "@/lib/immersive/architecture";
 import { messages } from "@/i18n/messages";
 import { sectionCopy } from "@/i18n/sections";
 import { localized } from "@/i18n/routing";
@@ -34,6 +41,12 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {locale,segments=[]}=await params;
   const [section,slug]=segments;
   const path=pathOf(segments);
+  if(section&&Object.hasOwn(experienceRoutes,section)){
+    const copy=experienceRoutes[section as ExperienceRoute];
+    const demo=section==="playground"&&slug&&Object.hasOwn(experiments,slug)?experiments[slug as Experiment]:null;
+    return {title:demo?demo[0]:copy[0],description:demo?demo[1]:copy[2],alternates:{canonical:localized(locale,path)},
+      robots:localDrafts||section==="newsletter"?{index:false,follow:false}:undefined};
+  }
   const seo=await findEntry("seo",segments.join("-")||"home",locale);
   const dynamic=slug&&detailSections.some(key=>key===section)?await findEntry(section as Entry["kind"],slug,locale):null;
   const sectionMeta=section&&Object.hasOwn(sections,section)?sectionCopy(locale,section as Section):null;
@@ -71,6 +84,7 @@ async function Recruiter({locale,recruiter}:{locale:Locale;recruiter:boolean}){
       {recruiter?<PrintButton/>:<Button asChild><Link href={localized(locale,"/recruiter")}>{messages[locale].recruiter}</Link></Button>}
       <Button asChild><Link href={localized(locale,"/contact")}>{messages[locale].contact}</Link></Button>
     </div>
+    {recruiter&&<ShareActions url={siteUrl+localized(locale,"/recruiter")} title="Recruiter overview · Qhophi Etornam"/>}
     {about[0]?.summary&&<div className="prose" lang={about[0].locale}><p>{about[0].summary}</p></div>}
     {lists.map((items,index)=><section key={index}><h2 className="subhead">{["Experience","Education","Leadership","Technical skills","Selected projects","Certifications"][index]}</h2>
       <Fallback locale={locale} items={items}/><EntryList items={items.slice(0,index>2?4:3)} locale={locale}/></section>)}
@@ -97,6 +111,7 @@ async function SectionContent({section,locale,query}:{section:Section;locale:Loc
   if (section==="privacy"||section==="terms") return <div className="prose">
     {section==="privacy"?<><p>Draft for owner review. If the enquiry form is enabled, submitted details are stored to respond to the request. The public form does not expose the inbox.</p>
     <p>When enabled, optional analytics aggregate approved events by day and page without storing raw IP addresses in analytics records. The AI assistant processes questions through the configured model provider.</p>
+    <p>Guestbook submissions are held for moderation. Approved posts display the submitted message and optional display name. The newsletter stores your email, consent and preferences, confirms the address by email, and provides an unsubscribe link.</p>
     <p>Contact P-Tenq through the enquiry page for privacy requests. Hosting and configured providers may process operational logs.</p></>:
     <><p>Draft for owner review. The portfolio describes professional work, technology interests and experiments. Project availability and development stage are stated on each approved project page.</p>
     <p>Third-party repositories and resources retain their own licenses. Follow their terms when reusing their content.</p></>}
@@ -104,9 +119,7 @@ async function SectionContent({section,locale,query}:{section:Section;locale:Loc
   if (section==="open-source") {
     const {data}=await publicClient()?.from("github_repositories").select("*").eq("approved",true).order("stars",{ascending:false}).limit(50)??{data:null};
     return <><Button asChild><a href="https://github.com/Phil-PSP">GitHub profile<ArrowUpRight size={16}/></a></Button>
-      <div className="section-block">{data?.length?<div className="entry-grid">{data.map(repo=><a className="admin-card" key={repo.name} href={repo.url}>
-        <h2>{repo.name}</h2><p>{repo.description}</p><p>{[repo.language,`${repo.stars} stars`,`${repo.forks} forks`].filter(Boolean).join(" · ")}</p>
-      </a>)}</div>:<p className="empty">No public repositories have been selected and synced.</p>}</div></>;
+      <div className="section-block">{data?.length?<GitHubActivity repos={data}/>:<p className="empty">No public repositories have been selected and synced.</p>}</div></>;
   }
   if (section==="journey"){
     const lists=await Promise.all((["education","experience","leadership"] as const).map(kind=>entries(kind,locale)));
@@ -134,21 +147,39 @@ async function SectionContent({section,locale,query}:{section:Section;locale:Loc
 async function Detail({section,slug,locale}:{section:typeof detailSections[number];slug:string;locale:Locale}) {
   const item=await findEntry(section,slug,locale);
   if(!item) notFound();
-  const related=(await entries(section,locale)).filter(entry=>entry.id!==item.id&&entry.status===item.status&&
+  const collection=await entries(section,locale);
+  const related=collection.filter(entry=>entry.id!==item.id&&entry.status===item.status&&
     (entry.category===item.category&&Boolean(entry.category)||entry.tags.some(tag=>item.tags.includes(tag)))).slice(0,3);
   const count=Math.max(1,Math.ceil(item.body.trim().split(/\s+/).length/225));
-  return <article className="site-width page">
+  const [diagramEntry,changelog]=section==="projects"?await Promise.all([findEntry("project-architecture",slug,locale),entries("project-changelog",locale)]):[null,[]];
+  const diagram=diagramEntry?.status==="published"&&diagramEntry.verified&&["Implemented","Proposed"].includes(diagramEntry.stage)?readDiagram(diagramEntry.body):null;
+  const releases=changelog.filter(entry=>entry.category===slug&&entry.status==="published"&&entry.verified);
+  const screenshots=section==="projects"?(await entries("gallery",locale)).filter(asset=>asset.status==="published"&&asset.verified&&asset.category===slug&&asset.media_url):[];
+  const articles=section==="journal"?collection.filter(article=>article.status==="published").sort((a,b)=>(b.published_at??"").localeCompare(a.published_at??"")):[];
+  const readingIndex=articles.findIndex(article=>article.id===item.id);
+  return <article id={section==="projects"?"case-study":undefined} className="site-width page">
     <Link className="button button-quiet" href={localized(locale,"/"+section)}><ArrowLeft size={16}/>{sectionCopy(locale,section)[0]}</Link>
     <header className="page-head">
       <p className="eyebrow">{item.category||sectionCopy(locale,section)[0]}{item.stage&&" · "+item.stage}</p>
       <h1>{item.title}</h1><p>{item.summary}</p>
       {section==="journal"&&<p>{item.published_at&&Intl.DateTimeFormat(locale,{dateStyle:"medium",timeZone:"UTC"}).format(new Date(item.published_at))} · {count} min read</p>}
     </header>
+    {section==="projects"&&<div className="actions" style={{marginBottom:16}}><CaseStudyFullscreen/></div>}
     <Fallback locale={locale} items={[item]}/>
-    {item.media_url&&<div className="hero-art" style={{marginBottom:23,maxWidth:800}}><Image src={item.media_url} alt={item.media_alt??""} fill sizes="(max-width:680px) 95vw, 760px"/></div>}
-    {item.body?<ArticleBody body={item.body} locale={item.locale} toc={section==="journal"}/>:<p className="empty">{messages[locale].empty}</p>}
+    {item.media_url&&<div className={section==="projects"?"hero-art project-device":"hero-art"} style={{marginBottom:23,maxWidth:800}}><Image src={item.media_url} alt={item.media_alt??""} fill sizes="(max-width:680px) 95vw, 760px"/></div>}
+    {item.body?<ArticleBody body={item.body} locale={item.locale} toc={section!=="labs"} journal={section==="journal"} slug={slug}/>:<p className="empty">{messages[locale].empty}</p>}
+    {diagram&&<ArchitectureExplorer diagram={diagram} status={diagramEntry?.stage==="Implemented"?"Implemented":"Proposed"}/>}
+    {!!screenshots.length&&<section><h2 className="subhead">Project screenshots</h2><Gallery items={screenshots}/></section>}
+    {!!releases.length&&<section><h2 className="subhead">Development timeline</h2><ol className="immersive-timeline">{releases.map(release=><li key={release.id}>
+      <p className="stage">{[release.stage,release.published_at?.slice(0,10)].filter(Boolean).join(" · ")}</p><h3>{release.title}</h3><p>{release.summary}</p>
+      <div className="prose"><Markdown disallowedElements={["img"]}>{release.body}</Markdown></div></li>)}</ol></section>}
     {!!item.tags.length&&<ul className="tags">{item.tags.map((tag,index)=><li key={tag+index}>{tag}</li>)}</ul>}
     {item.href&&<div className="actions"><Button asChild><a href={item.href.startsWith("/")?localized(locale,item.href):item.href}>Project link<ArrowUpRight size={15}/></a></Button></div>}
+    {section!=="labs"&&<ShareActions url={siteUrl+localized(locale,"/"+section+"/"+slug)} title={item.title}/>}
+    {readingIndex>=0&&<nav className="actions" aria-label="Related article navigation">
+      {articles[readingIndex-1]&&<Link className="text-link" href={localized(locale,"/journal/"+articles[readingIndex-1].slug)}>Newer article</Link>}
+      {articles[readingIndex+1]&&<Link className="text-link" href={localized(locale,"/journal/"+articles[readingIndex+1].slug)}>Older article</Link>}
+    </nav>}
     {!!related.length&&<section><h2 className="subhead">Related {section==="journal"?"articles":section==="labs"?"experiments":"projects"}</h2>
       <EntryList items={related} locale={locale}/></section>}
   </article>;
@@ -161,6 +192,10 @@ export default async function Page({params,searchParams}:Props){
   if (!section) {
     const structured={"@context":"https://schema.org","@type":"Person",name:"Qhophi Etornam",url:siteUrl,sameAs:["https://github.com/Phil-PSP"]};
     return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replaceAll("<","\\u003c")}}/><Home locale={locale}/></>;
+  }
+  if(Object.hasOwn(experienceRoutes,section)){
+    if(segments.length>2)notFound();
+    return <ExperiencePage route={section as ExperienceRoute} slug={slug} locale={locale} query={await searchParams}/>;
   }
   if(!Object.hasOwn(sections,section)||segments.length>2) notFound();
   const key=section as Section;

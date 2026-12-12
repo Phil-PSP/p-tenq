@@ -5,6 +5,13 @@ export default defineConfig({
   use:{baseURL:`http://localhost:${port}`,trace:"retain-on-failure",launchOptions:{
     executablePath:process.env.P_TENQ_BROWSER_PATH
   }},
-  projects:[{name:"chromium",use:{...devices["Desktop Chrome"]}},{name:"mobile",use:{...devices["Pixel 7"]}}],
+  projects:[
+    {name:"chromium",use:{...devices["Desktop Chrome"]}},
+    {name:"mobile",use:{...devices["Pixel 7"]}},
+    ...(process.env.P_TENQ_CROSS_BROWSER==="1"?[
+      {name:"firefox",use:{...devices["Desktop Firefox"],launchOptions:{}}},
+      {name:"webkit",use:{...devices["Desktop Safari"],launchOptions:{}}}
+    ]:[])
+  ],
   webServer:{command:`npm run dev -- --port ${port} --hostname localhost`,url:`http://localhost:${port}/api/health`,reuseExistingServer:!process.env.CI,timeout:120000}
 });

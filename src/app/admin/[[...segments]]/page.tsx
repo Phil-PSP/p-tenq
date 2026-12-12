@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Editor } from "@/components/admin/editor";
 import { TrafficChart } from "@/components/admin/chart";
+import {ExperienceAdmin,experienceAdminRoutes} from "@/components/admin/experience-settings";
 import { activateResume,addResume,approve,manageGithub,updateInbox,upload } from "@/lib/admin/actions";
 import { requireAdmin } from "@/lib/admin/auth";
 import { signOut } from "@/lib/admin/auth-actions";
@@ -14,7 +15,8 @@ import type { AwaitedAdmin } from "@/lib/admin/types";
 
 const modules=["profile","homepage","projects","experience","education","leadership","skills","certifications","services","labs","journal",
   "gallery","workspace","now","resources","media","resume","messages","github","analytics","ai","translations","navigation","seo","settings","audit-logs",
-  "philosophy","beyond-the-screen"] as const;
+  "philosophy","beyond-the-screen","achievements","roadmap","playground","business-card","presentation","project-architecture","project-changelog",
+  ...experienceAdminRoutes] as const;
 const title=(value:string)=>value.split("-").map(word=>word[0].toUpperCase()+word.slice(1)).join(" ");
 type Query=Record<string,string|undefined>;
 type Client=AwaitedAdmin["client"];
@@ -186,6 +188,7 @@ export default async function CommandCentre({params,searchParams}:{params:Promis
     {query.message&&<p className="notice" role="status">{query.message.slice(0,300)}</p>}
     {!group?<Overview client={client}/>:isContent?<ContentArea client={client} group={group as keyof typeof groups} route={segments} query={query}/>:
       group==="media"?<Media client={client}/>:group==="resume"?<Resume client={client}/>:group==="messages"?<Inbox client={client} query={query}/>:
-      group==="analytics"?<Metrics client={client} query={query}/>:group==="github"?<Github client={client}/>:group==="ai"?<AdminAi/>:<Audit client={client}/>}
+      group==="analytics"?<Metrics client={client} query={query}/>:group==="github"?<Github client={client}/>:group==="ai"?<AdminAi/>:
+      experienceAdminRoutes.includes(group)?<ExperienceAdmin path={group}/>:<Audit client={client}/>}
   </>;
 }
