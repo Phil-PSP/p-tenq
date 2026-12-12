@@ -1,0 +1,101 @@
+"use client";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+import { ArrowUpRight, ChevronDown, Globe2, Menu, Moon, Search, X } from "lucide-react";
+import { useTheme } from "next-themes";
+import { useEffect, useRef, useState } from "react";
+import { messages } from "@/i18n/messages";
+import { localized } from "@/i18n/routing";
+import { locales, type Locale } from "@/lib/content/model";
+import { sectionCopy } from "@/i18n/sections";
+
+const navigation = [
+  ["home","/",[]],
+  ["about","/about",["about","journey","experience","education","leadership","skills","certifications"]],
+  ["work","/projects",["projects","case-studies","open-source","now"]],
+  ["explore","/labs",["labs","journal","workspace","resources","gallery","philosophy","beyond-the-screen"]],
+  ["services","/services",[]],
+  ["resume","/resume",["recruiter"]]
+] as const;
+type CustomLink = {title:string; href:string};
+
+export function Navigation({locale,custom}:{locale:Locale;custom:CustomLink[]}) {
+  const t=messages[locale];
+  const pathname=usePathname();
+  const current=pathname.replace(/^\/(en|fr|de)(?=\/|$)/,"")||"/";
+  const [drawer,setDrawer]=useState(false);
+  const dialog=useRef<HTMLDialogElement>(null);
+  const searchDialog=useRef<HTMLDialogElement>(null);
+  const searchTrigger=useRef<HTMLButtonElement>(null);
+  const toggle=useRef<HTMLButtonElement>(null);
+  const {setTheme}=useTheme();
+  const active = (path:string) => path==="/" ? current==="/" : current===path || current.startsWith(path+"/");
+  const dismiss = () => {dialog.current?.close();setDrawer(false);};
+  useEffect(()=>{
+    function keyboard(event:KeyboardEvent){
+      if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"&&!document.querySelector("dialog[open]")){
+        event.preventDefault();
+        searchDialog.current?.showModal();
+      }
+    }
+    window.addEventListener("keydown",keyboard);
+    return ()=>window.removeEventListener("keydown",keyboard);
+  },[]);
+  useEffect(()=>{
+    if (!drawer) return;
+    const previous=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    return ()=>{document.body.style.overflow=previous;};
+  },[drawer]);
+
+  function links(mobile=false) {
+    return navigation.map(([key,path,children])=><div className="nav-item" key={path}>
+      <Link onClick={mobile?dismiss:undefined} className={active(path)||children.some(child=>active("/"+child))?"nav-active":""}
+        aria-current={active(path)?"page":undefined} href={localized(locale,path)}>{t[key]}</Link>
+      {children.length>0&&<details className="nav-dropdown">
+        <summary aria-label={t[key]}><ChevronDown size={13}/></summary>
+        <div className="dropdown">
+          {children.map(child=><Link onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}
+            key={child} href={localized(locale,"/"+child)}>{sectionCopy(locale,child)[0]}</Link>)}
+        </div>
+      </details>}
+    </div>);
+  }
+  return <header className="site-header" id="top">
+    <div className="site-width nav-row">
+      <Link href={localized(locale,"/")} aria-label="P-Tenq" className="wordmark">P-TENQ<span>.</span></Link>
+      <nav aria-label={t.menu} className="desktop-nav">{links()}{custom.map(item=><Link key={item.href} href={localized(locale,item.href)}>{item.title}</Link>)}</nav>
+      <div className="utility">
+        <button ref={searchTrigger} type="button" className="icon-button" aria-label={t.search} aria-keyshortcuts="Control+K Meta+K"
+          onClick={()=>searchDialog.current?.showModal()}><Search size={18}/></button>
+        <details className="nav-dropdown utility-menu"><summary className="icon-button" aria-label={t.theme}><Moon size={17}/></summary>
+          <div className="dropdown">{[["dark","Dark"],["light","Light"],["system","System"]].map(([value,label])=>
+            <button key={value} type="button" onClick={event=>{setTheme(value); event.currentTarget.closest("details")?.removeAttribute("open");}}>{label}</button>)}</div>
+        </details>
+        <details className="nav-dropdown utility-menu"><summary className="icon-button" aria-label="Language"><Globe2 size={17}/></summary>
+          <div className="dropdown">{locales.map((value,index)=><Link key={value} href={localized(value,current)} hrefLang={value}
+            aria-current={value===locale?"true":undefined} onClick={event=>event.currentTarget.closest("details")?.removeAttribute("open")}>{["English","Français","Deutsch"][index]}</Link>)}</div>
+        </details>
+        <Link className="button button-secondary header-contact" href={localized(locale,"/contact")}>{t.contact}<ArrowUpRight size={15}/></Link>
+        <button ref={toggle} type="button" className="icon-button menu-toggle" aria-label={t.menu} aria-expanded={drawer}
+          onClick={()=>{dialog.current?.showModal();setDrawer(true);}}><Menu size={22}/></button>
+      </div>
+    </div>
+    <dialog ref={dialog} className="mobile-dialog" aria-label={t.menu} onClick={event=>{if(event.target===event.currentTarget)dismiss();}}
+      onClose={()=>{setDrawer(false);toggle.current?.focus();}}>
+      <div className="drawer-content">
+        <button type="button" className="icon-button drawer-close" onClick={dismiss} aria-label={t.close}><X size={22}/></button>
+        <nav aria-label={t.menu}>{links(true)}{custom.map(item=><Link key={item.href} onClick={dismiss} href={localized(locale,item.href)}>{item.title}</Link>)}
+          <Link onClick={dismiss} href={localized(locale,"/contact")}>{t.contact}</Link></nav>
+      </div>
+    </dialog>
+    <dialog ref={searchDialog} className="search-dialog" aria-label={t.search} onClose={()=>searchTrigger.current?.focus()}>
+      <div className="chat-top"><h2>{t.search}</h2><button className="icon-button" type="button" aria-label={t.close}
+        onClick={()=>searchDialog.current?.close()}><X size={18}/></button></div>
+      <form className="chat-input" action={localized(locale,"/search")} method="get">
+        <input type="search" name="q" maxLength={120} placeholder={t.searchPlaceholder} aria-label={t.searchPlaceholder} required/>
+        <button className="button button-primary" type="submit">{t.search}</button>
+      </form>
+    </dialog>
+  </header>;
+}

@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
+import { routing } from "@/i18n/routing";
+import { messages } from "@/i18n/messages";
+import { Providers } from "@/components/providers";
+import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
+import { Assistant } from "@/components/assistant";
+import { Analytics } from "@/components/analytics";
+import { aiConfig, analyticsEnabled, localDrafts, siteUrl } from "@/lib/config";
+import { entries } from "@/lib/content/repository";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "../globals.css";
+
+export const metadata:Metadata={
+  metadataBase:new URL(siteUrl),title:{default:"P-Tenq — Qhophi Etornam",template:"%s · P-Tenq"},
+  description:"The software, professional journey and engineering interests of Qhophi Etornam.",
+  alternates:{types:{"application/rss+xml":"/feed.xml"}},
+  robots:localDrafts?{index:false,follow:false}:undefined
+};
+export function generateStaticParams(){return routing.locales.map(locale=>({locale}));}
+export default async function LocaleLayout({children,params}:{children:ReactNode;params:Promise<{locale:string}>}){
+  const {locale}=await params;
+  if(!hasLocale(routing.locales,locale)) notFound();
+  setRequestLocale(locale);
+  const t=messages[locale];
+  const nav=(await entries("navigation",locale)).filter(item=>item.href&&item.verified).slice(0,3)
+    .map(item=>({title:item.title,href:item.href!}));
+  return <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning><body><Providers>
+    <a className="skip" href="#main-content">{t.skip}</a>
+    <Navigation locale={locale} custom={nav}/>
+    {localDrafts&&<div className="preview-note">{t.preview}</div>}
+    <main id="main-content" tabIndex={-1}>{children}</main>
+    <Footer locale={locale}/>
+    <Assistant locale={locale} enabled={Boolean(aiConfig())}/>
+    {analyticsEnabled&&<Analytics/>}
+  </Providers></body></html>;
+}
