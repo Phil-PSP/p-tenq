@@ -1,5 +1,31 @@
 # Implementation progress
 
+## Free courses and visual updates
+
+The localized `/courses` catalog links to ten free courses and guides across four learning paths. Visitors can search by course or provider, filter by topic, and share the filtered URL. The homepage, Explore menu, Resources page, command palette and P-Tenq OS link to the catalog.
+
+The production build, lint, type checks, 21 unit and integration tests, 36 Edge desktop and mobile scenarios, and six Firefox and WebKit checks passed. The course checks covered filtering with JavaScript disabled, automated accessibility, locale navigation and wallpaper persistence.
+
+P-Tenq OS Settings offers two photographic backgrounds and remembers the selected wallpaper locally. The Workbench background also appears on the course page. The optimized photos are stored in `public/editorial/course-workbench.webp` and `public/editorial/server-rack.webp`. [Workbench by Daniil Komov](https://www.pexels.com/photo/modern-workspace-with-laptop-and-code-display-34804016/) [Server rack by Panumas Nikhomkhai](https://www.pexels.com/photo/close-up-of-a-blue-server-rack-in-datacenter-37730211/) [Pexels license](https://www.pexels.com/license/)
+
+The built-in image generation tool created the decorative foregrounds. The optimized files preserve transparency.
+
+- `public/editorial/learning-foreground.webp` adds an engineering notebook and microchip to the homepage learning section.
+- `public/editorial/desktop-foreground.webp` adds a compact computer to the homepage desktop preview.
+
+<details>
+<summary>Foreground image prompts</summary>
+
+**Engineering notebook**
+
+> Use case: stylized-concept. Asset type: transparent foreground cutout for an engineering portfolio's free-course section. One open dark navy technical notebook with subtle unlettered linework, beside a single small cobalt-blue microchip resting against one corner of the book. Premium photorealistic 3D product photography, lightly textured charcoal covers, near-white paper, cobalt edge lighting from the right, realistic contact shadows only between objects. Three-quarter view, notebook angled slightly upward to the right. Group fills canvas with safe margin, low and wide aspect ratio around 4:3, visually legible on a deep navy website backdrop. The background and space around each object must be genuinely transparent with a clean alpha channel. No floor plane, no backdrop, no text, no logos, no watermarks, no floating decoration.
+
+**Compact desktop**
+
+> Use case: stylized-concept. Asset type: transparent hardware foreground for the P-Tenq portfolio's desktop workspace preview. A single compact fanless desktop computer, rectangular machined black aluminum with restrained blue edge lighting, one tiny front status light and two small unlabelled ports. Product photography in a three-quarter view from slightly above with a clean legible silhouette, realistic matte surfaces, width greater than height, centered with safe margins. True transparent background and clean alpha around the entire device. No floor, no scene, no cables, no screen, no branding, no lettering, no watermark.
+
+</details>
+
 ## Immersive Experience 3.0
 
 The upgrade retains the existing routes, credited photograph, database records and integration adapters. The `p-tenq-v3-baseline` local tag points to the verified source at `36a11b8`. The separate master specification named by the upgrade brief was absent from the workspace, so the earlier owner brief and current repository provided the baseline.

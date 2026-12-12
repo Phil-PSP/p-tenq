@@ -20,6 +20,7 @@ import {experienceRoutes,type ExperienceRoute} from "@/lib/immersive/model";
 import {experiments,type Experiment} from "@/lib/immersive/playground";
 import {readDiagram} from "@/lib/immersive/architecture";
 import { messages } from "@/i18n/messages";
+import { learning, learningTitle } from "@/i18n/learning";
 import { sectionCopy } from "@/i18n/sections";
 import { localized } from "@/i18n/paths";
 import { detailSections,journalSeries,locales,sections,type Section,type Locale,type Entry } from "@/lib/content/model";
@@ -142,11 +143,17 @@ async function SectionContent({section,locale,query}:{section:Section;locale:Loc
     {items.length?items.map(item=><article className="prose" key={item.id} lang={item.locale}>
       <h2>{item.title}</h2><Markdown disallowedElements={["img"]}>{item.body}</Markdown></article>):<p className="empty">{t.empty}</p>}
     <div className="actions"><Button asChild><Link href={href(section==="about"?"/journey":"/labs")}>{section==="about"?t.aboutCta:"Explore the labs"}</Link></Button></div></>;
-  if (section==="resources") return items.length?<div className="entry-grid">{items.map(item=><article key={item.id} className="admin-card">
+  if (section==="resources") return <>
+    <article className="admin-card">
+      <h2>{learningTitle[locale]}</h2><p>{learning[locale].intro}</p>
+      <div className="actions"><Button asChild><Link href={href("/courses")} prefetch={false}>{learning[locale].browse}<ArrowUpRight size={16}/></Link></Button></div>
+    </article>
+    {items.length?<div className="entry-grid section-block">{items.map(item=><article key={item.id} className="admin-card">
     <h2>{item.title}</h2><p>{item.summary}</p><div className="prose"><Markdown disallowedElements={["img"]}>{item.body}</Markdown></div>
     {item.file_id&&<Button asChild><a href={"/api/resources/"+item.slug+"?locale="+locale}>Download<Download size={14}/></a></Button>}
     {item.href&&<Button asChild><a href={item.href.startsWith("/")?href(item.href):item.href}>Open resource<ArrowUpRight size={14}/></a></Button>}
-  </article>)}</div>:<p className="empty">{t.empty}</p>;
+    </article>)}</div>:<p className="empty">{t.empty}</p>}
+  </>;
   return <><Fallback locale={locale} items={items}/><EntryList items={items} locale={locale}/></>;
 }
 

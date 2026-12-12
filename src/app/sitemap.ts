@@ -13,7 +13,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
   const featurePaths=experienceLinks(flags).map(item=>item.href)
     .concat(flags.playground?Object.keys(experiments).map(slug=>"/playground/"+slug):[]);
   for(const locale of locales){
-    for(const path of ["/",...Object.keys(sections).filter(section=>section!=="search").map(section=>"/"+section),...featurePaths]) output.push({url:siteUrl+localized(locale,path)});
+    for(const path of ["/","/courses",...Object.keys(sections).filter(section=>section!=="search").map(section=>"/"+section),...featurePaths]) output.push({url:siteUrl+localized(locale,path)});
     for(const kind of detailSections){
       const collection=await entries(kind,locale);
       for(const item of collection) output.push({url:siteUrl+localized(locale,entryHref(item)),lastModified:item.updated_at??item.published_at??undefined});

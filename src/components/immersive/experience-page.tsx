@@ -5,9 +5,11 @@ import {notFound} from "next/navigation";
 import {ArrowLeft,ArrowUpRight,ExternalLink} from "lucide-react";
 import {contactEnabled,siteUrl} from "@/lib/config";
 import {localized} from "@/i18n/routing";
+import {learning,learningTitle} from "@/i18n/learning";
 import {entries,findEntry} from "@/lib/content/repository";
 import {entryHref,type Entry,type Locale} from "@/lib/content/model";
 import {publicClient} from "@/lib/supabase/server";
+import {courseTopics} from "@/lib/courses";
 import {experienceRoutes,routeFlags,experienceLinks,coreLinks,technologyCategories,type ExperienceRoute,type PublicLink} from "@/lib/immersive/model";
 import {experienceSettings,bookingOptions} from "@/lib/immersive/settings";
 import {experiments,type Experiment} from "@/lib/immersive/playground";
@@ -148,6 +150,9 @@ export async function ExperiencePage({route,slug,locale,query}:{route:Experience
         {id:"gallery",name:"Gallery",href:href("/gallery"),content:<Gallery items={data.gallery}/>},
         {id:"assistant",name:"P-Tenq AI"},
         mini("resources","File Explorer","/resources",data.resources),mini("journal","Engineering Journal","/journal",data.journal),
+        {id:"courses",name:learningTitle[locale],href:href("/courses"),content:<ul className="os-list">
+          {courseTopics.map(topic=><li key={topic}><Link className="text-link" prefetch={false} href={href("/courses")+"?topic="+topic+"#course-catalog"}>
+            {learning[locale].topics[topic][0]}</Link></li>)}</ul>},
         {id:"github",name:"GitHub",href:href("/open-source"),content:publicRepos?.data?.length?<ul className="os-list">
           {publicRepos.data.map(repo=><li key={repo.name}><a className="text-link" href={repo.url}>{repo.name}</a></li>)}</ul>:<p className="empty">No approved repositories have synced.</p>},
         ...(flags.playground?[{id:"playground" as const,name:"Playground",href:href("/playground"),content:<ul className="os-list">

@@ -3,7 +3,7 @@ import {Button} from "@/components/ui/button";
 import {requireAdmin} from "@/lib/admin/auth";
 import {bookingOptions,experienceSettings} from "@/lib/immersive/settings";
 import {newsletterReady,newsletterTopics} from "@/lib/immersive/newsletter";
-import {flagDefaults,homepageOrder,motionLevels} from "@/lib/immersive/model";
+import {flagDefaults,homepageOrder,motionLevels,wallpaperLabels,wallpapers} from "@/lib/immersive/model";
 import {prepareCampaign,releaseCampaign,saveAppearance,saveEstimates,saveFlags,moderateGuestbook,saveRetention} from "@/lib/admin/experience-actions";
 
 const settingRoutes=["appearance","animations","homepage-sections","desktop","feature-flags","booking"];
@@ -21,7 +21,9 @@ async function AppearancePanel({path,client}:{path:string;client:Client}){
   return <>
     {path!=="feature-flags"&&<form className="admin-form" action={saveAppearance.bind(null,path)}>
       <label>Default motion<select name="motion" defaultValue={appearance.motion}>{motionLevels.map(value=><option key={value}>{value}</option>)}</select></label>
-      <label>Default desktop wallpaper<select name="wallpaper" defaultValue={appearance.wallpaper}><option>grid</option><option>midnight</option><option>cobalt</option></select></label>
+      <label>Default desktop wallpaper<select name="wallpaper" defaultValue={appearance.wallpaper}>
+        {wallpapers.map(value=><option key={value} value={value}>{wallpaperLabels[value]}</option>)}
+      </select></label>
       <label>Approved availability text<input name="availability" defaultValue={appearance.availability} maxLength={120}/></label>
       <label>Hidden homepage sections (comma-separated)<input name="hidden" defaultValue={appearance.hidden.join(", ")}/></label>
       <label>Homepage section order (comma-separated)<input name="order" defaultValue={appearance.order.join(", ")} placeholder={homepageOrder.join(", ")}/></label>

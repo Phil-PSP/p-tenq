@@ -3,18 +3,18 @@
 import {useEffect,useRef,useState,type PointerEvent,type ReactNode} from "react";
 import {useTheme} from "next-themes";
 import Link from "next/link";
-import {BookOpen,Boxes,Code2,Contact,ExternalLink,FileText,FlaskConical,Folder,Github,ImageIcon,Maximize,Minimize,Minus,Settings,Sparkles,Square,User,X} from "lucide-react";
+import {BookOpen,Boxes,Code2,Contact,ExternalLink,FileText,FlaskConical,Folder,Github,GraduationCap,ImageIcon,Maximize,Minimize,Minus,Settings,Sparkles,Square,User,X} from "lucide-react";
 import {Button} from "@/components/ui/button";
+import {learningArt} from "@/lib/content/learning-art";
+import {wallpaperLabels,wallpapers,type Wallpaper} from "@/lib/immersive/model";
 import {MotionControl,useMotionPreference} from "./motion";
 
 export const applicationIcons={about:User,projects:Boxes,terminal:Code2,resume:FileText,gallery:ImageIcon,assistant:Sparkles,
-  resources:Folder,journal:BookOpen,github:Github,playground:FlaskConical,contact:Contact,settings:Settings};
+  resources:Folder,journal:BookOpen,github:Github,playground:FlaskConical,courses:GraduationCap,contact:Contact,settings:Settings};
 export type AppName=keyof typeof applicationIcons;
 export type DesktopApp={id:AppName;name:string;href?:string;content?:ReactNode};
 type AppWindow={id:AppName;position:{x:number;y:number};size:{width:number;height:number};minimized:boolean;maximized:boolean;order:number};
-type Wallpaper="grid"|"midnight"|"cobalt";
 type Move={id:AppName;mode:"move"|"resize";x:number;y:number;window:AppWindow};
-const wallpapers:Wallpaper[]=["grid","midnight","cobalt"];
 
 export function Desktop({apps,exit,wallpaper:initial}:{apps:DesktopApp[];exit:string;wallpaper:Wallpaper}){
   const [windows,setWindows]=useState<AppWindow[]>([]);
@@ -83,7 +83,9 @@ export function Desktop({apps,exit,wallpaper:initial}:{apps:DesktopApp[];exit:st
       else await desktop.current?.requestFullscreen();
     }catch{setNotice("Fullscreen is unavailable on this device.");}
   }
-  return <div className={`portfolio-os wallpaper-${wallpaper}`} ref={desktop} data-motion-level={level}>
+  const background=wallpaper==="workbench"||wallpaper==="server-rack"?learningArt[wallpaper]:undefined;
+  const backgroundImage=background?`linear-gradient(#080f1d90,#080f1dc4), url("${background.src}")`:undefined;
+  return <div className={`portfolio-os wallpaper-${wallpaper}`} ref={desktop} data-motion-level={level} style={{backgroundImage}}>
     <header className="os-toolbar">
       <button type="button" className="button button-secondary" aria-expanded={launcher} onClick={()=>setLauncher(value=>!value)}>Applications</button>
       <div><span className="os-clock" aria-label="Local time">{clock}</span><button type="button" className="icon-button" aria-label={fullscreen?"Exit fullscreen":"Fullscreen"}
@@ -113,7 +115,8 @@ export function Desktop({apps,exit,wallpaper:initial}:{apps:DesktopApp[];exit:st
             <label>Theme<select defaultValue="" onChange={event=>setTheme(event.target.value)}>
               <option value="" disabled>Choose appearance</option><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
             <label>Wallpaper<select value={wallpaper} onChange={event=>{const value=event.target.value as Wallpaper;setWallpaper(value);
-              try{localStorage.setItem("ptenq.wallpaper",value);}catch{}}}>{wallpapers.map(value=><option key={value}>{value}</option>)}</select></label>
+              try{localStorage.setItem("ptenq.wallpaper",value);}catch{}}}>{wallpapers.map(value=><option key={value} value={value}>{wallpaperLabels[value]}</option>)}</select></label>
+            {background&&<p className="os-wallpaper-credit">Photo by <a className="text-link" href={background.source}>{background.author}</a></p>}
           </>:app.id==="assistant"?<Button onClick={()=>document.dispatchEvent(new Event("ptenq:assistant"))}>Open P-Tenq AI</Button>:app.content}
           {app.href&&<Link href={app.href} className="text-link">Open full page <ExternalLink size={14}/></Link>}
         </div>

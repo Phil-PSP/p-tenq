@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowDownRight,ArrowUpRight,Blocks,BookOpen,Code2,Cpu,FlaskConical,Network,Users } from "lucide-react";
 import { localized } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import {homepageOrder,type Flags,type HomeSection} from "@/lib/immersive/model";
 import type {PublicOptions} from "@/lib/immersive/options";
 import {MotionReveal} from "./motion";
 import { Showcase } from "./showcase";
+import { LearningPromo } from "@/components/learning-promo";
 
 const fields=[
   ["Software development","Design maintainable applications around clear domain boundaries and workflows.",Code2],
@@ -66,7 +68,7 @@ export function HomeStories({locale,flags,appearance,featured,posts,journey,acti
       {!active.length&&!github.length&&<p className="empty">Published updates and synced public repositories will appear here.</p>}
     </>,{path:"/now",label:"Current work"}),
     desktop:()=>flags.desktop_os&&block("desktop","P-Tenq OS","Enter my digital workspace.",<div className="immersive-promo">
-      <div className="desktop-preview" aria-hidden="true"><Blocks/><Code2/><BookOpen/><Network/></div>
+      <div className="desktop-preview" aria-hidden="true"><Image src="/editorial/desktop-foreground.webp" alt="" fill sizes="(max-width: 680px) 70vw, 30vw"/></div>
       <div><p className="immersive-lede">Open projects, read the journal, or run a portfolio command in the browser desktop.</p>
         <Button asChild variant="primary"><Link prefetch={false} href={href("/os")}>Launch P-Tenq OS <ArrowUpRight size={15}/></Link></Button></div>
     </div>),
@@ -75,6 +77,7 @@ export function HomeStories({locale,flags,appearance,featured,posts,journey,acti
         const DemoIcon=Icon as typeof Blocks;
         return <Link prefetch={false} className="feature playground-teaser" key={String(slug)} href={href("/playground/"+slug)}><DemoIcon size={24}/><h3>{String(title)}</h3></Link>;
       })}</div>,{path:"/playground",label:"All experiments"}),
+    courses:()=> <LearningPromo key="courses" locale={locale}/>,
     journal:()=>posts.length>0&&block("journal","Engineering journal","Notes from the engineering journey.",<div className="entry-grid">
       {posts.map(item=><EntryCard key={item.id} entry={item} locale={locale}/>)}</div>,{path:"/journal",label:"All articles"}),
     contact:()=>block("contact","Contact","Let’s build something meaningful.",<div className="actions">

@@ -1,0 +1,30 @@
+.learning-promo {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0, 1.03fr) minmax(0, .97fr);
+  align-items:center;
+  gap:clamp(15px, 4vw, 65px);
+  margin-block:clamp(32px, 5vw, 72px);
+  padding:clamp(24px, 5vw, 68px);
+  border:1px solid #335587;
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 77% 50%, #244b94 0%, transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0 30px, #7db3ff18 30px 31px),
+    repeating-linear-gradient(90deg, transparent 0 30px, #7db3ff18 30px 31px),
+    #0b1932;
+  color:#f4f7ff;
+  scroll-margin-top:90px;
+}
+.learning-promo .eyebrow {color:#a8c8ff}
+.learning-promo h2 {font-size:clamp(33px, 4.2vw, 64px);margin-block:12px}
+.learning-promo-copy>p:not(.eyebrow) {color:#d0ddf3;max-width:490px}
+.learning-promo-copy>.button {margin-top:20px}
+.learning-promo-art {position:relative;aspect-ratio:4/3;max-width:440px;width:100%;justify-self:center}
+.learning-promo-art img {object-fit:contain;filter:drop-shadow(0 15px 18px #0209148c)}
+.learning-promo :focus-visible {outline-color:#bbd7ff}
+@media(max-width:680px) {
+  .learning-promo {grid-template-columns:1fr;gap:0}
+  .learning-promo-art {width:min(76%, 270px);margin-top:8px}
+}

@@ -32,15 +32,19 @@ export const motionStorageKey="ptenq.motion";
 export function initialMotionScript(fallback:MotionLevel){
   return `(()=>{let p=${JSON.stringify(fallback)};try{const v=localStorage.getItem(${JSON.stringify(motionStorageKey)});if(v==="full"||v==="reduced"||v==="minimal")p=v}catch{};document.documentElement.dataset.motion=p==="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduced":p})()`;
 }
-export const homepageOrder=["projects","statement","expertise","universe","journey","process","development","desktop","playground","journal","contact"] as const;
+export const homepageOrder=["projects","statement","expertise","universe","journey","process","development","desktop","playground","courses","journal","contact"] as const;
 export type HomeSection=(typeof homepageOrder)[number];
+export const wallpapers=["grid","midnight","cobalt","workbench","server-rack"] as const;
+export type Wallpaper=(typeof wallpapers)[number];
+export const wallpaperLabels:Record<Wallpaper,string>={grid:"Grid",midnight:"Midnight",cobalt:"Cobalt",workbench:"Workbench","server-rack":"Server rack"};
 export type PublicLink={title:string;summary?:string;href:string};
 export const technologyCategories=["Frontend","Backend","Databases","Artificial Intelligence","Mobile Development","Cloud and DevOps","IT Infrastructure","Development Tools"] as const;
 export const coreLinks:PublicLink[]=[
   {title:"Home",href:"/"},{title:"About",href:"/about"},{title:"Projects",href:"/projects"},
   {title:"Case studies",href:"/case-studies"},{title:"Experience",href:"/experience"},{title:"Skills",href:"/skills"},
   {title:"Journal",href:"/journal"},{title:"Recruiter mode",href:"/recruiter"},{title:"Resume",href:"/resume"},
-  {title:"Contact",href:"/contact"},{title:"Gallery",href:"/gallery"},{title:"Public resources",href:"/resources"}
+  {title:"Contact",href:"/contact"},{title:"Gallery",href:"/gallery"},{title:"Public resources",href:"/resources"},
+  {title:"Free courses",href:"/courses"}
 ];
 export function experienceLinks(flags:Flags):PublicLink[]{
   return (Object.keys(experienceRoutes) as ExperienceRoute[]).filter(route=>!routeFlags[route]||flags[routeFlags[route]!])

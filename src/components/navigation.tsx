@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronDown, Globe2, Menu, Moon, Search, X } from "lucide
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { messages } from "@/i18n/messages";
+import { learningTitle } from "@/i18n/learning";
 import { localized, locales, type Locale } from "@/i18n/paths";
 import { sectionCopy } from "@/i18n/sections";
 import {MotionControl} from "@/components/immersive/motion";
@@ -57,13 +58,15 @@ export function Navigation({locale,custom,immersive}:{locale:Locale;custom:Custo
 
   function links(mobile=false) {
     return navigation.map(([key,path,children])=><div className="nav-item" key={path}>
-      <Link prefetch={false} onClick={mobile?dismiss:undefined} className={active(path)||children.some(child=>active("/"+child))?"nav-active":""}
+      <Link prefetch={false} onClick={mobile?dismiss:undefined} className={active(path)||children.some(child=>active("/"+child))||key==="explore"&&active("/courses")?"nav-active":""}
         aria-current={active(path)?"page":undefined} href={localized(locale,path)}>{t[key]}</Link>
       {children.length>0&&<details className="nav-dropdown">
         <summary aria-label={t[key]}><ChevronDown size={13}/></summary>
         <div className="dropdown">
           {children.map(child=><Link onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}
             key={child} href={localized(locale,"/"+child)}>{sectionCopy(locale,child)[0]}</Link>)}
+          {key==="explore"&&<Link prefetch={false} href={localized(locale,"/courses")} aria-current={active("/courses")?"page":undefined}
+            onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}>{learningTitle[locale]}</Link>}
           {key==="explore"&&immersive.map(item=><Link key={item.href} prefetch={false} href={localized(locale,item.href)}
             onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}>{item.title}</Link>)}
         </div>

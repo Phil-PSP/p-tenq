@@ -20,6 +20,8 @@
   linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);background-size:auto,32px 32px,32px 32px}
 .portfolio-os.wallpaper-midnight {background:radial-gradient(circle at 65% 24%,#24457a81,transparent 52%),var(--base)}
 .portfolio-os.wallpaper-cobalt {background:linear-gradient(135deg,#2a60c299,transparent 65%),var(--base)}
+.portfolio-os:is(.wallpaper-workbench,.wallpaper-server-rack) {background-size:cover;background-position:center}
+.os-wallpaper-credit {color:var(--muted);font-size:13px}
 .portfolio-os:fullscreen {height:100vh;width:100vw;border:0;border-radius:0}
 .os-toolbar {position:relative;z-index:99;height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 10px;
   background:var(--panel);border-bottom:1px solid var(--line)}
