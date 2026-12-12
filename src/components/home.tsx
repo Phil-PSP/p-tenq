@@ -48,8 +48,8 @@ export async function Home({locale}:{locale:Locale}) {
           <p className="hero-intro">{hero?.summary||<>{t.greeting} <strong>Qhophi Etornam.</strong> {t.intro}</>}</p>
           <RotatingTitle/>
           <div className="actions">
-            <Button asChild variant="primary"><Link href={href("/projects")}>{t.workCta}<ArrowUpRight size={16}/></Link></Button>
-            <Button asChild><Link href={href("/about")}>{t.aboutCta}<ArrowRight size={16}/></Link></Button>
+            <Button asChild variant="primary"><Link prefetch={false} href={href("/projects")}>{t.workCta}<ArrowUpRight size={16}/></Link></Button>
+            <Button asChild><Link prefetch={false} href={href("/about")}>{t.aboutCta}<ArrowRight size={16}/></Link></Button>
           </div>
           <div className="hero-meta"><span className="hero-location"><MapPin size={14}/>{t.region}</span><a href="https://github.com/Phil-PSP"><Github size={14}/>GitHub<ArrowUpRight size={11}/></a></div>
           {appearance.availability&&<p className="hero-role">{appearance.availability}</p>}
@@ -57,14 +57,15 @@ export async function Home({locale}:{locale:Locale}) {
         </div>
         <figure className="hero-art">
           <Image src={portrait?.media_url??editorialPhoto.src} alt={portrait?portrait.media_alt??"":t.editorialPhotoAlt}
-            fill sizes="(max-width:680px) 95vw, 48vw" preload/>
+            fill sizes="(max-width: 680px) calc(100vw - 34px), (max-width: 1392px) 46vw, 600px"
+            quality={portrait?75:65} preload fetchPriority="high"/>
           <div className="hero-corner"/>
           {!portrait&&<figcaption className="art-note">{t.editorialPhotoCredit} <a href={editorialPhoto.source}>{editorialPhoto.author}</a>
             {" · "}<a href={editorialPhoto.license}>CC BY 2.0</a></figcaption>}
         </figure>
       </div>
       <div className="site-width expertise-strip">{capabilities.map(([title,copy,Icon,path])=>
-        <Link href={href(path)} key={path} lang={locale==="en"?undefined:"en"}><Icon size={20}/><strong>{title}</strong><span>{copy}</span></Link>)}</div>
+        <Link prefetch={false} href={href(path)} key={path} lang={locale==="en"?undefined:"en"}><Icon size={20}/><strong>{title}</strong><span>{copy}</span></Link>)}</div>
     </section>
     <HomeStories locale={locale} flags={flags} appearance={appearance} featured={featured} posts={recent}
       journey={[...experience,...education,...leadership].slice(0,6)} active={active.slice(0,3)} github={repos?.data??[]}/>

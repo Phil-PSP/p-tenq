@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, ArrowUpRight, Download } from "lucide-react";
 import Markdown from "react-markdown";
-import { Home } from "@/components/home";
 import { Button } from "@/components/ui/button";
 import { EntryCard } from "@/components/entry-card";
 import { ProjectList } from "@/components/project-list";
@@ -22,41 +21,39 @@ import {experiments,type Experiment} from "@/lib/immersive/playground";
 import {readDiagram} from "@/lib/immersive/architecture";
 import { messages } from "@/i18n/messages";
 import { sectionCopy } from "@/i18n/sections";
-import { localized } from "@/i18n/routing";
+import { localized } from "@/i18n/paths";
 import { detailSections,journalSeries,locales,sections,type Section,type Locale,type Entry } from "@/lib/content/model";
 import { entries,findEntry,searchPublished } from "@/lib/content/repository";
-import { editorialPhoto } from "@/lib/content/editorial-photo";
 import { contactEnabled,localDrafts,siteUrl } from "@/lib/config";
 import { searchSchema } from "@/lib/forms";
 import { publicClient } from "@/lib/supabase/server";
 import { activeResume } from "@/lib/documents";
+import "../../immersive-features.css";
 
-type Params={locale:Locale;segments?:string[]};
+type Params={locale:Locale;segments:string[]};
 type Queries=Record<string,string|string[]|undefined>;
 type Props={params:Promise<Params>;searchParams:Promise<Queries>};
 const value=(query:Queries,key:string)=>typeof query[key]==="string"?query[key].slice(0,120):"";
-const pathOf=(segments:string[])=>segments.length?"/"+segments.join("/"):"/";
 
 export async function generateMetadata({params}:Props):Promise<Metadata>{
-  const {locale,segments=[]}=await params;
+  const {locale,segments}=await params;
   const [section,slug]=segments;
-  const path=pathOf(segments);
-  if(section&&Object.hasOwn(experienceRoutes,section)){
+  const path="/"+segments.join("/");
+  if(Object.hasOwn(experienceRoutes,section)){
     const copy=experienceRoutes[section as ExperienceRoute];
     const demo=section==="playground"&&slug&&Object.hasOwn(experiments,slug)?experiments[slug as Experiment]:null;
     return {title:demo?demo[0]:copy[0],description:demo?demo[1]:copy[2],alternates:{canonical:localized(locale,path)},
       robots:localDrafts||section==="newsletter"?{index:false,follow:false}:undefined};
   }
-  const seo=await findEntry("seo",segments.join("-")||"home",locale);
+  const seo=await findEntry("seo",segments.join("-"),locale);
   const dynamic=slug&&detailSections.some(key=>key===section)?await findEntry(section as Entry["kind"],slug,locale):null;
-  const sectionMeta=section&&Object.hasOwn(sections,section)?sectionCopy(locale,section as Section):null;
+  const sectionMeta=Object.hasOwn(sections,section)?sectionCopy(locale,section as Section):null;
   const t=messages[locale]??messages.en;
   const localizedTitle=section==="about"?t.about:section==="projects"?t.work:section==="contact"?t.contact:
     section==="search"?t.search:section==="resume"?t.resume:section==="services"?t.services:undefined;
   const title=seo?.title||dynamic?.title||localizedTitle||sectionMeta?.[0]||"P-Tenq — Qhophi Etornam";
   const description=seo?.summary||dynamic?.summary||sectionMeta?.[2]||t.intro;
-  const socialImage=dynamic?.media_url?{url:dynamic.media_url,alt:dynamic.media_alt}:
-    !section?{url:editorialPhoto.src,alt:t.editorialPhotoAlt}:undefined;
+  const socialImage=dynamic?.media_url?{url:dynamic.media_url,alt:dynamic.media_alt}:undefined;
   return {title,description,alternates:{canonical:localized(locale,path),
     languages:Object.fromEntries(locales.map(language=>[language,localized(language,path)]))},
     openGraph:{title,description,url:localized(locale,path),siteName:"P-Tenq",type:section==="journal"&&slug?"article":"website",locale,
@@ -198,13 +195,9 @@ async function Detail({section,slug,locale}:{section:typeof detailSections[numbe
 }
 
 export default async function Page({params,searchParams}:Props){
-  const {locale,segments=[]}=await params;
+  const {locale,segments}=await params;
   if(!locales.includes(locale)) notFound();
   const [section,slug]=segments;
-  if (!section) {
-    const structured={"@context":"https://schema.org","@type":"Person",name:"Qhophi Etornam",url:siteUrl,sameAs:["https://github.com/Phil-PSP"]};
-    return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replaceAll("<","\\u003c")}}/><Home locale={locale}/></>;
-  }
   if(Object.hasOwn(experienceRoutes,section)){
     if(segments.length>2)notFound();
     return <ExperiencePage route={section as ExperienceRoute} slug={slug} locale={locale} query={await searchParams}/>;

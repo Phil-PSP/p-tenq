@@ -2,7 +2,7 @@
 
 import {useState} from "react";
 import Link from "next/link";
-import {localized} from "@/i18n/routing";
+import {localized} from "@/i18n/paths";
 import type {Entry,Locale} from "@/lib/content/model";
 
 export function ProjectComparison({items,locale}:{items:Pick<Entry,"slug"|"title"|"category"|"stage"|"summary"|"tags">[];locale:Locale}){

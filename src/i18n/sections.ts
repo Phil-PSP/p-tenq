@@ -1,5 +1,33 @@
-import { sections,type Locale,type Section } from "@/lib/content/model";
+import type { Locale } from "./paths";
 
+export const sections = {
+  about:["About","From curiosity to purpose.","The person and the purpose behind P-Tenq."],
+  journey:["Journey","A journey through technology.","Education, practical experience and student leadership."],
+  projects:["Projects","Built to solve problems.","Selected work across education, enterprise operations and digital services."],
+  "case-studies":["Case Studies","Inside the engineering.","Explore the decisions, trade-offs and lessons behind selected projects."],
+  experience:["Experience","Experience beyond the classroom.","Hands-on technology support and professional experience."],
+  education:["Education","A foundation in computing.","Academic milestones and areas of study."],
+  leadership:["Leadership","Leadership beyond technology.","Student representation, teamwork and institutional collaboration."],
+  skills:["Skills","The tools behind the work.","Explore the languages, systems and environments that inform my work."],
+  certifications:["Certifications","Professional development.","Verified credentials and continuing professional education."],
+  services:["Services","Technology with purpose.","Software development, technology support and collaboration."],
+  labs:["P-Tenq Labs","Where curiosity becomes innovation.","Experiments and technical explorations across software, systems and emerging technology."],
+  journal:["Journal","Notes from the engineering journey.","Technical writing, decisions and lessons from building software."],
+  gallery:["Gallery","A closer look.","Approved photographs from work, technology and life outside the screen."],
+  workspace:["Workspace","The tools I build with.","Equipment and workflows used for engineering and experimentation."],
+  now:["Currently Building","Always building. Always learning.","Current focus, active projects and learning objectives."],
+  "open-source":["Open Source","Beyond the interface.","Explore selected public repositories and contributions."],
+  resources:["Resources","Digital library.","Resources, references and documents for building better software."],
+  philosophy:["Philosophy","Technology should have a purpose.","Understand the problem, design thoughtfully, build responsibly and continuously improve."],
+  "beyond-the-screen":["Beyond the Screen","Beyond the screen.","Interests, perspectives and activities outside software development."],
+  resume:["Resume","Professional resume.","A concise view of experience, education and technical interests."],
+  recruiter:["Recruiter Mode","Recruiter overview.","Experience, education, skills and selected work in one place."],
+  contact:["Contact","Great ideas begin with a conversation.","For software projects, professional opportunities and technology collaboration."],
+  search:["Search","Search P-Tenq.","Find projects, skills, articles and other portfolio content."],
+  privacy:["Privacy","Privacy policy draft.","How information is handled across this portfolio."],
+  terms:["Terms","Terms of use draft.","Conditions for using the website and its resources."]
+} as const;
+export type Section = keyof typeof sections;
 const fr:Record<Section,readonly [string,string,string]> = {
   about:["À propos","De la curiosité à la pratique.","La personne et les motivations derrière P-Tenq."],
   journey:["Parcours","Un parcours dans la technologie.","Formation, expérience pratique et engagement étudiant."],

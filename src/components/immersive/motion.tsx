@@ -1,17 +1,31 @@
 "use client";
 
-import { createContext,useCallback,useContext,useEffect,useId,useState,type ReactNode } from "react";
-import { LazyMotion,domAnimation,m,useReducedMotion } from "motion/react";
+import { createContext,useCallback,useContext,useEffect,useId,useRef,useState,useSyncExternalStore,type ReactNode } from "react";
 import { motionLevels,motionStorageKey,type MotionLevel } from "@/lib/immersive/model";
 
 export const timing={micro:150,button:200,card:300,section:650,hero:900,page:350} as const;
 export const easing={standard:[.22,1,.36,1],entrance:[.16,1,.3,1],exit:[.4,0,1,1]} as const;
 const MotionContext=createContext({level:"minimal" as MotionLevel,preference:"full" as MotionLevel,setPreference:(_value:MotionLevel)=>{void _value;}});
+const reducedMotionQuery="(prefers-reduced-motion: reduce)";
+
+function subscribeToSystemMotion(notify:()=>void){
+  const media=window.matchMedia(reducedMotionQuery);
+  media.addEventListener("change",notify);
+  return ()=>media.removeEventListener("change",notify);
+}
+
+function systemReducesMotion(){
+  return window.matchMedia(reducedMotionQuery).matches;
+}
+
+function serverReducesMotion(){
+  return false;
+}
 
 export function MotionPreferenceProvider({initial,children}:{initial:MotionLevel;children:ReactNode}){
   const [preference,set]=useState(initial);
   const [ready,setReady]=useState(false);
-  const systemReduced=useReducedMotion();
+  const systemReduced=useSyncExternalStore(subscribeToSystemMotion,systemReducesMotion,serverReducesMotion);
   const level=systemReduced&&preference==="full"?"reduced":preference;
   useEffect(()=>{
     const timer=window.setTimeout(()=>{
@@ -33,7 +47,7 @@ export function MotionPreferenceProvider({initial,children}:{initial:MotionLevel
     set(value);
     try{localStorage.setItem(motionStorageKey,value);}catch{}
   },[]);
-  return <MotionContext.Provider value={{level,preference,setPreference}}><LazyMotion features={domAnimation}>{children}</LazyMotion></MotionContext.Provider>;
+  return <MotionContext.Provider value={{level,preference,setPreference}}>{children}</MotionContext.Provider>;
 }
 
 export const useMotionPreference=()=>useContext(MotionContext);
@@ -48,6 +62,36 @@ export function MotionControl(){
 
 export function MotionReveal({children,className,delay=0}:{children:ReactNode;className?:string;delay?:number}){
   const {level}=useMotionPreference();
-  return <m.div className={className} initial={false} whileInView={level==="full"?{y:[10,0],opacity:[.9,1]}:undefined}
-    viewport={{once:true,amount:.16}} transition={{duration:timing.section/1000,delay,ease:easing.entrance}}>{children}</m.div>;
+  const ref=useRef<HTMLDivElement>(null);
+  const revealed=useRef(false);
+
+  useEffect(()=>{
+    const element=ref.current;
+    if(!element||revealed.current||level!=="full"||!window.IntersectionObserver||!element.animate) return;
+
+    let disposed=false;
+    let cancel:(()=>void)|undefined;
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry?.isIntersecting||entry.intersectionRatio<.16) return;
+      observer.disconnect();
+      void import("motion/mini").then(({animate})=>{
+        if(disposed) return;
+        revealed.current=true;
+        const animation=animate(element,{transform:["translateY(10px)","translateY(0)"],opacity:[.9,1]},
+          {duration:timing.section/1000,delay,ease:[...easing.entrance]});
+        cancel=()=>animation.cancel();
+      }).catch(()=>{
+        // The section stays visible if the animation library fails to load.
+      });
+    },{threshold:.16});
+    observer.observe(element);
+
+    return ()=>{
+      disposed=true;
+      observer.disconnect();
+      cancel?.();
+    };
+  },[delay,level]);
+
+  return <div ref={ref} className={className}>{children}</div>;
 }

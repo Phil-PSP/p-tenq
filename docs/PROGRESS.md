@@ -14,17 +14,21 @@ The upgrade retains the existing routes, credited photograph, database records a
 
 ### Immersive preview measurements
 
-These medians are from three fresh Edge contexts per viewport against the local optimized build. JavaScript bytes count encoded external JavaScript responses. Screenshots cover the homepage, desktop, playground and presentation on both viewports.
+Each column reports the median from three fresh Edge contexts against a local optimized build. JavaScript bytes count encoded external JavaScript responses.
 
-| Local median | Desktop | Mobile |
-| --- | ---: | ---: |
-| Time to first byte | 63 ms | 86 ms |
-| Largest contentful paint | 440 ms | 596 ms |
-| Cumulative layout shift | 0.0020 | 0 |
-| Encoded JavaScript | 263,118 B | 261,980 B |
-| Resource transfer | 521,947 B | 577,864 B |
+| Local median | Earlier desktop | Current desktop | Earlier mobile | Current mobile |
+| --- | ---: | ---: | ---: | ---: |
+| Time to first byte | 63 ms | 13 ms | 86 ms | 24 ms |
+| Largest contentful paint | 440 ms | 260 ms | 596 ms | 472 ms |
+| Cumulative layout shift | 0.0020 | 0.0020 | 0 | 0 |
+| Encoded JavaScript | 263,118 B | 166,682 B | 261,980 B | 165,544 B |
+| Resource transfer | 521,947 B | 340,082 B | 577,864 B | 361,754 B |
 
-The final throttled Lighthouse run scored 79 for performance, 100 for accessibility and 69 for SEO. It recorded 3.0 s LCP, 620 ms total blocking time and no layout shift. The performance score and throttled LCP miss the 90 and 2.5 s targets. The local draft preview intentionally uses noindex. Production crawlability and field INP remain unverified.
+The latest three Lighthouse 13.8 mobile runs scored 66, 69 and 77 for performance and 100 for accessibility. LCP ranged from 1.92 to 2.48 s, meeting the 2.5 s target in all three runs. Total blocking time ranged from 1.02 to 3.78 s, and layout shift stayed below 0.006. The earlier checkpoint scored 79 and measured 2.98 s LCP in its recorded run. The current preview remains below the 90 performance target in the repeat runs.
+
+Lighthouse recorded a 46 KB AVIF hero response and no speculative route requests on initial load. The earlier checkpoint transferred 107 KB for the same photograph and issued eight route requests. The local draft preview uses noindex and scored 69 for SEO. Production crawlability and field INP remain unverified.
+
+The performance checkpoint passed the optimized build, TypeScript, ESLint, 21 unit and integration tests, all 30 Edge desktop and mobile scenarios, and eight focused Firefox and WebKit checks. The section reveal loaded on scroll and responded to live changes in system motion. Both AVIF and WebP image responses returned successfully.
 
 ## Portfolio 2.0 baseline
 

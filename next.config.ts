@@ -5,7 +5,7 @@ const withNextIntl = createNextIntlPlugin();
 const config: NextConfig = {
   poweredByHeader: false,
   experimental:{serverActions:{bodySizeLimit:"4mb"}},
-  images:{minimumCacheTTL:120},
+  images:{minimumCacheTTL:120,formats:["image/avif","image/webp"],qualities:[65,75]},
   async headers(){
     const secure = process.env.NODE_ENV === "production";
     return [{source:"/:path*",headers:[

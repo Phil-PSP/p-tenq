@@ -6,7 +6,7 @@ import {useRouter} from "next/navigation";
 import {useTheme} from "next-themes";
 import {Button} from "@/components/ui/button";
 import type {Locale} from "@/lib/content/model";
-import {localized} from "@/i18n/routing";
+import {localized} from "@/i18n/paths";
 import type {PublicLink} from "@/lib/immersive/model";
 import {matchesCommand,runTerminal,type TerminalData} from "@/lib/immersive/terminal";
 import {useMotionPreference} from "./motion";

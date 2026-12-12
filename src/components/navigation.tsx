@@ -6,8 +6,7 @@ import { ArrowUpRight, ChevronDown, Globe2, Menu, Moon, Search, X } from "lucide
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { messages } from "@/i18n/messages";
-import { localized } from "@/i18n/routing";
-import { locales, type Locale } from "@/lib/content/model";
+import { localized, locales, type Locale } from "@/i18n/paths";
 import { sectionCopy } from "@/i18n/sections";
 import {MotionControl} from "@/components/immersive/motion";
 import {ScrollProgress} from "@/components/immersive/scroll-progress";
@@ -58,7 +57,7 @@ export function Navigation({locale,custom,immersive}:{locale:Locale;custom:Custo
 
   function links(mobile=false) {
     return navigation.map(([key,path,children])=><div className="nav-item" key={path}>
-      <Link onClick={mobile?dismiss:undefined} className={active(path)||children.some(child=>active("/"+child))?"nav-active":""}
+      <Link prefetch={false} onClick={mobile?dismiss:undefined} className={active(path)||children.some(child=>active("/"+child))?"nav-active":""}
         aria-current={active(path)?"page":undefined} href={localized(locale,path)}>{t[key]}</Link>
       {children.length>0&&<details className="nav-dropdown">
         <summary aria-label={t[key]}><ChevronDown size={13}/></summary>
@@ -73,8 +72,8 @@ export function Navigation({locale,custom,immersive}:{locale:Locale;custom:Custo
   }
   return <header className="site-header" id="top">
     <div className="site-width nav-row">
-      <Link href={localized(locale,"/")} aria-label="P-Tenq"><BrandLockup/></Link>
-      <nav aria-label={t.menu} className="desktop-nav">{links()}{custom.map(item=><Link key={item.href} href={localized(locale,item.href)}>{item.title}</Link>)}</nav>
+      <Link prefetch={false} href={localized(locale,"/")} aria-label="P-Tenq"><BrandLockup/></Link>
+      <nav aria-label={t.menu} className="desktop-nav">{links()}{custom.map(item=><Link prefetch={false} key={item.href} href={localized(locale,item.href)}>{item.title}</Link>)}</nav>
       <div className="utility">
         <button ref={searchTrigger} type="button" className="icon-button" aria-label={t.search} aria-keyshortcuts="Control+K Meta+K"
           onClick={openSearch}><Search size={18}/></button>
@@ -86,7 +85,7 @@ export function Navigation({locale,custom,immersive}:{locale:Locale;custom:Custo
           <div className="dropdown">{locales.map((value,index)=><Link key={value} href={localized(value,current)} hrefLang={value}
             aria-current={value===locale?"true":undefined} onClick={event=>event.currentTarget.closest("details")?.removeAttribute("open")}>{["English","Français","Deutsch"][index]}</Link>)}</div>
         </details>
-        <Link className="button button-secondary header-contact" href={localized(locale,"/contact")}>{t.contact}<ArrowUpRight size={15}/></Link>
+        <Link prefetch={false} className="button button-secondary header-contact" href={localized(locale,"/contact")}>{t.contact}<ArrowUpRight size={15}/></Link>
         <button ref={toggle} type="button" className="icon-button menu-toggle" aria-label={t.menu} aria-expanded={drawer}
           onClick={()=>{dialog.current?.showModal();setDrawer(true);}}><Menu size={22}/></button>
       </div>

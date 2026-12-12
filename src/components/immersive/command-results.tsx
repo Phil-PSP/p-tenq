@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {useEffect,useRef,useState,type KeyboardEvent} from "react";
 import {useTheme} from "next-themes";
-import { localized } from "@/i18n/routing";
+import { localized } from "@/i18n/paths";
 import type {Locale} from "@/lib/content/model";
 import {coreLinks,type PublicLink,type MotionLevel} from "@/lib/immersive/model";
 import {useMotionPreference} from "./motion";

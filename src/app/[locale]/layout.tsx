@@ -21,7 +21,6 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "../globals.css";
 import "../immersive.css";
-import "../immersive-features.css";
 
 export const metadata:Metadata={
   metadataBase:new URL(siteUrl),title:{default:"P-Tenq — Qhophi Etornam",template:"%s · P-Tenq"},
