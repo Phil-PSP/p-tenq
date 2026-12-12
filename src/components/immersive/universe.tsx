@@ -4,6 +4,7 @@ import {useState} from "react";
 import Link from "next/link";
 import {Box,Cloud,Cpu,Database,Layers3,Monitor,Network,Smartphone} from "lucide-react";
 import {Button} from "@/components/ui/button";
+import {BrandMark} from "@/components/brand-lockup";
 import {useMotionPreference} from "./motion";
 import {technologyCategories,type PublicLink} from "@/lib/immersive/model";
 type Category=(typeof technologyCategories)[number];
@@ -24,7 +25,7 @@ export function Universe({technologies}:{technologies:Technology[]}){
     </div>
     <div className="universe-grid">
       <div className={list?"universe-list":"universe-orbit"} data-moving={!paused&&level==="full"} aria-label="Technology categories">
-        {!list&&<div className="orbit-center" aria-hidden="true">P-TENQ<span>.</span></div>}
+        {!list&&<div className="orbit-center" aria-hidden="true"><BrandMark variant="monogram" size={73}/></div>}
         {technologyCategories.map((name,index)=>{
           const Icon=categoryIcons[index];
           const angle=(index/technologyCategories.length)*Math.PI*2-Math.PI/2;

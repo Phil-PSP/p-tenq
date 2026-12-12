@@ -15,6 +15,7 @@ import {terminalSections,type TerminalData} from "@/lib/immersive/terminal";
 import {estimationSchema} from "@/lib/immersive/collaboration";
 import {newsletterReady} from "@/lib/immersive/newsletter";
 import {Button} from "@/components/ui/button";
+import {BrandLockup} from "@/components/brand-lockup";
 import {EntryCard} from "@/components/entry-card";
 import {ContactForm} from "@/components/contact-form";
 import {Gallery} from "@/components/gallery";
@@ -162,7 +163,7 @@ export async function ExperiencePage({route,slug,locale,query}:{route:Experience
     const portrait=card?.media_url?card:approved(about).find(item=>item.media_url);
     const address=siteUrl+href("/");
     const qr=await QRCode.toDataURL(address,{width:230,margin:2,errorCorrectionLevel:"M"});
-    body=<div className="business-card"><div><span className="wordmark">P-TENQ<span>.</span></span>
+    body=<div className="business-card"><div><BrandLockup variant="monogram"/>
       <h2>{card?.title??"Qhophi Etornam"}</h2><p>{card?.summary||"Software Developer · IT Professional"}</p>
       <div className="actions"><DownloadContact/><a className="button button-secondary" href={card?.href??"https://github.com/Phil-PSP"}>Professional link <ExternalLink size={15}/></a></div>
       <ShareActions url={address} title="P-Tenq · Qhophi Etornam" print/>

@@ -11,6 +11,7 @@ import { locales, type Locale } from "@/lib/content/model";
 import { sectionCopy } from "@/i18n/sections";
 import {MotionControl} from "@/components/immersive/motion";
 import {ScrollProgress} from "@/components/immersive/scroll-progress";
+import {BrandLockup} from "@/components/brand-lockup";
 const CommandResults=dynamic(()=>import("@/components/immersive/command-results").then(module=>module.CommandResults),{ssr:false});
 
 const navigation = [
@@ -72,7 +73,7 @@ export function Navigation({locale,custom,immersive}:{locale:Locale;custom:Custo
   }
   return <header className="site-header" id="top">
     <div className="site-width nav-row">
-      <Link href={localized(locale,"/")} aria-label="P-Tenq" className="wordmark">P-TENQ<span>.</span></Link>
+      <Link href={localized(locale,"/")} aria-label="P-Tenq"><BrandLockup/></Link>
       <nav aria-label={t.menu} className="desktop-nav">{links()}{custom.map(item=><Link key={item.href} href={localized(locale,item.href)}>{item.title}</Link>)}</nav>
       <div className="utility">
         <button ref={searchTrigger} type="button" className="icon-button" aria-label={t.search} aria-keyshortcuts="Control+K Meta+K"

@@ -5,6 +5,7 @@ import {coreLinks,experienceLinks,flagDefaults} from "@/lib/immersive/model";
 import {publicOptionsSchema} from "@/lib/immersive/options";
 import {readDiagram} from "@/lib/immersive/architecture";
 import {collaborationSchema,estimationSchema} from "@/lib/immersive/collaboration";
+import {journalSeries} from "@/lib/content/model";
 
 describe("working educational algorithms",()=>{
   for(const algorithm of sortNames)it(`sorts duplicates and negatives using ${algorithm}`,()=>{
@@ -46,6 +47,8 @@ describe("immersive inputs",()=>{
     expect(experienceLinks({...flagDefaults,desktop_os:false}).some(item=>item.href==="/os")).toBe(false);
     expect(publicOptionsSchema.safeParse({order:["anything"]}).success).toBe(false);
     expect(publicOptionsSchema.parse({motion:"minimal"}).motion).toBe("minimal");
+    expect(journalSeries(["writing","series: Engineering Notes"])).toBe("Engineering Notes");
+    expect(journalSeries(["series:   "])).toBe("");
   });
   it("validates diagrams and explicit consent for a collaboration",()=>{
     const nodes=[{id:"ui",label:"UI",layer:"Frontend",description:"Published frontend"}];

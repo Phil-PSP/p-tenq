@@ -86,6 +86,11 @@ export type Source = { title: string; summary: string; href: string };
 export const entryHref = (item: Pick<Entry,"kind" | "slug">) =>
   detailSections.some(section => section === item.kind) ? `/${item.kind}/${item.slug}` : `/${item.kind}`;
 
+export function journalSeries(tags:readonly string[]){
+  const tag=tags.find(value=>value.toLowerCase().startsWith("series:"));
+  return tag?.slice(7).trim()||"";
+}
+
 export function filterEntries<T extends Pick<Entry,"title"|"summary"|"tags"|"category"|"stage">>(
   items: T[], query: string, category: string, stage = ""
 ) {

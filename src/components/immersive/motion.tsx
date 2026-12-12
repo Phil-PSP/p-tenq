@@ -2,33 +2,36 @@
 
 import { createContext,useCallback,useContext,useEffect,useId,useState,type ReactNode } from "react";
 import { LazyMotion,domAnimation,m,useReducedMotion } from "motion/react";
-import { motionLevels,type MotionLevel } from "@/lib/immersive/model";
+import { motionLevels,motionStorageKey,type MotionLevel } from "@/lib/immersive/model";
 
 export const timing={micro:150,button:200,card:300,section:650,hero:900,page:350} as const;
 export const easing={standard:[.22,1,.36,1],entrance:[.16,1,.3,1],exit:[.4,0,1,1]} as const;
-const storageKey="ptenq.motion";
 const MotionContext=createContext({level:"minimal" as MotionLevel,preference:"full" as MotionLevel,setPreference:(_value:MotionLevel)=>{void _value;}});
 
 export function MotionPreferenceProvider({initial,children}:{initial:MotionLevel;children:ReactNode}){
   const [preference,set]=useState(initial);
+  const [ready,setReady]=useState(false);
   const systemReduced=useReducedMotion();
   const level=systemReduced&&preference==="full"?"reduced":preference;
   useEffect(()=>{
     const timer=window.setTimeout(()=>{
       try{
-        const stored=localStorage.getItem(storageKey);
+        const stored=localStorage.getItem(motionStorageKey);
         if(motionLevels.some(value=>value===stored)) set(stored as MotionLevel);
       }catch{}
+      setReady(true);
     },0);
     return ()=>window.clearTimeout(timer);
   },[]);
   useEffect(()=>{
+    if(!ready)return;
     document.documentElement.dataset.motion=level;
-    return ()=>{delete document.documentElement.dataset.motion;};
-  },[level]);
+    document.documentElement.dataset.motionReady="true";
+    return ()=>{delete document.documentElement.dataset.motionReady;};
+  },[level,ready]);
   const setPreference=useCallback((value:MotionLevel)=>{
     set(value);
-    try{localStorage.setItem(storageKey,value);}catch{}
+    try{localStorage.setItem(motionStorageKey,value);}catch{}
   },[]);
   return <MotionContext.Provider value={{level,preference,setPreference}}><LazyMotion features={domAnimation}>{children}</LazyMotion></MotionContext.Provider>;
 }

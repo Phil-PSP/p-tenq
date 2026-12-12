@@ -5,6 +5,9 @@ test("homepage links, brand art, and responsive width",async({page})=>{
   await page.goto("/");
   await expect(page.getByRole("heading",{level:1})).toContainText("Engineering ideas");
   await expect(page.getByText("Local draft preview.")).toBeVisible();
+  const brand=page.getByRole("link",{name:"P-Tenq",exact:true}).locator("img");
+  await expect(brand).toHaveAttribute("src",/p-tenq-bold\.png/);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href","/brand/favicon.png");
   const photo=page.getByRole("img",{name:"Close-up of a computer motherboard lit in blue"});
   await expect(photo).toHaveAttribute("src",/motherboard\.webp/);
   await expect.poll(()=>photo.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);

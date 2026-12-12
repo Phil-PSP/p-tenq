@@ -23,7 +23,7 @@ import {readDiagram} from "@/lib/immersive/architecture";
 import { messages } from "@/i18n/messages";
 import { sectionCopy } from "@/i18n/sections";
 import { localized } from "@/i18n/routing";
-import { detailSections,locales,sections,type Section,type Locale,type Entry } from "@/lib/content/model";
+import { detailSections,journalSeries,locales,sections,type Section,type Locale,type Entry } from "@/lib/content/model";
 import { entries,findEntry,searchPublished } from "@/lib/content/repository";
 import { editorialPhoto } from "@/lib/content/editorial-photo";
 import { contactEnabled,localDrafts,siteUrl } from "@/lib/config";
@@ -132,6 +132,15 @@ async function SectionContent({section,locale,query}:{section:Section;locale:Loc
     <ProjectList items={items} locale={locale} query={value(query,"q")} category={value(query,"category")} stage={value(query,"stage")} path={"/"+section}
       technology={value(query,"technology")} order={value(query,"order")} page={/^\d{1,3}$/.test(value(query,"page"))?Number(value(query,"page")):1}/></>;
   if (section==="gallery") return <Gallery items={items}/>;
+  if (section==="journal"){
+    const seriesNames=[...new Set(items.filter(item=>item.status==="published").map(item=>journalSeries(item.tags)).filter(Boolean))];
+    const selected=value(query,"series");
+    const shown=selected?items.filter(item=>item.status==="published"&&journalSeries(item.tags)===selected):items;
+    return <>{!!seriesNames.length&&<form className="toolbar" method="get">
+      <label>Article series<select name="series" defaultValue={selected}><option value="">All articles</option>
+        {seriesNames.map(name=><option key={name}>{name}</option>)}</select></label><div className="self-end"><Button type="submit">Filter articles</Button></div>
+    </form>}<Fallback locale={locale} items={shown}/><EntryList items={shown} locale={locale}/></>;
+  }
   if (section==="about"||section==="philosophy") return <><Fallback locale={locale} items={items}/>
     {items.length?items.map(item=><article className="prose" key={item.id} lang={item.locale}>
       <h2>{item.title}</h2><Markdown disallowedElements={["img"]}>{item.body}</Markdown></article>):<p className="empty">{t.empty}</p>}
@@ -156,7 +165,9 @@ async function Detail({section,slug,locale}:{section:typeof detailSections[numbe
   const releases=changelog.filter(entry=>entry.category===slug&&entry.status==="published"&&entry.verified);
   const screenshots=section==="projects"?(await entries("gallery",locale)).filter(asset=>asset.status==="published"&&asset.verified&&asset.category===slug&&asset.media_url):[];
   const articles=section==="journal"?collection.filter(article=>article.status==="published").sort((a,b)=>(b.published_at??"").localeCompare(a.published_at??"")):[];
-  const readingIndex=articles.findIndex(article=>article.id===item.id);
+  const series=section==="journal"&&item.status==="published"?journalSeries(item.tags):"";
+  const sequence=series?articles.filter(article=>journalSeries(article.tags)===series):articles;
+  const readingIndex=sequence.findIndex(article=>article.id===item.id);
   return <article id={section==="projects"?"case-study":undefined} className="site-width page">
     <Link className="button button-quiet" href={localized(locale,"/"+section)}><ArrowLeft size={16}/>{sectionCopy(locale,section)[0]}</Link>
     <header className="page-head">
@@ -177,8 +188,9 @@ async function Detail({section,slug,locale}:{section:typeof detailSections[numbe
     {item.href&&<div className="actions"><Button asChild><a href={item.href.startsWith("/")?localized(locale,item.href):item.href}>Project link<ArrowUpRight size={15}/></a></Button></div>}
     {section!=="labs"&&<ShareActions url={siteUrl+localized(locale,"/"+section+"/"+slug)} title={item.title}/>}
     {readingIndex>=0&&<nav className="actions" aria-label="Related article navigation">
-      {articles[readingIndex-1]&&<Link className="text-link" href={localized(locale,"/journal/"+articles[readingIndex-1].slug)}>Newer article</Link>}
-      {articles[readingIndex+1]&&<Link className="text-link" href={localized(locale,"/journal/"+articles[readingIndex+1].slug)}>Older article</Link>}
+      {series&&<Link className="text-link" href={localized(locale,"/journal")+"?series="+encodeURIComponent(series)}>{series}</Link>}
+      {sequence[readingIndex-1]&&<Link className="text-link" href={localized(locale,"/journal/"+sequence[readingIndex-1].slug)}>Newer article</Link>}
+      {sequence[readingIndex+1]&&<Link className="text-link" href={localized(locale,"/journal/"+sequence[readingIndex+1].slug)}>Older article</Link>}
     </nav>}
     {!!related.length&&<section><h2 className="subhead">Related {section==="journal"?"articles":section==="labs"?"experiments":"projects"}</h2>
       <EntryList items={related} locale={locale}/></section>}

@@ -28,6 +28,10 @@ export const routeFlags:Partial<Record<ExperienceRoute,Feature>>={
 export const motionLevels=["full","reduced","minimal"] as const;
 export const chatModes=["General Portfolio","Recruiter","Software Projects","Technical Skills","Professional Services","Engineering Journal"] as const;
 export type MotionLevel=(typeof motionLevels)[number];
+export const motionStorageKey="ptenq.motion";
+export function initialMotionScript(fallback:MotionLevel){
+  return `(()=>{let p=${JSON.stringify(fallback)};try{const v=localStorage.getItem(${JSON.stringify(motionStorageKey)});if(v==="full"||v==="reduced"||v==="minimal")p=v}catch{};document.documentElement.dataset.motion=p==="full"&&matchMedia("(prefers-reduced-motion: reduce)").matches?"reduced":p})()`;
+}
 export const homepageOrder=["projects","statement","expertise","universe","journey","process","development","desktop","playground","journal","contact"] as const;
 export type HomeSection=(typeof homepageOrder)[number];
 export type PublicLink={title:string;summary?:string;href:string};

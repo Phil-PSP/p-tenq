@@ -92,9 +92,7 @@
 .universe-orbit::after {transform:rotate(38deg)}
 .universe-orbit[data-moving=true]::after {animation:orbit-spin 24s linear infinite}
 @keyframes orbit-spin {to {transform:rotate(398deg)}}
-.orbit-center {position:absolute;top:50%;left:50%;translate:-50% -50%;border:1px solid var(--line);
-  background:var(--base);padding:11px 12px;border-radius:10px;font-weight:800;letter-spacing:-.075em}
-.orbit-center span {color:var(--blue)}
+.orbit-center {position:absolute;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center}
 .universe-orbit button,.universe-list button {border:1px solid var(--line);display:flex;align-items:center;gap:6px;font-size:12px;padding:7px 9px;
   border-radius:6px;background:var(--panel);text-align:left;color:var(--text)}
 .universe-orbit button {position:absolute;z-index:1;translate:-50% -50%;max-width:32%}

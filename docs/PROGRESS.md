@@ -4,11 +4,27 @@
 
 The upgrade retains the existing routes, credited photograph, database records and integration adapters. The `p-tenq-v3-baseline` local tag points to the verified source at `36a11b8`. The separate master specification named by the upgrade brief was absent from the workspace, so the earlier owner brief and current repository provided the baseline.
 
-- The public routes now include the browser desktop, command terminal, nine experiments, technology universe, business card, presentation, collaboration, scheduling, achievements, roadmap, guestbook and newsletter. The homepage includes adjustable motion, an optional projected particle sphere, editorial sections, project navigation and new immersive entry points.
+- The public routes now include the browser desktop, command terminal, nine experiments, technology universe, business card, presentation, collaboration, scheduling, achievements, roadmap, guestbook and newsletter. The homepage includes adjustable motion, an optional projected particle sphere, editorial sections, project navigation and new immersive entry points. Both supplied logo files are used across the site.
 - Existing project detail and journal routes add case-study comparison and fullscreen views, approved architecture and release records, responsive images, reading controls, and code highlighting. New editorial records follow the existing content verification and publication rules.
 - The additive migration adds flags, appearance preferences, collaboration details, moderated guestbook records, newsletter consent and delivery tracking. MFA-protected admin modules use the existing session and audit controls. The migration has been exercised with the original schema in local PostgreSQL tests. Application to a configured Supabase staging project remains pending.
 - The optimized production build, ESLint, TypeScript, 21 unit/component/SQL tests and 30 Edge desktop and mobile browser scenarios passed. The final npm audit reported zero vulnerabilities.
+- After adding the supplied logos and the initial-motion guard, the optimized build, lint, types and all 21 unit/component/SQL tests passed again. Six focused Edge checks passed on desktop and mobile, including homepage branding, the favicon, business card monogram and persisted motion.
+- The full Chrome pass covered 30 desktop and mobile scenarios. The first Firefox and WebKit runs encountered timeout and timing-sensitive failures. Fourteen focused Firefox and WebKit reruns on the final build passed, covering all previously failing scenarios. The browser checks exercised the homepage and desktop at widths from 360 to 1920 pixels.
 - [Immersive route and authoring guide](IMMERSIVE_EXPERIENCE.md), [feature configuration](FEATURE_FLAGS.md), [performance strategy](PERFORMANCE_STRATEGY.md), and [release blockers](KNOWN_LIMITATIONS.md) cover the upgrade.
+
+### Immersive preview measurements
+
+These medians are from three fresh Edge contexts per viewport against the local optimized build. JavaScript bytes count encoded external JavaScript responses. Screenshots cover the homepage, desktop, playground and presentation on both viewports.
+
+| Local median | Desktop | Mobile |
+| --- | ---: | ---: |
+| Time to first byte | 63 ms | 86 ms |
+| Largest contentful paint | 440 ms | 596 ms |
+| Cumulative layout shift | 0.0020 | 0 |
+| Encoded JavaScript | 263,118 B | 261,980 B |
+| Resource transfer | 521,947 B | 577,864 B |
+
+The final throttled Lighthouse run scored 79 for performance, 100 for accessibility and 69 for SEO. It recorded 3.0 s LCP, 620 ms total blocking time and no layout shift. The performance score and throttled LCP miss the 90 and 2.5 s targets. The local draft preview intentionally uses noindex. Production crawlability and field INP remain unverified.
 
 ## Portfolio 2.0 baseline
 

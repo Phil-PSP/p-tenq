@@ -2,6 +2,7 @@ import {expect,test} from "@playwright/test";
 
 test("command palette opens the terminal and enforces an allowlisted navigation command",async({page})=>{
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-motion-ready","true");
   await page.keyboard.press("Control+k");
   const palette=page.getByRole("dialog",{name:"Search"});
   await palette.getByRole("searchbox").fill("terminal");
@@ -25,6 +26,7 @@ test("visitor motion preferences persist and system reduction takes precedence",
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-motion","reduced");
+  await expect(page.locator("html")).toHaveAttribute("data-motion-ready","true");
   await page.getByLabel("Appearance",{exact:true}).click();
   await page.getByRole("combobox",{name:"Motion",exact:true}).selectOption("minimal");
   await expect(page.locator("html")).toHaveAttribute("data-motion","minimal");
@@ -72,6 +74,7 @@ test("technology categories, business card and presentation work",async({page,re
   await page.getByRole("button",{name:"Databases"}).click();
   await expect(page.locator(".universe-info")).toContainText("Databases");
   await page.goto("/card");
+  await expect(page.locator(".business-card .brand-mark img")).toHaveAttribute("src",/p-tenq-monogram\.png/);
   await expect.poll(()=>page.getByRole("img",{name:/QR code/}).evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   expect(await (await request.get("/api/card/vcard")).text()).toContain("BEGIN:VCARD");
   await page.goto("/presentation");
@@ -106,7 +109,11 @@ test("the remaining playground experiments perform their primary interactions",a
   await page.getByLabel("Type the text above").fill("Write");
   await expect(page.locator(".demo-values")).toContainText("100%");
   await page.goto("/playground/snake");
-  await page.getByRole("button",{name:"Start game"}).click();
+  const startGame=page.getByRole("button",{name:"Start game"});
+  await expect(startGame).toBeVisible();
+  await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now()+1000));
+  await startGame.click();
   await page.getByRole("button",{name:"Pause",exact:true}).click();
   await expect(page.getByRole("status")).toContainText("Paused.");
 });
