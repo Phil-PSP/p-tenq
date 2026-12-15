@@ -25,7 +25,7 @@ export async function saveAppearance(path:string,form:FormData){
   const {client}=await requireAdmin();
   if(!appearancePaths.includes(path))redirect("/admin");
   const split=(key:string)=>title(form,key).split(",").map(part=>part.trim()).filter(Boolean);
-  const valid=publicOptionsSchema.safeParse({motion:title(form,"motion"),availability:title(form,"availability"),
+  const valid=publicOptionsSchema.safeParse({motion:title(form,"motion"),
     wallpaper:title(form,"wallpaper"),particles:form.has("particles"),hidden:split("hidden"),order:split("order")});
   if(!valid.success||!motionLevels.includes(valid.data.motion)||valid.data.order.some(value=>!homepageOrder.includes(value))){
     notice(path,"Choose valid motion, wallpaper and section values.");
@@ -35,9 +35,12 @@ export async function saveAppearance(path:string,form:FormData){
   refresh();notice(path,"Appearance updated.");
 }
 export async function saveFlags(path:string,form:FormData){
-  const {client}=await requireAdmin();
+  const {client,member}=await requireAdmin();
   if(!appearancePaths.includes(path))redirect("/admin");
-  const rows=Object.keys(flagDefaults).map(feature_key=>({feature_key,enabled:form.has(feature_key),updated_at:new Date().toISOString()}));
+  const features=Object.keys(flagDefaults).filter(feature=>feature!=="client_portal"||member.role==="owner");
+  const enabled=features.some(feature=>form.has(feature));
+  if(enabled&&!form.has("confirm_verified_content"))notice(path,"Confirm the public content and setup before enabling features.");
+  const rows=features.map(feature_key=>({feature_key,enabled:form.has(feature_key),updated_at:new Date().toISOString()}));
   const {error}=await client.from("feature_flags").upsert(rows);
   if(error)notice(path,"Feature flags could not be saved.");
   refresh();notice(path,"Feature flags updated.");

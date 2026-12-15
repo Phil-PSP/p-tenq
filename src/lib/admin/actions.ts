@@ -6,7 +6,7 @@ import { contentSchema,groups,locales } from "@/lib/content/model";
 import { enquiryStates } from "@/lib/forms";
 import { requireAdmin } from "./auth";
 import { invalidatePublic,setPublication } from "./content";
-import { approveMedia,uploadMedia } from "./media";
+import { approveMedia,updateImageMetadata,uploadMedia } from "./media";
 import { repoName,syncGithub } from "./github";
 import {readDiagram} from "@/lib/immersive/architecture";
 
@@ -84,6 +84,15 @@ export async function approve(form:FormData){
   const issue=await approveMedia(session,id.data);
   if(!issue)invalidatePublic();
   notice("/admin/media",issue??"Media approved.");
+}
+export async function editImageMetadata(form:FormData){
+  const session=await requireAdmin();
+  const id=selectId(form);
+  const revision=z.coerce.number().int().positive().safeParse(form.get("revision"));
+  if(!id.success||!revision.success)notice("/admin/media","Select a current image.");
+  const issue=await updateImageMetadata(session,id.data,revision.data,form);
+  if(!issue)invalidatePublic();
+  notice("/admin/media",issue??"Image details saved.");
 }
 export async function addResume(form:FormData){
   const session=await requireAdmin();

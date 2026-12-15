@@ -8,11 +8,11 @@ Use `/admin/appearance`, `/admin/animations`, `/admin/homepage-sections`, `/admi
 
 | Configuration | Default and requirements |
 | --- | --- |
-| Immersive public demos | Enabled with the pre-upgrade browser-accessible fallbacks |
+| Immersive public demos | Disabled by default. Enable only after the related content, media and provider setup have been reviewed. Local draft preview enables the demos for owner review. |
 | Booking | Disabled. Set `P_TENQ_BOOKING_URL` and optionally `P_TENQ_CONSULTATION_URL` to an approved Cal.com, Calendly or Google Calendar HTTPS URL |
 | Guestbook | Disabled. Requires Supabase, Upstash and admin moderation |
 | Newsletter | Disabled. Requires Supabase, Upstash, Resend and `NEWSLETTER_FROM_EMAIL`. Set `NEWSLETTER_TEST_EMAIL` and a persistent `NEWSLETTER_SIGNING_SECRET` |
-| Estimator | Available without sample prices. Publish only configured rules from `/admin/collaborations` |
+| Estimator | Disabled until approved collaboration rules are configured in `/admin/collaborations` |
 | Ambient sound and speech | Disabled. Supply a licensed file under `public/editorial` and set `P_TENQ_AMBIENT_AUDIO_PATH` for audio. Speech requires a visitor click |
 | Seasonal accent | Disabled. Owner toggle applies the lightweight header accent |
 

@@ -1,5 +1,9 @@
 # Architecture
 
+The enterprise site uses localized business routes for services, solutions, industries, products, work, company, insights, FAQ and project discovery. The portfolio now lives under the founder page and Labs. Legacy paths redirect to the new canonical pages. The existing Next.js application, public repository and admin CMS power the new routes.
+
+The enterprise migrations add transactional quote and consultation intake, a private CRM workflow, and an owner-managed client portal. Public enquiries use the existing notification and abuse controls. The portal has separate row-level access policies, project assignments and private file downloads. [Database design](DATABASE_DESIGN.md) [Client portal](CLIENT_PORTAL.md)
+
 P-Tenq uses the Next.js App Router with TypeScript, Tailwind CSS, local fonts and a small set of reusable components, including a Radix Slot-based button. Server Components handle portfolio rendering. Client boundaries handle navigation, theme selection, gallery viewing, form validation, charts, analytics preferences and chat. The next-intl proxy uses English at the root and locale prefixes for French and German. Localized entries match by kind and slug, with English fallback indicated where content lists are shown.
 
 ## Routes

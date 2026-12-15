@@ -1,0 +1,53 @@
+import { expect, test } from "@playwright/test";
+
+test("production uses the original P-Tenq logo and blocks draft artwork",async({page,request})=>{
+  await page.goto("/");
+  await expect(page.getByRole("heading",{level:1})).toBeVisible();
+  await expect(page.getByText("Local draft preview.")).toHaveCount(0);
+  const favicon="/images/brand/p-tenq-favicon.png";
+  const monogram="/images/brand/p-tenq-monogram.png";
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href",favicon);
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href",monogram);
+  const logo=page.getByRole("link",{name:"P-Tenq",exact:true}).locator("img");
+  await expect(logo).toHaveAttribute("src","/images/brand/p-tenq-mark.webp");
+  await expect.poll(()=>logo.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(await request.get(favicon)).toBeOK();
+  await expect(await request.get(monogram)).toBeOK();
+  for(const path of ["/api/draft-brand/favicon.png","/api/draft-brand/p-tenq-bold.png",
+    "/api/draft-brand/p-tenq-monogram.png","/api/draft-brand/portrait.webp","/brand/p-tenq-bold.png"]){
+    expect((await request.get(path)).status(),path).toBe(404);
+  }
+  const optimization=await request.get("/_next/image",{
+    params:{url:"/api/draft-brand/p-tenq-bold.png",w:64,q:75}
+  });
+  expect(optimization.status()).toBe(400);
+});
+
+test("production excludes draft entries from pages, search and the sitemap",async({page,request})=>{
+  const draftTitle="Campus Helpdesk";
+  const draftPath="/work/campus-helpdesk";
+  await page.goto("/projects");
+  await expect(page.getByRole("main").getByText(draftTitle)).toHaveCount(0);
+  expect((await request.get(draftPath)).status()).toBe(404);
+
+  await page.goto(`/search?q=${draftTitle}`);
+  await expect(page.getByRole("status").getByText("0 results")).toBeVisible();
+  const search=await request.get(`/api/search?q=${draftTitle}`);
+  await expect(search).toBeOK();
+  expect(await search.json()).toEqual({results:[]});
+
+  const sitemap=await request.get("/sitemap.xml");
+  await expect(sitemap).toBeOK();
+  const xml=await sitemap.text();
+  expect(xml).toContain("/courses</loc>");
+  expect(xml).not.toContain("/work</loc>");
+  expect(xml).not.toContain(draftPath);
+  expect(xml).not.toContain("/services/software-engineering");
+  expect((await request.get("/services/software-engineering")).status()).toBe(404);
+  expect((await request.get("/products/ampcor-360")).status()).toBe(404);
+  expect((await request.get("/api/client/file/5924f402-22d7-41ae-a49b-a55e51653f73")).status()).toBe(404);
+  expect((await request.get("/company/founder")).status()).toBe(404);
+  expect((await request.get("/recruiter")).status()).toBe(404);
+  expect((await request.get("/client")).status()).toBe(404);
+  expect((await request.post("/api/business/enquiry",{data:{kind:"quote"}})).status()).toBe(503);
+});

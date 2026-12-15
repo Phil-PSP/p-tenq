@@ -1,12 +1,13 @@
 import "server-only";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
+import { localDrafts } from "@/lib/config";
 import { publicClient } from "@/lib/supabase/server";
-import {flagDefaults,type Flags} from "./model";
+import {flagDefaults,previewFlagDefaults,type Flags} from "./model";
 import {publicOptionsDefaults,publicOptionsSchema} from "./options";
 
-const loadPreferences=unstable_cache(async ()=>{
-  const flags:Flags={...flagDefaults};
+const loadPreferences=unstable_cache(async (preview:boolean)=>{
+  const flags:Flags={...(preview?previewFlagDefaults:flagDefaults)};
   const client=publicClient();
   if(!client) return {flags,appearance:publicOptionsDefaults};
   const [settings,known]=await Promise.all([
@@ -21,7 +22,7 @@ const loadPreferences=unstable_cache(async ()=>{
 },["ptenq-experience-settings"],{revalidate:120,tags:["experience-settings"]});
 
 export const experienceSettings=cache(async ()=>{
-  const config=await loadPreferences();
+  const config=await loadPreferences(localDrafts);
   return {...config,flags:{...config.flags,meeting_scheduler:config.flags.meeting_scheduler&&Boolean(bookingOptions().length)}};
 });
 

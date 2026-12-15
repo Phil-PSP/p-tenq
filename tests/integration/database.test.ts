@@ -39,8 +39,122 @@ beforeAll(async()=>{
       ('e0887b62-adf7-483a-9979-cd72ef54ca94','private-media','e0887b62-adf7-483a-9979-cd72ef54ca94.webp');
   `);
   await db.exec(await readFile("supabase/migrations/202612120002_immersive.sql","utf8"));
-});
+  await db.exec(await readFile("supabase/migrations/202612140003_enterprise_intake.sql","utf8"));
+  await db.exec(await readFile("supabase/migrations/202612140004_client_portal.sql","utf8"));
+  await db.exec(await readFile("supabase/migrations/202612150005_visual_media.sql","utf8"));
+  await db.exec(await readFile("supabase/migrations/202612150006_contact_recovery.sql","utf8"));
+},120000);
 afterAll(async()=>db.close());
+
+it("keeps legacy crops centered and exposes visual metadata only for approved public images",async()=>{
+  await db.query("update media_assets set focal_x=35,credit='Sample creator' where approved");
+  await expect(db.query("update media_assets set focal_y=101 where approved")).rejects.toThrow(/check constraint/);
+  await expect(db.query("update media_assets set width=800 where approved")).rejects.toThrow(/media_complete_dimensions/);
+  const original=await db.query("select focal_x,focal_y from media_assets where not approved");
+  expect(original.rows).toEqual([{focal_x:50,focal_y:50}]);
+  await db.exec("set role anon");
+  try {
+    const preview=await db.query("select file_name,credit,focal_x,focal_y from media_assets order by file_name");
+    expect(preview.rows).toEqual([{file_name:"approved.webp",credit:"Sample creator",focal_x:35,focal_y:50}]);
+  } finally {await db.exec("reset role");}
+});
+
+it("saves quote and consultation requests atomically, deduplicates retries and limits inbox access",async()=>{
+  const quote="75705fa5-ce1c-45d4-a4fd-45750a45a0ae";
+  const consultation="67bb7a90-7392-4d7a-9744-26d9328f97da";
+  const form=JSON.stringify({full_name:"Test Person",email:"enquiry@example.test",organization:"Fixture",enquiry_type:"Software Development Project",
+    subject:"Enterprise enquiry fixture",message:"A synthetic business workflow description.",budget_range:"",preferred_timeline:""});
+  await db.exec("set role service_role");
+  let id:string|undefined;
+  let appointmentId:string|undefined;
+  try{
+    const save=(kind:string,key:string)=>db.query<{id:string;reference:string;created:boolean}>(
+      "select * from submit_business_request($1,$2,$3,'en','{}')",[key,form,kind]);
+    const first=(await save("quote",quote)).rows[0];
+    const retry=(await save("quote",quote)).rows[0];
+    expect(first).toMatchObject({created:true});
+    expect(retry).toEqual({...first,created:false});
+    const meeting=(await save("consultation",consultation)).rows[0];
+    expect(meeting.created).toBe(true);
+    appointmentId=meeting.id;
+    id=first.id;
+  }finally{await db.exec("reset role");}
+  await db.exec("set role anon");
+  try{
+    await expect(db.query("select * from business_requests")).rejects.toThrow(/permission denied/);
+    await expect(db.query("select * from list_enterprise_leads('','','')")).rejects.toThrow(/permission denied/);
+  }finally{await db.exec("reset role");}
+  await db.exec(`set role authenticated;
+    select set_config('request.jwt.claim.sub','${user}',false);
+    select set_config('request.jwt.claims','{"aal":"aal1"}',false);`);
+  try{
+    await expect(db.query("select manage_enterprise_lead($1,1,'Qualified',null,'Test note')",[id])).rejects.toThrow(/Administrator required/);
+    await db.exec(`select set_config('request.jwt.claims','{"aal":"aal2"}',false);`);
+    expect((await db.query("select manage_enterprise_lead($1,1,'Qualified',null,'Test note')",[id])).rows).toEqual([{manage_enterprise_lead:true}]);
+    expect((await db.query("select manage_enterprise_lead($1,1,'Won',null,'Stale change')",[id])).rows).toEqual([{manage_enterprise_lead:false}]);
+    expect((await db.query("select note from lead_activity where contact_id=$1",[id])).rows).toEqual([{note:"Test note"}]);
+    expect((await db.query("select appointment_status from business_requests where kind='consultation'")).rows).toEqual([{appointment_status:"Requested"}]);
+    await expect(db.query("select manage_enterprise_lead($1,1,'Consultation Scheduled',null,'','Confirmed')",[appointmentId]))
+      .rejects.toThrow(/Confirm the appointment date and time/);
+    await db.query("select manage_enterprise_lead($1,1,'Consultation Scheduled',null,'','Confirmed',now()+interval '2 days')",[appointmentId]);
+    expect((await db.query("select appointment_status,appointment_at>now() as upcoming from business_requests where contact_id=$1",[appointmentId])).rows)
+      .toEqual([{appointment_status:"Confirmed",upcoming:true}]);
+    expect((await db.query("select old_appointment,new_appointment from lead_activity where contact_id=$1",[appointmentId])).rows)
+      .toEqual([{old_appointment:"Requested",new_appointment:"Confirmed"}]);
+  }finally{await db.exec("reset role");}
+});
+
+it("isolates client projects, private files, tickets and invoices across organizations",async()=>{
+  const clientA="8355c139-d50e-47ad-af7e-d590443a7703";
+  const clientB="b355c139-d50e-47ad-af7e-d590443a7703";
+  const editor="d355c139-d50e-47ad-af7e-d590443a7703";
+  const orgA="1017f402-22d7-41ae-a49b-a55e51653f73";
+  const orgB="2017f402-22d7-41ae-a49b-a55e51653f73";
+  const projectA="3914f402-22d7-41ae-a49b-a55e51653f73";
+  const projectB="4914f402-22d7-41ae-a49b-a55e51653f73";
+  const doc="5924f402-22d7-41ae-a49b-a55e51653f73";
+  await db.exec(`
+    insert into auth.users values ('${clientA}'),('${clientB}'),('${editor}');
+    insert into admin_users(user_id,role) values ('${editor}','editor');
+    insert into feature_flags(feature_key,enabled) values ('client_portal',true);
+    insert into organizations(id,name) values ('${orgA}','Synthetic North'),('${orgB}','Synthetic South');
+    insert into client_projects(id,organization_id,name) values ('${projectA}','${orgA}','North work'),('${projectB}','${orgB}','South work');
+    insert into project_items(project_id,kind,title,status,amount,currency) values ('${projectB}','invoice','South invoice','Pending',100,'GHS');
+    insert into project_documents(id,project_id,name,storage_path) values ('${doc}','${projectB}','test.pdf','${projectB}/${doc}.pdf');
+    insert into storage.objects values ('${doc}','client-documents','${projectB}/${doc}.pdf');
+    set role authenticated;
+    select set_config('request.jwt.claim.sub','${user}',false);
+    select set_config('request.jwt.claims','{"aal":"aal2"}',false);
+    select set_client_assignment('${projectA}','${clientA}','north@example.test',true);
+    select set_client_assignment('${projectB}','${clientB}','south@example.test',true);
+    select set_config('request.jwt.claim.sub','${clientA}',false);
+    select set_config('request.jwt.claims','{"aal":"aal1"}',false);
+  `);
+  try{
+    expect((await db.query("select name from client_projects")).rows).toEqual([{name:"North work"}]);
+    expect((await db.query("select * from project_items where project_id=$1",[projectB])).rows).toEqual([]);
+    expect((await db.query("select * from project_documents where id=$1",[doc])).rows).toEqual([]);
+    expect((await db.query("select * from storage.objects where bucket_id='client-documents'")).rows).toEqual([]);
+    await expect(db.query("select submit_client_note($1,'support','Synthetic ticket','Synthetic message')",[projectB])).rejects.toThrow(/Project access required/);
+    const ticket=(await db.query<{id:string}>("select submit_client_note($1,'support','Synthetic ticket','Synthetic message') as id",[projectA])).rows[0].id;
+    await db.exec(`select set_config('request.jwt.claim.sub','${clientB}',false);`);
+    await expect(db.query("select reply_to_client_ticket($1,'Outside tenant')",[ticket])).rejects.toThrow(/Ticket access required/);
+    expect((await db.query("select name from project_documents")).rows).toEqual([{name:"test.pdf"}]);
+    await db.exec(`select set_config('request.jwt.claim.sub','${editor}',false);
+      select set_config('request.jwt.claims','{"aal":"aal2"}',false);`);
+    expect((await db.query("update feature_flags set enabled=false where feature_key='client_portal' returning enabled")).rows).toEqual([]);
+    await db.exec(`select set_config('request.jwt.claim.sub','${user}',false);
+      select set_client_assignment('${projectA}','${clientA}','',false);
+      select set_config('request.jwt.claim.sub','${clientA}',false);
+      select set_config('request.jwt.claims','{"aal":"aal1"}',false);`);
+    expect((await db.query("select * from client_projects")).rows).toEqual([]);
+    expect((await db.query("select * from organization_members")).rows).toEqual([]);
+  }finally{await db.exec("reset role");}
+  await db.exec(`update feature_flags set enabled=false where feature_key='client_portal'; set role authenticated;
+    select set_config('request.jwt.claim.sub','${clientB}',false);`);
+  try{expect((await db.query("select name from client_projects")).rows).toEqual([]);}
+  finally{await db.exec("reset role");}
+});
 
 it("isolates drafts, private media and inbox from anonymous visitors",async()=>{
   await db.exec("set role anon");

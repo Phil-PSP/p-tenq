@@ -1,0 +1,181 @@
+import Image from "next/image";
+import Link from "next/link";
+import Markdown from "react-markdown";
+import { notFound } from "next/navigation";
+import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
+import { localized, type Locale } from "@/i18n/paths";
+import { catalogEntries } from "@/lib/business/public";
+import { catalogKinds, industrySolutions, solutionServices, type CatalogKind } from "@/lib/business/catalog";
+import { entryHref, type Entry } from "@/lib/content/model";
+import { entries, findEntry } from "@/lib/content/repository";
+import { localDrafts, siteUrl } from "@/lib/config";
+import { BusinessFaq, BusinessLink, BusinessProcess, TopicGrid } from "./business-home";
+import { EntryCard } from "./entry-card";
+import { Gallery } from "./gallery";
+import { enterprisePreview } from "@/lib/business/editorial-preview";
+import { draftPortraitSrc } from "@/lib/content/draft-brand";
+import { entryVisual, VisualFigure } from "./visual-media";
+import { productLandscape, topicVisual, visuals, type VisualAsset } from "@/lib/content/visual-assets";
+import type { ReactNode } from "react";
+
+const draftNotice={
+  en:"Draft for owner review. Confirm classification, scope and permission before publication.",
+  fr:"Brouillon pour validation. Vérifiez la classification, le périmètre et les droits avant publication.",
+  de:"Entwurf zur Freigabe. Prüfen Sie Einstufung, Umfang und Rechte vor der Veröffentlichung.",
+};
+
+export function Breadcrumbs({locale,section,detail}:{locale:Locale;section:BusinessKey;detail?:string}) {
+  const c=businessCopy(locale);
+  return <nav aria-label={["Breadcrumb","Fil d’Ariane","Brotkrumennavigation"][["en","fr","de"].indexOf(locale)]} className="business-crumbs">
+    <ol><li><Link href={localized(locale,"/")}>{c.home}</Link></li>
+      {(section==="founder"||section==="philosophy")&&<li><Link href={localized(locale,"/company")}>{c.labels.company}</Link></li>}
+      <li>{detail?<Link href={localized(locale,businessPaths[section])}>{c.labels[section]}</Link>:<span aria-current="page">{c.labels[section]}</span>}</li>
+      {detail&&<li aria-current="page">{detail}</li>}</ol>
+  </nav>;
+}
+
+const pageVisuals: Partial<Record<BusinessKey,VisualAsset>>={company:visuals.studio,labs:visuals.labs,insights:visuals.editorial,products:productLandscape};
+
+export function BusinessPageHead({locale,section,title,description,children,art,detail=Boolean(title)}: {
+  locale:Locale;section:BusinessKey;title?:string;description?:string;children:ReactNode;art?:VisualAsset;detail?:boolean;
+}) {
+  const c=businessCopy(locale);
+  const visual=art??(!title?pageVisuals[section]:undefined);
+  const heading=title??c.labels[section];
+  return <div className="business business-inner" data-business-page={section}><div className="site-width page">
+    <Breadcrumbs locale={locale} section={section} detail={detail?title:undefined}/>
+    <header className={"business-page-head"+(visual?" business-page-head-visual":"")}>
+      <div><h1>{heading}</h1>{description&&description!==heading&&<p>{description}</p>}</div>
+      {visual&&<VisualFigure asset={visual} locale={locale} priority className="business-page-art"/>}
+    </header>
+    {children}
+  </div></div>;
+}
+
+export function businessDescription(locale:Locale,section:BusinessKey) {
+  const c=businessCopy(locale);
+  const descriptions:Partial<Record<BusinessKey,string>>={
+    services:c.serviceIntro, solutions:c.challengeHeading, industries:c.industryHeading, work:c.workHeading,
+    products:{en:"Explore software for organizing operations, connecting data and supporting everyday workflows.",
+      fr:"Découvrez des logiciels pour organiser les opérations, relier les données et soutenir le travail quotidien.",
+      de:"Entdecken Sie Software, die Abläufe organisiert, Daten verbindet und die tägliche Arbeit unterstützt."}[locale],
+    company:c.companyIntro, founder:c.founderIntro, insights:c.insightsHeading,
+    quote:c.finalIntro, consultation:c.discuss, philosophy:c.principlesHeading,
+  };
+  return descriptions[section]??c.labels[section];
+}
+
+export function StructuredData({data}:{data:Record<string,unknown>}) {
+  if(localDrafts) return null;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(data).replaceAll("<","\\u003c")}}/>;
+}
+
+export async function CatalogPage({locale,kind,slug}:{locale:Locale;kind:CatalogKind;slug?:string}) {
+  const c=businessCopy(locale);
+  const collection=await catalogEntries(kind,locale);
+  if(!slug) return <BusinessPageHead locale={locale} section={kind} description={businessDescription(locale,kind)}>
+    {collection.length>0&&<TopicGrid items={collection} base={kind} locale={locale} headingLevel={2}/>}
+    {!collection.length&&kind!=="solutions"&&<p className="prose">{c.purpose}</p>}
+    {kind==="solutions"&&<section className="section-block"><h2>{c.processHeading}</h2><BusinessProcess locale={locale}/></section>}
+    <div className="business-actions"><BusinessLink locale={locale} to="quote" primary/><BusinessLink locale={locale} to="consultation"/></div>
+  </BusinessPageHead>;
+  const item=collection.find(value=>value.slug===slug);
+  if(!item) notFound();
+  const linkedKind=kind==="solutions"?"services":"solutions";
+  const linkedSlugs=kind==="industries"?industrySolutions[slug]:kind==="solutions"?solutionServices[slug]:item.entry?.tags;
+  const [projects,linked,gallery]=await Promise.all([entries("projects",locale),
+    linkedSlugs?.length?catalogEntries(linkedKind,locale):Promise.resolve([]),
+    kind==="products"&&item.entry?entries("gallery",locale):Promise.resolve([])]);
+  const related=projects.filter(project=>project.verified&&project.status==="published"&&(project.slug===slug||project.tags.includes(slug)));
+  const screenshots=gallery.filter(asset=>asset.verified&&asset.status==="published"&&asset.category===slug&&asset.media_url);
+  const relatedCatalog=linked.filter(candidate=>linkedSlugs?.includes(candidate.slug));
+  const cover=entryVisual(item.entry,locale);
+  return <BusinessPageHead locale={locale} section={kind} title={item.title} description={item.summary} art={kind==="products"?undefined:cover??topicVisual(kind,slug)}>
+    {item.entry&&kind==="services"&&<StructuredData data={{"@context":"https://schema.org","@type":"Service",name:item.title,description:item.summary,
+      url:siteUrl+localized(locale,entryHref(item.entry)),provider:{"@type":"Organization",name:"P-Tenq",url:siteUrl}}}/>}
+    <article lang={item.locale}>
+      {item.draftBody&&<p className="notice" lang={locale}>{draftNotice[locale]}</p>}
+      {item.stage&&<p className="business-stage">{item.stage}</p>}
+      {kind==="products"&&cover&&<VisualFigure asset={cover} locale={locale} priority shape="screen" className="business-product-device"/>}
+      {(item.entry?.body||item.draftBody)&&<div className="prose"><Markdown disallowedElements={["img"]}>{item.entry?.body||item.draftBody}</Markdown></div>}
+      {item.capabilities&&<section className="section-block"><h2>{{en:"Capabilities",fr:"Capacités",de:"Leistungsumfang"}[locale]}</h2>
+        <ul className="business-values">{item.capabilities.map(value=><li key={value}>{value}</li>)}</ul>
+      </section>}
+    </article>
+    {screenshots.length>0&&<section className="section-block"><h2>{{en:"Product screenshots",fr:"Captures du produit",de:"Produktansichten"}[locale]}</h2><Gallery items={screenshots} locale={locale} presentation="screens"/></section>}
+    {kind==="services"&&<section className="section-block"><h2>{c.processHeading}</h2><BusinessProcess locale={locale}/></section>}
+    {related.length>0&&<section className="section-block"><h2>{c.labels.work}</h2><div className="entry-grid">{related.map(project=><EntryCard key={project.id} entry={project} locale={locale}/>)}</div></section>}
+    {relatedCatalog.length>0&&<section className="section-block"><h2>{c.labels[linkedKind]}</h2><TopicGrid items={relatedCatalog} base={linkedKind} locale={locale}/></section>}
+    <div className="business-actions">
+      {kind==="products"&&item.entry?<Link className="business-button business-primary" href={localized(locale,"/contact")+"?"+new URLSearchParams({enquiry:"demo",product:slug})}>
+        {{en:"Request a demonstration",fr:"Demander une démonstration",de:"Demo anfragen"}[locale]}</Link>:
+        kind!=="products"&&<BusinessLink locale={locale} to="consultation" primary/>}
+      <BusinessLink locale={locale} to="quote"/>
+    </div>
+  </BusinessPageHead>;
+}
+
+export async function CompanyPage({locale,section,portfolio}:{locale:Locale;section:"company"|"founder"|"philosophy";portfolio?:ReactNode}) {
+  const c=businessCopy(locale);
+  const collection=section==="company"?[]:await entries(section==="founder"?"about":"philosophy",locale);
+  const published=collection.filter(item=>item.verified&&item.status==="published");
+  const company=section==="company"?await findEntry("homepage","company-overview",locale):null;
+  const profile=published[0];
+  const localProfile=localDrafts?collection[0]:null;
+  const draftFounder=section==="founder"&&!profile&&!localProfile?(await enterprisePreview())?.founder:null;
+  const draftPortrait=section==="founder"&&(draftFounder||localProfile?.status==="draft")?draftPortraitSrc():null;
+  if(section==="founder"&&!profile&&!localProfile&&!draftFounder) notFound();
+  const renderProfile=(item:Entry)=>{
+    const photo=entryVisual(item,locale);
+    return <article lang={item.locale} className="prose">
+    <h2>{item.title}</h2>{photo&&<VisualFigure asset={photo} locale={locale} shape="portrait" className="business-profile-portrait"/>}
+    {draftPortrait&&item.status==="draft"&&
+      <Image src={draftPortrait} alt={item.title} width={280} height={340} unoptimized className="business-portrait"/>}
+    {item.summary&&<p>{item.summary}</p>}
+    <Markdown disallowedElements={["img"]}>{item.body}</Markdown>
+  </article>;};
+  return <BusinessPageHead locale={locale} section={section} title={company?.title} detail={false} description={company?.summary||businessDescription(locale,section)}>
+    {section==="company"&&<>
+      <StructuredData data={{"@context":"https://schema.org","@type":"Organization",name:"P-Tenq",url:siteUrl,description:c.companyIntro}}/>
+      {company?.body?<article lang={company.locale} className="prose"><Markdown disallowedElements={["img"]}>{company.body}</Markdown></article>:<>
+      <div className="business-grid company-purpose">
+        <section className="business-tile"><h2>{{en:"Mission",fr:"Mission",de:"Mission"}[locale]}</h2><p>{c.mission}</p></section>
+        <section className="business-tile"><h2>{{en:"Vision",fr:"Vision",de:"Vision"}[locale]}</h2><p>{c.vision}</p></section>
+      </div>
+      <section className="section-block"><h2>{c.introduction}</h2><p className="prose">{c.purpose}</p></section>
+      <section className="section-block"><h2>{c.principlesHeading}</h2><ul className="business-values">{c.values.map(value=><li key={value}>{value}</li>)}</ul></section>
+      </>}
+      <div className="business-actions">{(await entries("about",locale)).length>0&&<BusinessLink locale={locale} to="founder"/>}<BusinessLink locale={locale} to="philosophy"/><BusinessLink locale={locale} to="labs"/>
+        {(await entries("journal",locale)).length>0&&<BusinessLink locale={locale} to="insights"/>}</div>
+    </>}
+    {published.map(item=><div key={item.id}>{renderProfile(item)}</div>)}
+    {published.length===0&&localProfile&&renderProfile(localProfile)}
+    {draftFounder&&<article lang="en" className="prose">
+      <p lang={locale} className="notice">{draftNotice[locale]}</p><h2>{draftFounder.name}</h2>
+      {draftPortrait&&<Image src={draftPortrait} alt="Founder portrait for review" width={280} height={340} unoptimized className="business-portrait"/>}
+      <p>{draftFounder.summary}</p><Markdown disallowedElements={["img"]}>{draftFounder.body}</Markdown>
+    </article>}
+    {section==="founder"&&profile&&<StructuredData data={{"@context":"https://schema.org","@type":"Person",name:profile.title,url:siteUrl+localized(locale,"/company/founder"),description:profile.summary}}/>}
+    {section==="founder"&&portfolio}
+    {section==="philosophy"&&<><ul className="business-values">{c.values.map(value=><li key={value}>{value}</li>)}</ul>
+      <section className="section-block"><h2>{c.processHeading}</h2><BusinessProcess locale={locale}/></section></>}
+  </BusinessPageHead>;
+}
+
+export async function FaqPage({locale,query}:{locale:Locale;query:string}) {
+  const c=businessCopy(locale);
+  const saved=(await entries("faq",locale)).filter(item=>item.verified&&item.status==="published"||localDrafts&&item.status==="draft");
+  const extra=saved.filter(item=>
+    [item.title,item.summary,item.body].join(" ").toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale)));
+  return <BusinessPageHead locale={locale} section="faq">
+    <form className="toolbar business-search" method="get"><label>{{en:"Search questions",fr:"Rechercher une question",de:"Fragen durchsuchen"}[locale]}<input name="q" type="search" defaultValue={query} maxLength={120}/></label>
+      <button className="button button-primary" type="submit">{{en:"Search",fr:"Rechercher",de:"Suchen"}[locale]}</button></form>
+    {!extra.length&&<BusinessFaq locale={locale} query={query}/>}
+    {extra.length>0&&<div className="business-faq">{extra.map(item=><details key={item.id} lang={item.locale}><summary>{item.title}</summary><div className="prose"><Markdown disallowedElements={["img"]}>{item.body||item.summary}</Markdown></div></details>)}</div>}
+    <div className="business-actions"><BusinessLink locale={locale} to="contact" primary>{c.discuss}</BusinessLink></div>
+  </BusinessPageHead>;
+}
+
+export function isCatalogKind(value:string):value is CatalogKind {
+  return catalogKinds.some(kind=>kind===value);
+}

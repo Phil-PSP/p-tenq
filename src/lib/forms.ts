@@ -6,6 +6,8 @@ export const enquiryTypes = ["Employment Opportunity","Software Development Proj
 export const enquiryStates = ["New","Read","In Discussion","Responded","Closed","Spam","Archived"] as const;
 export const contactSchema = z.object({
   full_name:z.string().trim().min(2).max(100),email:z.email().max(254),
+  phone:z.string().trim().max(35).regex(/^[+0-9().\s-]*$/).optional(),
+  locale:z.enum(["en","fr","de"]).optional(),
   organization:z.string().trim().max(150),enquiry_type:z.enum(enquiryTypes),
   subject:z.string().trim().min(3).max(200),message:z.string().trim().min(10).max(5000),
   budget_range:z.string().trim().max(80),preferred_timeline:z.string().trim().max(120),

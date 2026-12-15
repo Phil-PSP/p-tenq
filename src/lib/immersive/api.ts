@@ -19,9 +19,9 @@ export async function immersiveApi(request:Request,endpoint:string[]){
     if(endpoint[0]==="achievements"&&endpoint.length===3&&endpoint[2]==="document")return resource(request,endpoint[1],"achievements");
     if(path==="card/vcard"){
       if(!(await experienceSettings()).flags.digital_business_card)return apiError("Business card unavailable.",404);
-      return new Response(["BEGIN:VCARD","VERSION:3.0","FN:Qhophi Etornam","N:Etornam;Qhophi;;;","ORG:P-Tenq",
+      return new Response(["BEGIN:VCARD","VERSION:3.0","FN:P-Tenq","N:;;;;","ORG:P-Tenq",
         "URL:"+safeVCard(siteUrl),"END:VCARD",""].join("\r\n"),{headers:{"Content-Type":"text/vcard; charset=utf-8",
-        "Content-Disposition":'attachment; filename="qhophi-etornam.vcf"'}});
+        "Content-Disposition":'attachment; filename="p-tenq.vcf"'}});
     }
     if(path==="playground/demo"&&(await experienceSettings()).flags.playground){
       return Response.json({method:"GET",sample:{id:1,title:"P-Tenq Playground",category:"Local API demonstration"}},{headers:{"Cache-Control":"no-store"}});

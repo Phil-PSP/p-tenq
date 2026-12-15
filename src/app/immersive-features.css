@@ -150,7 +150,7 @@
 .article-toc a {font-size:13px;color:var(--blue)}
 .journal-body[data-size=large] {font-size:1.17rem}
 .journal-body[data-size=largest] {font-size:1.34rem}
-[data-reading=focus] .site-header,[data-reading=focus] .site-footer,[data-reading=focus] .chat-launch {display:none}
+[data-reading=focus] .site-header,[data-reading=focus] .site-footer,[data-reading=focus] .contact-launchers {display:none}
 .hljs-keyword,.hljs-selector-tag,.hljs-doctag {color:var(--blue)}
 .hljs-string,.hljs-attr,.hljs-number {color:color-mix(in srgb,var(--blue) 43%,var(--text))}
 .hljs-comment {color:var(--muted)}

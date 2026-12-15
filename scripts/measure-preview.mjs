@@ -20,11 +20,11 @@ try{
       });
       const response=await page.goto(url,{waitUntil:"networkidle"});
       if(!response?.ok())throw new Error("Preview did not return HTTP 200.");
-      await page.locator(".hero-art img").evaluate(img=>img.decode());
+      await page.locator(".business-hero-art img").evaluate(img=>img.decode());
       await page.waitForFunction(()=>globalThis.previewMetrics.lcp>0,undefined,{timeout:3000}).catch(()=>{});
       const measurements=await page.evaluate(()=>{
         const navigation=performance.getEntriesByType("navigation")[0];
-        const source=document.querySelector(".hero-art img")?.currentSrc;
+        const source=document.querySelector(".business-hero-art img")?.currentSrc;
         const image=performance.getEntriesByName(source??"","resource")[0];
         const {lcp,shifts}=globalThis.previewMetrics;
         let cls=0,session=0,first=-Infinity,last=-Infinity;

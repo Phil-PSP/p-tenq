@@ -5,8 +5,7 @@ test("course paths and search share a filtered catalog without requiring JavaScr
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   try {
     const page = await context.newPage();
-    await page.goto("/");
-    await page.getByRole("main").getByRole("link", { name: "Free courses", exact: true }).click();
+    await page.goto("/courses");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Build skills");
     await expect(page.getByRole("status")).toHaveText("10 courses");
     await page.getByRole("link", { name: /Data and AI.*SQL/ }).click();

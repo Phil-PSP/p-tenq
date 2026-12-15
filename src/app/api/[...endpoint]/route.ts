@@ -6,6 +6,7 @@ import { serviceClient,sessionClient } from "@/lib/supabase/server";
 import { invalidatePublic } from "@/lib/admin/content";
 import { siteUrl } from "@/lib/config";
 import { immersiveApi } from "@/lib/immersive/api";
+import { businessIntake } from "@/lib/business/api";
 
 export const runtime="nodejs";
 export const maxDuration=30;
@@ -38,6 +39,11 @@ export async function GET(request:Request,context:Context){
       if(error)return apiError("Publication maintenance failed.",503);
       const {error:pruning}=await client.rpc("prune_experience");
       if(pruning)return apiError("Community retention maintenance could not run.",503);
+      const retention=Number(process.env.PTENQ_ARCHIVED_LEAD_RETENTION_DAYS??0);
+      if(retention){
+        const {error:leadRetention}=await client.rpc("prune_archived_enterprise_leads",{retention_days:retention});
+        if(leadRetention) return apiError("Enterprise retention maintenance could not run.",503);
+      }
       if(data)invalidatePublic();
       return Response.json({published:data});
     }
@@ -52,6 +58,7 @@ export async function POST(request:Request,context:Context){
   const path=endpoint.join("/");
   try{
     if(path==="contact")return await contact(request);
+    if(path==="business/enquiry")return await businessIntake(request);
     if(path==="chat")return await chat(request);
     if(path==="analytics/event")return await analytics(request);
     if(endpoint[0]==="admin")return await adminApi(request,endpoint.slice(1));

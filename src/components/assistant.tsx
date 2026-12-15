@@ -28,7 +28,7 @@ export function Assistant({locale,enabled,speech=false}:{locale:Locale;enabled:b
     mode==="Professional Services"?["What services are available?","How do I start a collaboration?"]:
     mode==="Engineering Journal"?["What articles are published?","What topics does the journal explore?"]:
     mode==="Software Projects"?["What problem does this project address?","Which features are planned?"]:
-    ["Which projects has Qhophi worked on?","What are his technical skills?"];
+    ["Which projects have been published?","What skills are documented?"];
   useEffect(()=>{
     const open=()=>{if(!dialog.current?.open){dialog.current?.showModal();input.current?.focus();}};
     document.addEventListener("ptenq:assistant",open);
@@ -66,7 +66,7 @@ export function Assistant({locale,enabled,speech=false}:{locale:Locale;enabled:b
     } finally {if(controller.current===active){controller.current=null;setWorking(false);}}
   }
   return <>
-    <Button className="chat-launch" onClick={()=>{dialog.current?.showModal();input.current?.focus();}}><Sparkles size={17}/> P-Tenq AI</Button>
+    <Button className="chat-launch" aria-label="P-Tenq AI" onClick={()=>{dialog.current?.showModal();input.current?.focus();}}><Sparkles size={17} aria-hidden="true"/><span className="chat-launch-label">P-Tenq AI</span></Button>
     <dialog className="chat-dialog" ref={dialog} aria-label={t.assistant} onClose={()=>{if(speech&&"speechSynthesis" in window)window.speechSynthesis.cancel();}}>
       <header className="chat-top"><h2>P-Tenq AI</h2><button type="button" className="icon-button" aria-label={t.close} onClick={()=>dialog.current?.close()}><X size={19}/></button></header>
       {!enabled?<p className="empty">{t.unavailable}</p>:<>

@@ -2,8 +2,9 @@
 
 import { createContext,useCallback,useContext,useEffect,useId,useRef,useState,useSyncExternalStore,type ReactNode } from "react";
 import { motionLevels,motionStorageKey,type MotionLevel } from "@/lib/immersive/model";
+import type { Locale } from "@/lib/content/model";
 
-export const timing={micro:150,button:200,card:300,section:650,hero:900,page:350} as const;
+export const timing={instant:100,micro:150,fast:220,normal:350,reveal:500,slow:800} as const;
 export const easing={standard:[.22,1,.36,1],entrance:[.16,1,.3,1],exit:[.4,0,1,1]} as const;
 const MotionContext=createContext({level:"minimal" as MotionLevel,preference:"full" as MotionLevel,setPreference:(_value:MotionLevel)=>{void _value;}});
 const reducedMotionQuery="(prefers-reduced-motion: reduce)";
@@ -52,11 +53,17 @@ export function MotionPreferenceProvider({initial,children}:{initial:MotionLevel
 
 export const useMotionPreference=()=>useContext(MotionContext);
 
-export function MotionControl(){
+const motionLabels:Record<Locale,{label:string;full:string;reduced:string;minimal:string}>={
+  en:{label:"Motion",full:"Full motion",reduced:"Reduced motion",minimal:"Minimal motion"},
+  fr:{label:"Animations",full:"Animations complètes",reduced:"Animations réduites",minimal:"Animations minimales"},
+  de:{label:"Bewegung",full:"Volle Bewegung",reduced:"Weniger Bewegung",minimal:"Minimale Bewegung"}
+};
+export function MotionControl({locale="en"}:{locale?:Locale}){
   const {preference,setPreference}=useMotionPreference();
   const id=useId();
-  return <div className="motion-choice"><label htmlFor={id}>Motion</label><select id={id} value={preference} onChange={event=>setPreference(event.target.value as MotionLevel)}>
-    <option value="full">Full motion</option><option value="reduced">Reduced motion</option><option value="minimal">Minimal motion</option>
+  const labels=motionLabels[locale];
+  return <div className="motion-choice"><label htmlFor={id}>{labels.label}</label><select id={id} value={preference} onChange={event=>setPreference(event.target.value as MotionLevel)}>
+    <option value="full">{labels.full}</option><option value="reduced">{labels.reduced}</option><option value="minimal">{labels.minimal}</option>
   </select></div>;
 }
 
@@ -77,8 +84,10 @@ export function MotionReveal({children,className,delay=0}:{children:ReactNode;cl
       void import("motion/mini").then(({animate})=>{
         if(disposed) return;
         revealed.current=true;
-        const animation=animate(element,{transform:["translateY(10px)","translateY(0)"],opacity:[.9,1]},
-          {duration:timing.section/1000,delay,ease:[...easing.entrance]});
+        const animation=animate(element,{
+          transform:["translate3d(0, 10px, 0)","translate3d(0, 0, 0)"],
+          opacity:[.72,1]
+        },{duration:timing.reveal/1000,delay,ease:[...easing.entrance]});
         cancel=()=>animation.cancel();
       }).catch(()=>{
         // The section stays visible if the animation library fails to load.

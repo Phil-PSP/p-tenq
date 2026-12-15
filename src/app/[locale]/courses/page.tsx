@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Markdown from "react-markdown";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Database, FlaskConical, Globe, Terminal } from "lucide-react";
@@ -8,6 +9,7 @@ import { learning, learningTitle } from "@/i18n/learning";
 import { locales, localized } from "@/i18n/paths";
 import { localDrafts } from "@/lib/config";
 import { learningArt } from "@/lib/content/learning-art";
+import { findEntry } from "@/lib/content/repository";
 import { courses, courseTopics } from "@/lib/courses";
 import { experienceSettings } from "@/lib/immersive/settings";
 import "./courses.css";
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CoursesPage({ params, searchParams }: Props) {
   const { locale } = await params;
   if (!hasLocale(locales, locale)) notFound();
-  const [filters, { flags }] = await Promise.all([searchParams, experienceSettings()]);
+  const [filters, { flags },overview] = await Promise.all([searchParams, experienceSettings(),findEntry("homepage","academy-overview",locale)]);
   const t = learning[locale];
   const path = localized(locale, "/courses");
   const topic = courseTopics.find(value => value === filters.topic) ?? "";
@@ -56,7 +58,7 @@ export default async function CoursesPage({ params, searchParams }: Props) {
         <div className="course-hero-copy">
           <p className="eyebrow">{learningTitle[locale]}</p>
           <h1 id="course-title">{t.headline}</h1>
-          <p>{t.intro}</p>
+          <p>{overview?.locale===locale&&overview.summary||t.intro}</p>
           <a href="#course-catalog" className="button button-primary">{t.browse}<ArrowDown aria-hidden="true" size={17} /></a>
         </div>
         <small className="course-credit">{t.photo} <a href={learningArt.workbench.source}>{learningArt.workbench.author}</a></small>
@@ -64,6 +66,7 @@ export default async function CoursesPage({ params, searchParams }: Props) {
     </section>
 
     <div className="site-width course-content">
+      {overview?.locale===locale&&overview.body&&<div className="prose section-block"><Markdown disallowedElements={["img"]}>{overview.body}</Markdown></div>}
       <section aria-labelledby="learning-paths">
         <h2 id="learning-paths">{t.paths}</h2>
         <div className="course-paths">

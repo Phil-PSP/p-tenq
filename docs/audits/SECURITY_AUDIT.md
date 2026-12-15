@@ -1,0 +1,8 @@
+# Security and privacy audit
+
+- The admin session checks Supabase identity, active membership and MFA assurance level AAL2. The database independently enforces publication and administrative roles. See [administrative authorization](../../src/lib/admin/auth.ts) and [Supabase row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security).
+- Content validation limits lengths, links and markup. Article and CMS rendering escape HTML. Public search uses the anonymous published-content RPC. Draft files are runtime reads for local previews and are excluded from output tracing.
+- Enquiries validate origin, payload and idempotency, then apply Upstash limits. Quote and consultation persistence use the existing transaction. Private attachments and client documents use scoped access policies. The phone and reply-status migration extends the private inbox without changing its policies.
+- Review [database tests](../../tests/integration/database.test.ts) and [test results](../testing/TEST_RESULTS.md) for publication, anonymous access, MFA and tenant isolation. Staging sessions, a genuine Redis quota response and actual email delivery require configured providers.
+- Record which providers process contact details, hosting logs, storage, rate limiting, model requests and email. Establish retention and deletion rules before enabling a customer inbox on production. Confirm which registration, disclosure and cross-border obligations apply with the owner and qualified advice. [Ghana Data Protection Commission guidance](https://dpc.gov.gh/for-organisations/)
+- A verified sending domain, sender and recipient are needed for a Resend delivery test. [Resend domain documentation](https://resend.com/docs/dashboard/domains/introduction)

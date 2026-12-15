@@ -2,7 +2,7 @@ import "server-only";
 import { z } from "zod";
 
 export const localDrafts = process.env.NODE_ENV === "development" ||
-  (process.env.P_TENQ_LOCAL_PREVIEW === "1" && !process.env.VERCEL);
+  (process.env.P_TENQ_LOCAL_PREVIEW === "1" && !process.env.VERCEL && !process.env.NETLIFY);
 export const siteUrl = validUrl(process.env.NEXT_PUBLIC_SITE_URL) ?? "http://localhost:3000";
 
 function validUrl(value: string | undefined) {
@@ -17,7 +17,16 @@ export const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 export const redisConfig = process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
   ? {url:process.env.UPSTASH_REDIS_REST_URL,token:process.env.UPSTASH_REDIS_REST_TOKEN} : null;
 export const contactEnabled = Boolean(databaseConfig && serviceKey && redisConfig);
+export const businessIntakeEnabled = contactEnabled && process.env.PTENQ_BUSINESS_INTAKE==="true";
+export const clientPortalEnabled = Boolean(databaseConfig && serviceKey && redisConfig && process.env.PTENQ_CLIENT_PORTAL==="true");
 export const analyticsEnabled = contactEnabled && process.env.ANALYTICS_ENABLED === "true";
+const whatsappNumber = process.env.P_TENQ_WHATSAPP_NUMBER?.trim();
+export const whatsappHref = process.env.PTENQ_PUBLIC_CONTACT_APPROVED==="true"&&whatsappNumber&&/^\+[1-9]\d{1,14}$/.test(whatsappNumber)
+  ? `https://wa.me/${whatsappNumber.slice(1)}` : null;
+export const businessEmail = process.env.PTENQ_PUBLIC_CONTACT_APPROVED==="true"?
+  z.email().safeParse(process.env.PTENQ_PUBLIC_CONTACT_EMAIL?.trim()).data:null;
+export const businessPhone=process.env.PTENQ_PUBLIC_CONTACT_APPROVED==="true"?
+  z.string().regex(/^\+[1-9]\d{1,14}$/).safeParse(process.env.PTENQ_PUBLIC_CONTACT_PHONE?.trim()).data:null;
 
 function positiveNumber(raw: string | undefined, fallback: number, ceiling: number, integer = true) {
   if (!raw) return fallback;

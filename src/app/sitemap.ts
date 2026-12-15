@@ -6,17 +6,33 @@ import { localDrafts,siteUrl } from "@/lib/config";
 import {experienceLinks} from "@/lib/immersive/model";
 import {experienceSettings} from "@/lib/immersive/settings";
 import {experiments} from "@/lib/immersive/playground";
+import { businessPaths } from "@/i18n/business";
+import { catalogKinds } from "@/lib/business/catalog";
+import { catalogEntries } from "@/lib/business/public";
+import { indexableCollection } from "@/lib/content/discovery";
+
+export const revalidate=120;
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
   if(localDrafts) return [];
   const output:MetadataRoute.Sitemap=[];
   const {flags}=await experienceSettings();
   const featurePaths=experienceLinks(flags).map(item=>item.href)
-    .concat(flags.playground?Object.keys(experiments).map(slug=>"/playground/"+slug):[]);
+    .concat(flags.playground?Object.keys(experiments).map(slug=>"/labs/playground/"+slug):[]);
+  const redirected=new Set(["about","projects","case-studies","journal","philosophy","search","privacy","terms"]);
+  const marketing=Object.values(businessPaths).filter(path=>path!=="/project-estimator");
   for(const locale of locales){
-    for(const path of ["/","/courses",...Object.keys(sections).filter(section=>section!=="search").map(section=>"/"+section),...featurePaths]) output.push({url:siteUrl+localized(locale,path)});
+    const paths=[...new Set(["/","/courses",...marketing,...Object.keys(sections).filter(section=>!redirected.has(section)).map(section=>"/"+section),...featurePaths])];
+    const available=await Promise.all(paths.map(path=>indexableCollection(path,locale)));
+    for(const [index,path] of paths.entries()){
+      if(available[index]) output.push({url:siteUrl+localized(locale,path)});
+    }
     for(const kind of detailSections){
       const collection=await entries(kind,locale);
-      for(const item of collection) output.push({url:siteUrl+localized(locale,entryHref(item)),lastModified:item.updated_at??item.published_at??undefined});
+      for(const item of collection.filter(item=>item.verified&&item.status==="published"&&item.locale===locale)) output.push({url:siteUrl+localized(locale,entryHref(item)),lastModified:item.updated_at??item.published_at??undefined});
+    }
+    for(const kind of catalogKinds){
+      for(const item of await catalogEntries(kind,locale)) if(item.entry&&item.locale===locale) output.push({url:siteUrl+localized(locale,entryHref(item.entry)),
+        lastModified:item.entry.updated_at??item.entry.published_at??undefined});
     }
   }
   return output;

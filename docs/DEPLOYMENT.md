@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. The preview is marked as drafts when no Supabase configuration is supplied. The app uses its database when configured. The Command Centre at http://localhost:3000/admin shows setup guidance until Supabase Auth is available. A production build can run without integration credentials for verification. Vercel's build command additionally checks the production environment.
+Open http://localhost:3000. The preview is marked as drafts when no Supabase configuration is supplied. In local draft preview, supplied unapproved logo art is served from ignored `private/draft-media/brand/` for review; public production routes return 404 for those assets. The app uses its database when configured. The Command Centre at http://localhost:3000/admin shows setup guidance until Supabase Auth is available. A production build can run without integration credentials for verification. Vercel's build command additionally checks the production environment.
 
 ## Supabase
 
@@ -38,6 +38,7 @@ Copy [.env.example](../.env.example) to `.env.local` locally. Configure Vercel e
 | `CRON_SECRET` | Random server-side secret for the Vercel cron authorization header. |
 | `GITHUB_TOKEN` | Optional GitHub token for public metadata requests. Give it minimal scope. |
 | `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` | Optional inbox notifications. Configure a verified sender domain and an owner-approved recipient. |
+| `P_TENQ_WHATSAPP_NUMBER` | Optional public WhatsApp contact number in international format, starting with `+`. Set it before building the site to enable the floating chat link. |
 | `AI_ENABLED`, `AI_PROVIDER`, `AI_MODEL` | AI enablement and provider/model selection. Supported providers are the OpenAI provider and Vercel AI Gateway. |
 | `OPENAI_API_KEY`, `AI_GATEWAY_API_KEY` | Server-side credential for the selected provider. |
 | `AI_DAILY_REQUEST_LIMIT`, `AI_MAX_OUTPUT_TOKENS`, `AI_DAILY_COST_LIMIT`, `AI_RESERVED_COST_PER_REQUEST` | Limits and a conservative per-request USD reservation set from your model’s current price and maximum request envelope. Set an independent provider budget if available. |
@@ -60,3 +61,18 @@ Export the database and Storage objects under the hosting plan’s backup policy
 - Verify employer and department names, engagement and leadership dates, graduation and qualification status, credentials, project maturity and individual contributions.
 - Confirm approved repository and demo URLs, showcase assets, contact information, privacy and terms.
 - Authorize publishing content and deploying to the selected environment after the provider tests pass.
+## Enterprise and Docker release
+
+Apply the enterprise migrations to disposable or staging Supabase in timestamp order. Complete the [release checklist](RELEASE_CHECKLIST.md) before requesting a production migration or public release. The Vercel setup continues to use the existing build command and environment configuration.
+
+The multi-stage Dockerfile produces Next.js standalone output and starts it as the built-in non-root `node` user. The container health check calls `/api/health`. Mount or inject private runtime configuration using your environment system. Docker excludes local env files from its build context. For local staging, supply a populated staging `.env.local` and run `docker compose -f compose.example.yaml --env-file .env.local up --build`. The Compose example binds the port to localhost. Set the public `NEXT_PUBLIC_SITE_URL` at build and runtime for the production origin. Terminate TLS at the ingress for an approved public deployment.
+
+| Setting | Purpose |
+| --- | --- |
+| `PTENQ_BUSINESS_INTAKE` | Enables quote and consultation submissions after Supabase, Redis and the enterprise intake migration are ready. |
+| `PTENQ_ARCHIVED_LEAD_RETENTION_DAYS` | Set to an approved period from 30 to 3650 days. The authorized cron permanently removes archived leads, attached PDFs and related request details after that period. The default of 0 disables removal. |
+| `PTENQ_ENQUIRY_ACKNOWLEDGEMENT` | Enables a reference-only email to the requester when Resend and the contact email settings are configured. |
+| `PTENQ_PUBLIC_CONTACT_APPROVED` and `PTENQ_PUBLIC_CONTACT_EMAIL` | Expose only owner-approved contact channels. The WhatsApp number uses the same approval switch. |
+| `PTENQ_CLIENT_PORTAL` | Enables the application portal when Supabase and Redis are configured and the `client_portal` database flag is on. Invitations require Resend and a verified sender. |
+
+See the [migration plan](MIGRATION_PLAN.md) for rollback order. Verify `/api/health`, `/sitemap.xml`, canonical legacy redirects and provider setup on the selected target.

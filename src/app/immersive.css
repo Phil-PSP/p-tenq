@@ -7,12 +7,7 @@
 .hero-wrap::before {position:absolute;content:"";inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 74% 43%,#2a63e51c,transparent 54%)}
 .hero {isolation:isolate}
 .hero-sphere {position:absolute;pointer-events:none;right:-3%;top:0;width:59%;height:90%;z-index:-1;opacity:.85}
-.hero-role {display:flex;align-items:center;gap:12px;margin-block:12px -4px;color:var(--blue);font-weight:650;min-height:29px}
-.hero-role button {font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
-.hero-role>span {animation:role-enter .35s var(--ease-entrance) both}
-.hero-scroll {display:inline-flex;gap:7px;align-items:center;margin-top:16px;color:var(--muted);font-size:12px}
-.hero-quicklinks {display:flex;flex-wrap:wrap;align-items:center;column-gap:17px}
-.hero-scroll:hover,.text-link:hover {text-decoration:underline}
+.text-link:hover {text-decoration:underline}
 .hero .hero-art img {transition:transform 800ms var(--ease-standard)}
 .hero .hero-art:hover img {transform:scale(1.035)}
 .hero-heading-line {display:block}
@@ -20,10 +15,17 @@
 .hero-title .hero-word {display:inline;color:inherit}
 @supports (text-wrap:balance) {.hero-title .hero-heading-line {text-wrap:balance}}
 [data-motion=full] .hero-word {animation:hero-line 900ms var(--ease-entrance) var(--word-offset) backwards}
+[data-motion=full] .hero-title {animation:hero-rise 850ms var(--ease-entrance) 60ms both}
+[data-motion=full] .hero .eyebrow {animation:hero-rise 700ms var(--ease-entrance) 30ms both}
+[data-motion=full] .hero-intro {animation:hero-rise 750ms var(--ease-entrance) 280ms both}
+[data-motion=full] .hero .actions {animation:hero-rise 750ms var(--ease-entrance) 390ms both}
+[data-motion=full] .hero-figure {animation:hero-art-enter 1250ms var(--ease-entrance) 90ms both}
 [data-motion=full] .hero-corner {animation:hero-frame 900ms var(--ease-entrance) backwards}
 [data-motion=full] .immersive-page {animation:role-enter var(--timing-page) var(--ease-entrance)}
 [data-motion=full] body {transition:background-color var(--timing-button),color var(--timing-button)}
 @keyframes hero-line {from {transform:translateY(14px);opacity:.76} to {transform:none;opacity:1}}
+@keyframes hero-rise {from {transform:translateY(13px);opacity:0} to {transform:none;opacity:1}}
+@keyframes hero-art-enter {from {transform:translateY(18px) scale(.985);opacity:0} to {transform:none;opacity:1}}
 @keyframes hero-frame {from {transform:scale(1.02);opacity:.45} to {transform:none;opacity:1}}
 @keyframes role-enter {from {transform:translateY(4px);opacity:.85} to {transform:none;opacity:1}}
 .nav-row {position:relative}
@@ -44,7 +46,8 @@
 .motion-choice {padding:7px 10px}
 .desktop-nav .dropdown {max-height:67vh;overflow:auto}
 .immersive-section {border-top:1px solid var(--line);scroll-margin-top:82px}
-.immersive-section:nth-of-type(odd) {background:color-mix(in srgb,var(--panel) 45%,var(--base))}
+.story-reveal {transform-origin:50% 30%;}
+.story-reveal:nth-of-type(odd)>.immersive-section {background:color-mix(in srgb,var(--panel) 45%,var(--base))}
 .immersive-lede {font-size:clamp(17px,2.2vw,25px);max-width:730px;color:var(--muted);margin-bottom:17px;line-height:1.45}
 .immersive-statement h2 {font-size:clamp(38px,6.8vw,93px);line-height:.99}
 .text-link {display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-size:14px}
@@ -92,7 +95,6 @@
   .showcase-track,.immersive-bento,.process-flow,.immersive-promo {grid-template-columns:1fr;grid-auto-flow:row;grid-auto-columns:1fr}
   .immersive-top {left:14px;bottom:14px}
 }
-[data-motion=reduced] .hero-role span,[data-motion=minimal] * {animation:none!important}
 [data-motion=minimal] *,[data-motion=reduced] {scroll-behavior:auto!important}
 [data-motion=minimal] * {transition:none!important}
 @media(prefers-reduced-motion:reduce){.hero-sphere {display:none}}

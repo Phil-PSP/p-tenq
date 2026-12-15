@@ -13,7 +13,7 @@ describe("portfolio drafts",()=>{
     expect(new Set(drafts.map(item=>[item.kind,item.locale,item.slug].join("/"))).size).toBe(drafts.length);
   });
   it("matches multiple terms and exact filter values",()=>{
-    expect(filterEntries(drafts,"university assistance","Artificial Intelligence and Education","Pending verification").map(item=>item.slug)).toEqual(["unismartassist"]);
+    expect(filterEntries(drafts,"university assistance","Artificial Intelligence and Education","Pending verification").map(item=>item.slug)).toEqual(["campus-helpdesk"]);
     expect(filterEntries(drafts,"university assistance","Artificial Intelligence and Education","Completed")).toEqual([]);
   });
   it("localizes every route and keeps English links unprefixed",()=>{

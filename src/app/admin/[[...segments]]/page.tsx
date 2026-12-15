@@ -4,18 +4,23 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Editor } from "@/components/admin/editor";
 import { TrafficChart } from "@/components/admin/chart";
+import { BusinessAdmin } from "@/components/admin/business";
+import { PortalAdmin } from "@/components/admin/portal";
 import {ExperienceAdmin,experienceAdminRoutes} from "@/components/admin/experience-settings";
-import { activateResume,addResume,approve,manageGithub,updateInbox,upload } from "@/lib/admin/actions";
+import { activateResume,addResume,approve,editImageMetadata,manageGithub,updateInbox,upload } from "@/lib/admin/actions";
 import { requireAdmin } from "@/lib/admin/auth";
 import { signOut } from "@/lib/admin/auth-actions";
+import { visualMediaStatus } from "@/lib/admin/media";
 import { aiConfig,analyticsEnabled,contactEnabled } from "@/lib/config";
 import { groups,locales } from "@/lib/content/model";
 import { enquiryStates } from "@/lib/forms";
 import type { AwaitedAdmin } from "@/lib/admin/types";
+import type { MediaRow } from "@/lib/supabase/types";
 
 const modules=["profile","homepage","projects","experience","education","leadership","skills","certifications","services","labs","journal",
   "gallery","workspace","now","resources","media","resume","messages","github","analytics","ai","translations","navigation","seo","settings","audit-logs",
   "philosophy","beyond-the-screen","achievements","roadmap","playground","business-card","presentation","project-architecture","project-changelog",
+  "leads","quote-requests","consultation-requests","solutions","industries","products","faq","clients",
   ...experienceAdminRoutes] as const;
 const title=(value:string)=>value.split("-").map(word=>word[0].toUpperCase()+word.slice(1)).join(" ");
 type Query=Record<string,string|undefined>;
@@ -57,17 +62,43 @@ async function ContentArea({client,group,route,query}:{client:Client;group:keyof
   </>;
 }
 
+function ImageFields({asset}:{asset?:MediaRow}){
+  return <>
+    <label>Alternative text<input name="alt_text" maxLength={250} defaultValue={asset?.alt_text} required={asset?.approved}/></label>
+    <div className="form-row">
+      <label>Public credit<input name="credit" maxLength={160} defaultValue={asset?.credit??""}/></label>
+      <label>License<input name="license_label" maxLength={100} defaultValue={asset?.license_label??""}/></label>
+      <label>Public source URL<input name="source_url" type="url" maxLength={2048} defaultValue={asset?.source_url??""}/></label>
+      <label>License URL<input name="license_url" type="url" maxLength={2048} defaultValue={asset?.license_url??""}/></label>
+      <label>Horizontal crop focus (%)<input name="focal_x" type="number" min={0} max={100} defaultValue={asset?.focal_x??50}/></label>
+      <label>Vertical crop focus (%)<input name="focal_y" type="number" min={0} max={100} defaultValue={asset?.focal_y??50}/></label>
+    </div>
+  </>;
+}
+
 async function Media({client}:{client:Client}){
-  const {data}=await client.from("media_assets").select("*").order("created_at",{ascending:false}).limit(100);
+  const [{data},visualStatus]=await Promise.all([
+    client.from("media_assets").select("*").order("created_at",{ascending:false}).limit(100),
+    visualMediaStatus(client),
+  ]);
   return <><form className="admin-form" action={upload}>
     <label>Purpose<select name="kind"><option value="image">Portfolio image</option><option value="resume">Resume PDF</option><option value="resource">Resource PDF</option></select></label>
     <label>File (up to 4 MB)<input type="file" name="file" accept="image/png,image/jpeg,image/webp,application/pdf" required/></label>
-    <label>Alternative text (required before approving an image)<input name="alt_text" maxLength={250}/></label>
+    {visualStatus==="ready"?<details><summary>Image details</summary><ImageFields/></details>:
+      <label>Alternative text<input name="alt_text" maxLength={250}/></label>}
+    {visualStatus==="migration-required"&&<p>Apply the visual media migration to manage licensing and crop focus.</p>}
+    {visualStatus==="unavailable"&&<p>Image metadata settings could not be loaded.</p>}
     <div><Button type="submit" variant="primary">Upload privately</Button></div>
   </form><h2 className="subhead">Media library</h2>
+    <p>Choose an approved cover in each content editor. Set the homepage hero in <Link className="text-link" href="/admin/homepage">Homepage</Link> using the slug <code>enterprise-hero</code>. In <Link className="text-link" href="/admin/gallery">Gallery</Link>, use the project or product slug as the screenshot category.</p>
     {data?.map(asset=><article className="admin-card" key={asset.id}><h3>{asset.file_name}</h3><p>{asset.bucket} · {asset.approved?"Approved":"Pending approval"}</p>
-      <div className="actions"><a className="button button-secondary" href={"/api/admin/media/"+asset.id}>Download private preview</a>
+      {asset.width&&asset.height&&<p>{asset.width} × {asset.height} px</p>}
+      <div className="actions"><a className="button button-secondary" href={"/api/admin/media/"+asset.id}>Download media</a>
         {!asset.approved&&<form action={approve}><input type="hidden" name="id" value={asset.id}/><Button type="submit">Approve for portfolio use</Button></form>}</div>
+      {visualStatus==="ready"&&asset.mime_type==="image/webp"&&<details><summary>Edit image details</summary><form className="admin-form" action={editImageMetadata}>
+        <input type="hidden" name="id" value={asset.id}/><input type="hidden" name="revision" value={asset.media_revision}/>
+        <ImageFields asset={asset}/><div><Button type="submit">Save image details</Button></div>
+      </form></details>}
     </article>)}</>;
 }
 
@@ -94,7 +125,8 @@ async function Inbox({client,query}:{client:Client;query:Query}){
     {error||!data?.length?<p className="empty">{error?"Inbox unavailable.":"No enquiries match this filter."}</p>:data.map(item=><article className="admin-card" key={item.id}>
       <h2>{item.subject}</h2><p>{item.reference} · {item.enquiry_type} · {item.created_at.slice(0,10)}</p>
       <p>{item.full_name} · <a className="underline" href={"mailto:"+item.email}>{item.email}</a>{item.organization&&" · "+item.organization}</p>
-      <p style={{whiteSpace:"pre-wrap"}}>{item.message}</p><p>{[item.budget_range,item.preferred_timeline,"Notification "+item.notification_status].filter(Boolean).join(" · ")}</p>
+      <p style={{whiteSpace:"pre-wrap"}}>{item.message}</p><p>{[item.phone,item.budget_range,item.preferred_timeline,"Notification "+item.notification_status,
+        item.acknowledgement_status&&"Acknowledgement "+item.acknowledgement_status].filter(Boolean).join(" · ")}</p>
       <form action={updateInbox} className="actions"><input type="hidden" name="id" value={item.id}/>
         <label>Status<select name="state" defaultValue={item.enquiry_status}>{enquiryStates.map(state=><option key={state}>{state}</option>)}</select></label><Button type="submit">Update status</Button></form>
     </article>)}</>;
@@ -155,12 +187,17 @@ async function Audit({client}:{client:Client}){
 }
 
 async function Overview({client}:{client:Client}){
-  const [projects,posts,messages,media]=await Promise.all([client.from("content_entries").select("id",{count:"exact",head:true}).eq("kind","projects").eq("status","published"),
+  const [projects,posts,messages,media,leads,won,lost]=await Promise.all([client.from("content_entries").select("id",{count:"exact",head:true}).eq("kind","projects").eq("status","published"),
     client.from("content_entries").select("id",{count:"exact",head:true}).eq("kind","journal").eq("status","published"),
     client.from("contact_messages").select("id",{count:"exact",head:true}).eq("enquiry_status","New"),
-    client.from("media_assets").select("id",{count:"exact",head:true}).eq("approved",false)]);
+    client.from("media_assets").select("id",{count:"exact",head:true}).eq("approved",false),
+    client.from("leads").select("contact_id",{count:"exact",head:true}),
+    client.from("leads").select("contact_id",{count:"exact",head:true}).eq("status","Won"),
+    client.from("leads").select("contact_id",{count:"exact",head:true}).eq("status","Lost")]);
   const cards=[["Published projects",projects.count,"projects"],["Published articles",posts.count,"journal"],["New enquiries",messages.count,"messages"],["Media awaiting approval",media.count,"media"]] as const;
   return <><div className="feature-grid">{cards.map(([label,count,path])=><Link className="feature" href={"/admin/"+path} key={path}><h3>{count??"Unavailable"}</h3><p>{label}</p></Link>)}</div>
+    <h2 className="subhead">Business overview</h2><p>{leads.count??"Unavailable"} leads · {won.count??"Unavailable"} won · {lost.count??"Unavailable"} lost
+      {won.count!==null&&lost.count!==null&&won.count+lost.count>0&&" · "+Intl.NumberFormat("en",{style:"percent",maximumFractionDigits:1}).format(won.count/(won.count+lost.count))+" win rate"}</p>
     <h2 className="subhead">Integrations</h2><p>Contact {contactEnabled?"configured":"unconfigured"} · Optional analytics {analyticsEnabled?"enabled":"disabled"} · AI {aiConfig()?"configured":"disabled"}</p>
     <h2 className="subhead">Recent activity</h2><Audit client={client}/></>;
 }
@@ -178,7 +215,8 @@ export default async function CommandCentre({params,searchParams}:{params:Promis
   const [group]=segments;
   if(group&&!modules.some(item=>item===group)) notFound();
   const isContent=group&&Object.hasOwn(groups,group);
-  if(!isContent&&segments.length>1) notFound();
+  const businessModule=group==="leads"||group==="quote-requests"||group==="consultation-requests"?group:null;
+  if(!isContent&&segments.length>(group==="leads"?2:1)) notFound();
   const client=session.client;
   const name=group?title(group):"Command Centre";
   return <><nav className="admin-nav" aria-label="Administration modules"><Link href="/admin">Overview</Link>
@@ -187,6 +225,7 @@ export default async function CommandCentre({params,searchParams}:{params:Promis
     <h1>{name}</h1>
     {query.message&&<p className="notice" role="status">{query.message.slice(0,300)}</p>}
     {!group?<Overview client={client}/>:isContent?<ContentArea client={client} group={group as keyof typeof groups} route={segments} query={query}/>:
+      businessModule?<BusinessAdmin module={businessModule} id={segments[1]} query={query}/>:group==="clients"?<PortalAdmin query={query}/>:
       group==="media"?<Media client={client}/>:group==="resume"?<Resume client={client}/>:group==="messages"?<Inbox client={client} query={query}/>:
       group==="analytics"?<Metrics client={client} query={query}/>:group==="github"?<Github client={client}/>:group==="ai"?<AdminAi/>:
       experienceAdminRoutes.includes(group)?<ExperienceAdmin path={group}/>:<Audit client={client}/>}

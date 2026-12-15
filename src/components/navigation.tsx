@@ -2,35 +2,33 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowUpRight, ChevronDown, Globe2, Menu, Moon, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Globe2, Moon, Search, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { messages } from "@/i18n/messages";
 import { learningTitle } from "@/i18n/learning";
 import { localized, locales, type Locale } from "@/i18n/paths";
-import { sectionCopy } from "@/i18n/sections";
+import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
 import {MotionControl} from "@/components/immersive/motion";
 import {ScrollProgress} from "@/components/immersive/scroll-progress";
 import {BrandLockup} from "@/components/brand-lockup";
 const CommandResults=dynamic(()=>import("@/components/immersive/command-results").then(module=>module.CommandResults),{ssr:false});
 
 const navigation = [
-  ["home","/",[]],
-  ["about","/about",["about","journey","experience","education","leadership","skills","certifications"]],
-  ["work","/projects",["projects","case-studies","open-source","now"]],
-  ["explore","/labs",["labs","journal","workspace","resources","gallery","philosophy","beyond-the-screen"]],
-  ["services","/services",[]],
-  ["resume","/resume",["recruiter"]]
-] as const;
+  ["services",[]],["solutions",["industries","consultation","faq"]],["products",[]],["work",[]],
+  ["company",["founder","philosophy","labs","insights"]],
+] as const satisfies ReadonlyArray<readonly [BusinessKey,readonly BusinessKey[]]>;
 type CustomLink = {title:string; href:string};
 
-export function Navigation({locale,custom,immersive}:{locale:Locale;custom:CustomLink[];immersive:CustomLink[]}) {
+export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArtwork=false,approvedArtwork}:{locale:Locale;custom:CustomLink[];immersive:CustomLink[];solutions:CustomLink[];hidden?:BusinessKey[];draftArtwork?:boolean;approvedArtwork?:string}) {
   const t=messages[locale];
+  const c=businessCopy(locale);
   const pathname=usePathname();
   const current=pathname.replace(/^\/(en|fr|de)(?=\/|$)/,"")||"/";
   const [drawer,setDrawer]=useState(false);
   const [palette,setPalette]=useState(false);
   const [query,setQuery]=useState("");
+  const header=useRef<HTMLElement>(null);
   const dialog=useRef<HTMLDialogElement>(null);
   const searchDialog=useRef<HTMLDialogElement>(null);
   const searchTrigger=useRef<HTMLButtonElement>(null);
@@ -41,6 +39,10 @@ export function Navigation({locale,custom,immersive}:{locale:Locale;custom:Custo
   const openSearch=()=>{searchDialog.current?.showModal();setPalette(true);};
   useEffect(()=>{
     function keyboard(event:KeyboardEvent){
+      if(event.key==="Escape"&&event.target instanceof HTMLElement){
+        const menu=event.target.closest<HTMLDetailsElement>(".nav-dropdown[open]");
+        if(menu){event.preventDefault();menu.open=false;menu.querySelector("summary")?.focus();return;}
+      }
       if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"&&!document.querySelector("dialog[open]")){
         event.preventDefault();
         openSearch();
@@ -50,6 +52,17 @@ export function Navigation({locale,custom,immersive}:{locale:Locale;custom:Custo
     return ()=>window.removeEventListener("keydown",keyboard);
   },[]);
   useEffect(()=>{
+    const element=header.current;
+    if(!element) return;
+    function reflectScroll(){
+      const scrolled=window.scrollY>20;
+      element?.toggleAttribute("data-scrolled",scrolled);
+    }
+    reflectScroll();
+    window.addEventListener("scroll",reflectScroll,{passive:true});
+    return ()=>window.removeEventListener("scroll",reflectScroll);
+  },[]);
+  useEffect(()=>{
     if (!drawer) return;
     const previous=document.body.style.overflow;
     document.body.style.overflow="hidden";
@@ -57,48 +70,87 @@ export function Navigation({locale,custom,immersive}:{locale:Locale;custom:Custo
   },[drawer]);
 
   function links(mobile=false) {
-    return navigation.map(([key,path,children])=><div className="nav-item" key={path}>
-      <Link prefetch={false} onClick={mobile?dismiss:undefined} className={active(path)||children.some(child=>active("/"+child))||key==="explore"&&active("/courses")?"nav-active":""}
-        aria-current={active(path)?"page":undefined} href={localized(locale,path)}>{t[key]}</Link>
+    return <><Link prefetch={false} href={localized(locale,"/")} onClick={mobile?dismiss:undefined} aria-current={current==="/"?"page":undefined}>{c.home}</Link>
+      {navigation.filter(([key])=>!hidden.includes(key)).map(([key,items])=>{
+        const children=items.filter(child=>!hidden.includes(child));
+        return <div className={key==="solutions"?"nav-item nav-item-mega":"nav-item"} key={key}>
+      <Link prefetch={false} onClick={mobile?dismiss:undefined} className={active(businessPaths[key])||children.some(child=>active(businessPaths[child]))?"nav-active":""}
+        aria-current={current===businessPaths[key]?"page":undefined} href={localized(locale,businessPaths[key])}>{c.labels[key]}{mobile&&children.length===0&&<ArrowUpRight aria-hidden="true" size={17}/>}</Link>
       {children.length>0&&<details className="nav-dropdown">
-        <summary aria-label={t[key]}><ChevronDown size={13}/></summary>
+        <summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={mobile?17:13}/></summary>
         <div className="dropdown">
-          {children.map(child=><Link onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}
-            key={child} href={localized(locale,"/"+child)}>{sectionCopy(locale,child)[0]}</Link>)}
-          {key==="explore"&&<Link prefetch={false} href={localized(locale,"/courses")} aria-current={active("/courses")?"page":undefined}
-            onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}>{learningTitle[locale]}</Link>}
-          {key==="explore"&&immersive.map(item=><Link key={item.href} prefetch={false} href={localized(locale,item.href)}
+          {key==="solutions"&&solutions.map(item=><Link key={item.href} href={localized(locale,item.href)} prefetch={false}
+            aria-current={current===item.href?"page":undefined}
             onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}>{item.title}</Link>)}
+          {children.map(child=><Link prefetch={false} onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}
+            key={child} href={localized(locale,businessPaths[child])} aria-current={current===businessPaths[child]?"page":undefined}>{c.labels[child]}</Link>)}
+          {key==="company"&&<Link prefetch={false} href={localized(locale,"/courses")} aria-current={active("/courses")?"page":undefined}
+            onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}>{learningTitle[locale]}</Link>}
         </div>
       </details>}
-    </div>);
+    </div>;})}</>;
   }
-  return <header className="site-header" id="top">
+
+  function preferences(inDrawer=false) {
+    const summaryClass=inDrawer?"drawer-preference":"icon-button";
+    return <>
+      <details className="nav-dropdown utility-menu">
+        <summary className={summaryClass} aria-label={t.theme}>
+          <Moon aria-hidden="true" size={17}/>{inDrawer&&<>{t.theme}<ChevronDown aria-hidden="true" size={14}/></>}
+        </summary>
+        <div className="dropdown">{[["dark",t.dark],["light",t.light],["system",t.system]].map(([value,label])=>
+          <button key={value} type="button" onClick={event=>{
+            setTheme(value);
+            const preference=event.currentTarget.closest("details");
+            preference?.removeAttribute("open");
+            if(inDrawer)preference?.querySelector("summary")?.focus();
+          }}>{label}</button>)}<MotionControl locale={locale}/></div>
+      </details>
+      <details className="nav-dropdown utility-menu">
+        <summary className={summaryClass} aria-label={t.language}>
+          <Globe2 aria-hidden="true" size={17}/>{inDrawer&&<>{t.language}<ChevronDown aria-hidden="true" size={14}/></>}
+        </summary>
+        <div className="dropdown">{locales.map((value,index)=><Link key={value} href={localized(value,current)} hrefLang={value}
+          aria-current={value===locale?"page":undefined} onClick={event=>{
+            event.currentTarget.closest("details")?.removeAttribute("open");
+            if(inDrawer)dismiss();
+          }}>{["English","Français","Deutsch"][index]}</Link>)}</div>
+      </details>
+    </>;
+  }
+
+  return <header className="site-header business-header" id="top" ref={header}>
     <div className="site-width nav-row">
-      <Link prefetch={false} href={localized(locale,"/")} aria-label="P-Tenq"><BrandLockup/></Link>
+      <Link prefetch={false} href={localized(locale,"/")} aria-label="P-Tenq"><BrandLockup draftArtwork={draftArtwork} approvedArtwork={approvedArtwork}/></Link>
       <nav aria-label={t.menu} className="desktop-nav">{links()}{custom.map(item=><Link prefetch={false} key={item.href} href={localized(locale,item.href)}>{item.title}</Link>)}</nav>
       <div className="utility">
         <button ref={searchTrigger} type="button" className="icon-button" aria-label={t.search} aria-keyshortcuts="Control+K Meta+K"
           onClick={openSearch}><Search size={18}/></button>
-        <details className="nav-dropdown utility-menu"><summary className="icon-button" aria-label={t.theme}><Moon size={17}/></summary>
-          <div className="dropdown">{[["dark","Dark"],["light","Light"],["system","System"]].map(([value,label])=>
-            <button key={value} type="button" onClick={event=>{setTheme(value); event.currentTarget.closest("details")?.removeAttribute("open");}}>{label}</button>)}<MotionControl/></div>
-        </details>
-        <details className="nav-dropdown utility-menu"><summary className="icon-button" aria-label="Language"><Globe2 size={17}/></summary>
-          <div className="dropdown">{locales.map((value,index)=><Link key={value} href={localized(value,current)} hrefLang={value}
-            aria-current={value===locale?"true":undefined} onClick={event=>event.currentTarget.closest("details")?.removeAttribute("open")}>{["English","Français","Deutsch"][index]}</Link>)}</div>
-        </details>
-        <Link prefetch={false} className="button button-secondary header-contact" href={localized(locale,"/contact")}>{t.contact}<ArrowUpRight size={15}/></Link>
-        <button ref={toggle} type="button" className="icon-button menu-toggle" aria-label={t.menu} aria-expanded={drawer}
-          onClick={()=>{dialog.current?.showModal();setDrawer(true);}}><Menu size={22}/></button>
+        <div className="desktop-preferences">{preferences()}</div>
+        <Link prefetch={false} className="button button-quiet header-quote" href={localized(locale,"/request-quote")}>{c.labels.quote}</Link>
+        <Link prefetch={false} className="button button-primary header-contact" href={localized(locale,"/contact")}>{c.labels.contact}<ArrowUpRight size={15}/></Link>
+        <button ref={toggle} type="button" className="menu-toggle" aria-controls="mobile-navigation" aria-haspopup="dialog" aria-expanded={drawer}
+          onClick={()=>{dialog.current?.showModal();setDrawer(true);}}><span className="menu-glyph" aria-hidden="true"/>{t.menuLabel}</button>
       </div>
     </div>
-    <dialog ref={dialog} className="mobile-dialog" aria-label={t.menu} onClick={event=>{if(event.target===event.currentTarget)dismiss();}}
+    <dialog ref={dialog} id="mobile-navigation" className="mobile-dialog" aria-labelledby="mobile-navigation-title" onClick={event=>{if(event.target===event.currentTarget)dismiss();}}
       onClose={()=>{setDrawer(false);toggle.current?.focus();}}>
       <div className="drawer-content">
-        <button type="button" className="icon-button drawer-close" onClick={dismiss} aria-label={t.close}><X size={22}/></button>
-        <nav aria-label={t.menu}>{links(true)}{custom.map(item=><Link key={item.href} onClick={dismiss} href={localized(locale,item.href)}>{item.title}</Link>)}
-          <Link onClick={dismiss} href={localized(locale,"/contact")}>{t.contact}</Link></nav>
+        <div className="drawer-heading">
+          <h2 id="mobile-navigation-title">{t.menuLabel}</h2>
+          <button type="button" className="drawer-close" onClick={dismiss} aria-label={t.close}><X aria-hidden="true" size={21}/></button>
+        </div>
+        <div className="drawer-scroll">
+          <nav className="drawer-nav" aria-label={t.menuLabel}>{links(true)}
+            {custom.map(item=><Link key={item.href} onClick={dismiss} href={localized(locale,item.href)}>{item.title}<ArrowUpRight aria-hidden="true" size={17}/></Link>)}
+          </nav>
+          <div className="drawer-preferences">{preferences(true)}</div>
+        </div>
+        <div className="drawer-footer">
+          <Link className="button button-secondary" onClick={dismiss} href={localized(locale,"/request-quote")}>{c.labels.quote}</Link>
+          <Link className="button button-primary" onClick={dismiss} aria-current={current==="/contact"?"page":undefined}
+            href={localized(locale,"/contact")}>{c.labels.contact}<ArrowUpRight aria-hidden="true" size={17}/></Link>
+        </div>
       </div>
     </dialog>
     <dialog ref={searchDialog} className="search-dialog" aria-label={t.search} onClose={()=>{setPalette(false);setQuery("");searchTrigger.current?.focus();}}>

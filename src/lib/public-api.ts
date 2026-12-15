@@ -17,8 +17,7 @@ export async function search(request:Request){
   const parsed=searchSchema.safeParse(url.searchParams.get("q")??"");
   if(!parsed.success) return apiError("Invalid search.",400);
   try {
-    const found=parsed.data?await searchPublished(parsed.data,localeParam(url)):[];
-    const data=url.searchParams.get("published")==="1"?found.filter(item=>item.status==="published"&&item.verified):found;
+    const data=parsed.data?await searchPublished(parsed.data,localeParam(url)):[];
     return Response.json({results:data.map(item=>({title:item.title,summary:item.summary,href:entryHref(item)}))});
   } catch {return apiError("Search is temporarily unavailable.",503);}
 }
@@ -41,9 +40,9 @@ export async function saveEnquiry(request:Request,form:z.infer<typeof contactSch
   const key=[digest.slice(0,8),digest.slice(8,12),digest.slice(12,16),digest.slice(16,20),digest.slice(20,32)].join("-");
   const {data:previous}=await client.from("contact_messages").select("reference").eq("request_key",key).maybeSingle();
   if(previous) return Response.json({reference:previous.reference});
-  const {full_name,email,organization,enquiry_type,subject,message,budget_range,preferred_timeline}=form;
+  const {full_name,email,phone,organization,enquiry_type,subject,message,budget_range,preferred_timeline}=form;
   const {data,error}=await client.from("contact_messages").insert({request_key:key,full_name,email,organization,enquiry_type,subject,message,
-    budget_range,preferred_timeline,privacy_acknowledged_at:new Date().toISOString(),...(collaboration?{collaboration}:{})}).select("reference,id").single();
+    budget_range,preferred_timeline,privacy_acknowledged_at:new Date().toISOString(),...(phone?{phone}:{}),...(collaboration?{collaboration}:{})}).select("reference,id").single();
   if(error){
     if(error.code==="23505"){
       const {data:existing}=await client.from("contact_messages").select("reference").eq("request_key",key).maybeSingle();
@@ -51,19 +50,40 @@ export async function saveEnquiry(request:Request,form:z.infer<typeof contactSch
     }
     return apiError("Your enquiry could not be saved. Please try again.",503);
   }
+  await notifyEnquiry(data.id,data.reference,{email,locale:form.locale??"en",contact:true});
+  if(analyticsEnabled) await client.rpc("record_event",{event_name:"contact_submission",event_path:"/contact"});
+  return Response.json({reference:data.reference},{status:201});
+}
+
+export async function notifyEnquiry(id:string,reference:string,acknowledgement?:{email:string;locale:Locale;contact?:boolean}){
   const {RESEND_API_KEY:apiKey,CONTACT_FROM_EMAIL:from,CONTACT_TO_EMAIL:to}=process.env;
+  const provider=apiKey&&from?new Resend(apiKey):null;
+  const client=serviceClient();
   let notification_status="disabled";
-  if(apiKey&&from&&to){
+  if(provider&&from&&to){
     try {
-      const result=await new Resend(apiKey).emails.send({from,to,subject:"New P-Tenq enquiry "+data.reference,
-        text:"An enquiry is available in the P-Tenq Command Centre. Reference "+data.reference},
-        {idempotencyKey:"contact-"+data.id});
+      const result=await provider.emails.send({from,to,subject:"New P-Tenq enquiry "+reference,
+        text:"An enquiry is available in the P-Tenq Command Centre. Reference "+reference},
+        {idempotencyKey:"contact-"+id});
       notification_status=result.error?"failed":"sent";
     } catch {notification_status="failed";}
   }
-  await client.from("contact_messages").update({notification_status}).eq("id",data.id);
-  if(analyticsEnabled) await client.rpc("record_event",{event_name:"contact_submission",event_path:"/contact"});
-  return Response.json({reference:data.reference},{status:201});
+  await client?.from("contact_messages").update({notification_status}).eq("id",id);
+  if(provider&&from&&acknowledgement&&process.env.PTENQ_ENQUIRY_ACKNOWLEDGEMENT==="true"){
+    let acknowledgement_status="failed";
+    try {
+      const text={
+        en:"P-Tenq received your request. It will be reviewed before any arrangements are confirmed.",
+        fr:"P-Tenq a reçu votre demande. Elle sera examinée avant toute confirmation.",
+        de:"P-Tenq hat Ihre Anfrage erhalten. Sie wird vor einer Bestätigung geprüft.",
+      }[acknowledgement.locale];
+      const result=await provider.emails.send({from,to:acknowledgement.email,subject:"P-Tenq · "+reference,text:text+"\n\n"+reference},
+        {idempotencyKey:"acknowledge-"+id});
+      acknowledgement_status=result.error?"failed":"sent";
+    }catch{}
+    if(acknowledgement.contact) await client?.from("contact_messages").update({acknowledgement_status}).eq("id",id);
+    else await client?.from("business_requests").update({acknowledgement_status}).eq("contact_id",id);
+  }
 }
 
 export async function analytics(request:Request){
@@ -83,7 +103,7 @@ export async function resume(request:Request){
   const file=await approvedDocument(active.media_id,"resume-documents");
   if(!file) return apiError("An approved CV is unavailable.",404);
   if(analyticsEnabled) await serviceClient()!.rpc("record_event",{event_name:"resume_download",event_path:"/resume"});
-  return downloadResponse(file,"Qhophi-Etornam-CV-"+active.locale);
+  return downloadResponse(file,"P-Tenq-CV-"+active.locale);
 }
 
 export async function resource(request:Request,slug:string,kind:"resources"|"achievements"="resources"){

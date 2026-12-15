@@ -22,7 +22,16 @@ jobs:
       - run: npm audit --audit-level=high
       - run: node scripts/scan-tracked.mjs
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - name: Check the production build
+        run: npm run test:e2e
+        env:
+          P_TENQ_TEST_PRODUCTION: '1'
+      - name: Check the optimized draft preview
+        run: |
+          npm run build
+          npm run test:e2e
+        env:
+          P_TENQ_LOCAL_PREVIEW: '1'
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

@@ -5,7 +5,10 @@ import { invalidatePublic,setPublication } from "./content";
 import { uploadMedia } from "./media";
 import { repoName,syncGithub } from "./github";
 import { apiError,jsonBody,sameOrigin } from "@/lib/http";
-import { publicClient } from "@/lib/supabase/server";
+import { publicClient, serviceClient } from "@/lib/supabase/server";
+import { leadStates } from "@/lib/business/intake";
+
+const csvCell=(value:string|null)=>'"'+((/^[\s]*[=+@-]|^[\t\r\n]/.test(value??"")?"'":"")+(value??"")).replaceAll('"','""')+'"';
 
 export async function adminApi(request:Request,parts:string[]){
   const session=await adminSession();
@@ -43,6 +46,23 @@ export async function adminApi(request:Request,parts:string[]){
     }
   }
   if(request.method==="GET"){
+    if(key==="business/export"){
+      const params=new URL(request.url).searchParams;
+      const request_kind=z.enum(["quote","consultation","contact"]).safeParse(params.get("kind")).data??"";
+      const lead_status=z.enum(leadStates).safeParse(params.get("status")).data??"";
+      const {data,error}=await session.client.rpc("list_enterprise_leads",{request_kind,lead_status,term:(params.get("q")??"").slice(0,120)});
+      if(error) return apiError("Lead export unavailable.",503);
+      const header=["reference","kind","status","subject","full_name","email","organization","follow_up","created_at"] as const;
+      const csv=[header.join(","),...(data??[]).map(lead=>header.map(field=>csvCell(lead[field])).join(","))].join("\r\n");
+      return new Response(csv,{headers:{"Content-Type":"text/csv; charset=utf-8","Content-Disposition":'attachment; filename="p-tenq-leads.csv"',"Cache-Control":"private, no-store"}});
+    }
+    if(parts[0]==="business"&&parts[1]==="attachment"&&parts.length===3&&z.uuid().safeParse(parts[2]).success){
+      const {data}=await serviceClient()?.from("enquiry_attachments").select("data").eq("contact_id",parts[2]).maybeSingle()??{data:null};
+      if(!data?.data.startsWith("\\x"))return apiError("Attachment not found.",404);
+      const contents=Uint8Array.from(Buffer.from(data.data.slice(2),"hex"));
+      return new Response(contents,{headers:{"Content-Type":"application/pdf","Content-Disposition":'attachment; filename="enquiry-support.pdf"',
+        "Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});
+    }
     if(key==="export"){
       const {data,error}=await publicClient()!.from("content_entries").select("kind,slug,locale,title,summary,body,category,tags,stage,href,published_at")
         .eq("status","published").order("kind").limit(2500);

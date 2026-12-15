@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { VisualCredit } from "./visual-assets";
 
 import { locales } from "@/i18n/paths";
 export { locales, type Locale } from "@/i18n/paths";
@@ -9,6 +10,7 @@ export const detailSections = ["projects", "labs", "journal"] as const;
 export const groups = {
   profile:"about", homepage:"homepage", projects:"projects", experience:"experience", education:"education",
   leadership:"leadership", skills:"skills", certifications:"certifications", services:"services",
+  solutions:"solutions", industries:"industries", products:"products", faq:"faq",
   labs:"labs", journal:"journal", gallery:"gallery", workspace:"workspace", now:"now", resources:"resources",
   translations:"translations", navigation:"navigation", seo:"seo", settings:"settings", philosophy:"philosophy",
   "beyond-the-screen":"beyond-the-screen", achievements:"achievements",roadmap:"roadmap",playground:"playground",
@@ -52,16 +54,26 @@ export type Entry = EntryInput & {
   updated_at?: string;
   media_url?: string;
   media_alt?: string;
+  media_presentation?: { width: number | null; height: number | null; focal: readonly [number, number]; credit?: VisualCredit };
   version?: number;
 };
 
 export type Source = { title: string; summary: string; href: string };
-export const entryHref = (item: Pick<Entry,"kind" | "slug">) =>
-  detailSections.some(section => section === item.kind) ? `/${item.kind}/${item.slug}` : `/${item.kind}`;
+export const entryHref = ({kind,slug}: Pick<Entry,"kind" | "slug">) => {
+  if(kind==="projects") return "/work/"+slug;
+  if(kind==="journal") return "/insights/"+slug;
+  if(kind==="about") return "/company/founder";
+  if(kind==="philosophy") return "/company/philosophy";
+  return ["services","solutions","industries","products","labs"].some(section=>section===kind)?`/${kind}/${slug}`:`/${kind}`;
+};
 
 export function journalSeries(tags:readonly string[]){
   const tag=tags.find(value=>value.toLowerCase().startsWith("series:"));
   return tag?.slice(7).trim()||"";
+}
+
+export function readingMinutes(body:string){
+  return Math.max(1,Math.ceil(body.trim().split(/\s+/).length/225));
 }
 
 export function filterEntries<T extends Pick<Entry,"title"|"summary"|"tags"|"category"|"stage">>(

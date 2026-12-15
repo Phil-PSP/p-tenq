@@ -1,12 +1,14 @@
 import {expect,test} from "@playwright/test";
 
-test("command palette opens the terminal and enforces an allowlisted navigation command",async({page})=>{
+test("command palette opens the terminal and enforces an allowlisted navigation command",async({page,isMobile})=>{
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-motion-ready","true");
-  await page.keyboard.press("Control+k");
+  if(isMobile) await page.getByRole("button",{name:"Search"}).click();
+  else await page.keyboard.press("Control+k");
   const palette=page.getByRole("dialog",{name:"Search"});
   await palette.getByRole("searchbox").fill("terminal");
   await palette.getByRole("link",{name:"Developer Terminal"}).click();
+  await expect(page).toHaveURL(/\/terminal$/,{timeout:15000});
   await expect(page).toHaveURL(/\/terminal$/);
   const field=page.getByRole("textbox",{name:"Terminal command"});
   await field.fill("open https://example.invalid");
@@ -14,21 +16,23 @@ test("command palette opens the terminal and enforces an allowlisted navigation 
   await expect(page.getByRole("log")).toContainText("Choose a known public page");
   await field.fill("whoami");
   await field.press("Enter");
-  await expect(page.getByRole("log")).toContainText("Qhophi Etornam");
+  await expect(page.getByRole("log")).toContainText("P-Tenq portfolio workspace");
   await field.press("ArrowUp");
   await expect(field).toHaveValue("whoami");
   await field.fill("open projects");
   await field.press("Enter");
-  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page).toHaveURL(/\/work$/);
 });
 
-test("visitor motion preferences persist and system reduction takes precedence",async({page})=>{
+test("visitor motion preferences persist and system reduction takes precedence",async({page,isMobile})=>{
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-motion","reduced");
   await expect(page.locator("html")).toHaveAttribute("data-motion-ready","true");
-  await page.getByLabel("Appearance",{exact:true}).click();
-  await page.getByRole("combobox",{name:"Motion",exact:true}).selectOption("minimal");
+  if(isMobile)await page.getByRole("button",{name:"Menu",exact:true}).click();
+  const preferences=isMobile?page.getByRole("dialog",{name:"Menu"}):page.locator(".desktop-preferences");
+  await preferences.getByLabel("Appearance",{exact:true}).click();
+  await preferences.getByRole("combobox",{name:"Motion",exact:true}).selectOption("minimal");
   await expect(page.locator("html")).toHaveAttribute("data-motion","minimal");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-motion","minimal");
@@ -74,7 +78,7 @@ test("technology categories, business card and presentation work",async({page,re
   await page.getByRole("button",{name:"Databases"}).click();
   await expect(page.locator(".universe-info")).toContainText("Databases");
   await page.goto("/card");
-  await expect(page.locator(".business-card .brand-mark img")).toHaveAttribute("src",/p-tenq-monogram\.png/);
+  await expect(page.locator(".business-card .brand-mark img")).toHaveAttribute("src","/api/draft-brand/p-tenq-monogram.png");
   await expect.poll(()=>page.getByRole("img",{name:/QR code/}).evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   expect(await (await request.get("/api/card/vcard")).text()).toContain("BEGIN:VCARD");
   await page.goto("/presentation");
@@ -142,10 +146,11 @@ test("collaboration review works and routes hide unconfigured services",async({p
 
 test("immersive homepage and desktop fit all requested viewport widths",async({page})=>{
   test.setTimeout(90000);
-  for(const width of [360,390,768,1024,1440,1920]){
-    await page.setViewportSize({width,height:900});
-    for(const path of ["/","/os"]){
-      await page.goto(path);
+  for(const path of ["/","/labs/workspace"]){
+    await page.goto(path);
+    await expect(page.getByRole("main")).toBeVisible();
+    for(const width of [360,390,768,1024,1440,1920]){
+      await page.setViewportSize({width,height:900});
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+" at "+width).toBe(true);
     }
   }

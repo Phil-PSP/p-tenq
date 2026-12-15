@@ -83,7 +83,7 @@ async function PresentationRoute({data,locale}:{data:Portfolio;locale:Locale}){
       ...(custom?.media_url?{image:{url:custom.media_url,alt:custom.media_alt??""}}:{})};
   };
   const presentation=[
-    slide("introduction","Qhophi Etornam","Engineering ideas into digital reality.",[],"Introduce P-Tenq and the scope of this presentation."),
+    slide("introduction","P-Tenq portfolio","Engineering ideas into digital reality.",[],"Introduce P-Tenq and the scope of this presentation."),
     slide("about","About Me",data.about[0]?.summary??"Explore the published biography.",linksFor(data.about,locale,1),"Describe your background in your own words."),
     slide("experience","Professional Experience","Published experience and technical responsibilities.",linksFor(data.experience,locale,3),"Discuss the responsibility you held and what you learned."),
     slide("skills","Technical Capabilities","Approved skill categories and tools.",linksFor(data.skills,locale,4),"Connect each skill to a verified example."),
@@ -93,7 +93,7 @@ async function PresentationRoute({data,locale}:{data:Portfolio;locale:Locale}){
     slide("leadership","Leadership","Published leadership and collaboration milestones.",linksFor(data.leadership,locale,4),"Discuss specific responsibilities and contributions."),
     slide("labs","P-Tenq Labs","Experiments and technical explorations.",linksFor(data.labs,locale,3),"Describe what a prototype demonstrated and what remains open."),
     slide("future","Future Ambitions","Current published objectives and development milestones.",linksFor(data.now,locale,3),"Distinguish ambitions from completed work."),
-    slide("contact","Contact","Continue the conversation through P-Tenq.",[{title:"Contact Qhophi",href:href("/contact")},{title:"Collaboration enquiry",href:href("/collaborate")}],"Invite questions and direct visitors to the portfolio.")
+    slide("contact","Contact","Continue the conversation through P-Tenq.",[{title:"Contact",href:href("/contact")},{title:"Collaboration enquiry",href:href("/collaborate")}],"Invite questions and direct visitors to the portfolio.")
   ];
   return <Presentation slides={presentation} exit={href("/")}/>;
 }
@@ -117,7 +117,9 @@ async function PublicMilestones({route,locale,query}:{route:"roadmap"|"achieveme
   </>;
 }
 
-export async function ExperiencePage({route,slug,locale,query}:{route:ExperienceRoute;slug?:string;locale:Locale;query:Record<string,string|string[]|undefined>}){
+export async function ExperiencePage({route,slug,locale,query,draftArtwork=false}:{
+  route:ExperienceRoute;slug?:string;locale:Locale;query:Record<string,string|string[]|undefined>;draftArtwork?:boolean
+}){
   const href=(path:string)=>localized(locale,path);
   const {flags,appearance}=await experienceSettings();
   const flag=routeFlags[route];
@@ -157,7 +159,7 @@ export async function ExperiencePage({route,slug,locale,query}:{route:Experience
           {publicRepos.data.map(repo=><li key={repo.name}><a className="text-link" href={repo.url}>{repo.name}</a></li>)}</ul>:<p className="empty">No approved repositories have synced.</p>},
         ...(flags.playground?[{id:"playground" as const,name:"Playground",href:href("/playground"),content:<ul className="os-list">
           {Object.entries(experiments).map(([id,[title]])=><li key={id}><Link className="text-link" href={href("/playground/"+id)}>{title}</Link></li>)}</ul>}]:[]),
-        {id:"contact",name:"Contact",href:href("/contact"),content:contactEnabled?<ContactForm privacyUrl={href("/privacy")}/>:<p className="notice">Enquiry delivery is awaiting configuration.</p>},
+        {id:"contact",name:"Contact",href:href("/contact"),content:contactEnabled?<ContactForm privacyUrl={href("/privacy")} locale={locale}/>:<p className="notice">Enquiry delivery is awaiting configuration.</p>},
         {id:"settings",name:"Settings"}
       ];
       body=<Desktop apps={apps} wallpaper={appearance.wallpaper} exit={href("/")}/>;
@@ -168,11 +170,11 @@ export async function ExperiencePage({route,slug,locale,query}:{route:Experience
     const portrait=card?.media_url?card:approved(about).find(item=>item.media_url);
     const address=siteUrl+href("/");
     const qr=await QRCode.toDataURL(address,{width:230,margin:2,errorCorrectionLevel:"M"});
-    body=<div className="business-card"><div><BrandLockup variant="monogram"/>
-      <h2>{card?.title??"Qhophi Etornam"}</h2><p>{card?.summary||"Software Developer · IT Professional"}</p>
-      <div className="actions"><DownloadContact/><a className="button button-secondary" href={card?.href??"https://github.com/Phil-PSP"}>Professional link <ExternalLink size={15}/></a></div>
-      <ShareActions url={address} title="P-Tenq · Qhophi Etornam" print/>
-    </div><figure>{portrait?.media_url&&<Image src={portrait.media_url} alt={portrait.media_alt??"Qhophi Etornam"} width={200} height={200}/>}
+    body=<div className="business-card"><div><BrandLockup variant="monogram" draftArtwork={draftArtwork}/>
+      <h2>{card?.title??"P-Tenq"}</h2><p>{card?.summary||"Portfolio and professional links."}</p>
+      <div className="actions"><DownloadContact/>{card?.href&&<a className="button button-secondary" href={card.href}>Professional link <ExternalLink size={15}/></a>}</div>
+      <ShareActions url={address} title={card?.title??"P-Tenq portfolio"} print/>
+    </div><figure>{portrait?.media_url&&<Image src={portrait.media_url} alt={portrait.media_alt??"Approved profile image"} width={200} height={200}/>}
       <Image src={qr} alt="QR code linking to the P-Tenq portfolio" width={184} height={184} unoptimized/>
       <figcaption>{new URL(address).host}</figcaption>
     </figure></div>;

@@ -31,7 +31,7 @@ export function runTerminal(input:string,data:TerminalData,known:PublicLink[],hi
   if(command==="help")return {lines:["Browse the portfolio with "+Object.keys(terminalSections).join(", ")+".",
     "open <page> · theme <light|dark|system> · whoami · date · version · history · clear · exit",
     "Press Up or Down to recall commands. Press Tab to complete a unique match."]};
-  if(command==="whoami")return {lines:["Qhophi Etornam · P-Tenq"],links:[{title:"About Qhophi",href:"/about"}]};
+  if(command==="whoami")return {lines:["P-Tenq portfolio workspace"],links:[{title:"About this portfolio",href:"/about"}]};
   if(command==="date")return {lines:[now.toLocaleString()]};
   if(command==="version")return {lines:["P-Tenq Immersive Experience 3.0.0"]};
   if(command==="history")return {lines:history.length?history:["No previous commands."]};

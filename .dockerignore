@@ -1,0 +1,15 @@
+.git
+.agents
+.codex
+.aws
+.env*
+.next
+.tooling
+.vercel
+coverage
+node_modules
+out
+playwright-report
+private
+test-results
+*.tsbuildinfo

@@ -1,7 +1,7 @@
 import {describe,expect,it} from "vitest";
 import {contrastRatio,convertNumber,findPath,pathMethods,sortNames,sortTrace,traceNetwork} from "@/lib/immersive/playground";
 import {terminalCommands,runTerminal} from "@/lib/immersive/terminal";
-import {coreLinks,experienceLinks,flagDefaults} from "@/lib/immersive/model";
+import {coreLinks,experienceLinks,flagDefaults,homepageDefaultOrder,previewFlagDefaults} from "@/lib/immersive/model";
 import {publicOptionsSchema} from "@/lib/immersive/options";
 import {readDiagram} from "@/lib/immersive/architecture";
 import {collaborationSchema,estimationSchema} from "@/lib/immersive/collaboration";
@@ -42,11 +42,19 @@ describe("immersive inputs",()=>{
     expect(run("open https://example.invalid").action).toBeUndefined();
     expect(run("theme dark").action).toEqual({type:"theme",value:"dark"});
     expect(run("launch-other-app").lines[0]).toContain("Unknown command");
+    expect(run("whoami").lines).toEqual(["P-Tenq portfolio workspace"]);
   });
-  it("hides disabled experiences and validates owner appearance settings",()=>{
+  it("keeps rich features off publicly, preserves local preview, and validates appearance settings",()=>{
+    expect(flagDefaults.desktop_os).toBe(false);
+    expect(flagDefaults.digital_business_card).toBe(false);
+    expect(flagDefaults.presentation_mode).toBe(false);
+    expect(previewFlagDefaults.desktop_os).toBe(true);
+    expect(previewFlagDefaults.playground).toBe(true);
+    expect(homepageDefaultOrder).toEqual(["projects","journey","journal","contact"]);
     expect(experienceLinks({...flagDefaults,desktop_os:false}).some(item=>item.href==="/os")).toBe(false);
     expect(publicOptionsSchema.safeParse({order:["anything"]}).success).toBe(false);
     expect(publicOptionsSchema.parse({motion:"minimal"}).motion).toBe("minimal");
+    expect(publicOptionsSchema.parse({}).particles).toBe(false);
     expect(journalSeries(["writing","series: Engineering Notes"])).toBe("Engineering Notes");
     expect(journalSeries(["series:   "])).toBe("");
   });

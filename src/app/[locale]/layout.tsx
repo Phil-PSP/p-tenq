@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import type { ReactNode } from "react";
+import { MessageCircle, Phone } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
@@ -8,11 +10,14 @@ import { messages } from "@/i18n/messages";
 import { Providers } from "@/components/providers";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import {brandIcons} from "@/components/brand-lockup";
+import {brandIcons,publicBrandIcons} from "@/components/brand-lockup";
 import { Assistant } from "@/components/assistant";
 import { Analytics } from "@/components/analytics";
-import { aiConfig, analyticsEnabled, localDrafts, siteUrl } from "@/lib/config";
+import { aiConfig, analyticsEnabled, localDrafts, siteUrl, whatsappHref } from "@/lib/config";
 import { entries } from "@/lib/content/repository";
+import { approvedBrand } from "@/lib/content/published-brand";
+import { emptyBusinessLinks } from "@/lib/content/discovery";
+import { catalogEntries } from "@/lib/business/public";
 import { experienceLinks,initialMotionScript } from "@/lib/immersive/model";
 import { experienceSettings } from "@/lib/immersive/settings";
 import { AmbientAudio } from "@/components/immersive/optional-effects";
@@ -21,34 +26,52 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "../globals.css";
 import "../immersive.css";
+import "../business.css";
+import "../visual-experience.css";
 
-export const metadata:Metadata={
-  metadataBase:new URL(siteUrl),title:{default:"P-Tenq — Qhophi Etornam",template:"%s · P-Tenq"},
-  description:"The software, professional journey and engineering interests of Qhophi Etornam.",
-  icons:brandIcons,
+export const revalidate=120;
+const baseMetadata:Metadata={
+  metadataBase:new URL(siteUrl),title:{default:"P-Tenq",template:"%s · P-Tenq"},
+  description:"P-Tenq designs software, enterprise platforms, and digital workflows for business challenges.",
+  icons:localDrafts?brandIcons:publicBrandIcons,
   alternates:{types:{"application/rss+xml":"/feed.xml"}},
   robots:localDrafts?{index:false,follow:false}:undefined
 };
 export function generateStaticParams(){return routing.locales.map(locale=>({locale}));}
+export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{
+  const {locale}=await params;
+  if(!hasLocale(routing.locales,locale)) notFound();
+  const brand=await approvedBrand(locale);
+  return {...baseMetadata,icons:brand.icon||brand.monogram?{icon:brand.icon??brand.monogram!,apple:brand.monogram}:baseMetadata.icons};
+}
 export default async function LocaleLayout({children,params}:{children:ReactNode;params:Promise<{locale:string}>}){
   const {locale}=await params;
   if(!hasLocale(routing.locales,locale)) notFound();
   setRequestLocale(locale);
   const t=messages[locale];
-  const [items,{flags,appearance}]=await Promise.all([entries("navigation",locale),experienceSettings()]);
+  const [items,{flags,appearance},solutions,brand,hidden]=await Promise.all([entries("navigation",locale),experienceSettings(),catalogEntries("solutions",locale),approvedBrand(locale),emptyBusinessLinks(locale)]);
   const nav=items.filter(item=>item.href&&item.verified).slice(0,3)
     .map(item=>({title:item.title,href:item.href!}));
+  const assistantEnabled=Boolean(aiConfig());
+  const showAssistant=assistantEnabled||localDrafts;
   const ambient=flags.ambient_audio&&/^\/editorial\/[a-z0-9-]+\.(mp3|ogg|m4a)$/i.test(process.env.P_TENQ_AMBIENT_AUDIO_PATH??"")?process.env.P_TENQ_AMBIENT_AUDIO_PATH:undefined;
   return <html lang={locale} data-seasonal={flags.seasonal_effects} data-scroll-behavior="smooth" suppressHydrationWarning><body>
-    <script dangerouslySetInnerHTML={{__html:initialMotionScript(appearance.motion)}}/>
+    <Script id="initial-motion" strategy="beforeInteractive">{initialMotionScript(appearance.motion)}</Script>
     <Providers motion={appearance.motion}>
     <a className="skip" href="#main-content">{t.skip}</a>
-    <Navigation locale={locale} custom={nav} immersive={experienceLinks(flags)}/>
+    <Navigation locale={locale} custom={nav} immersive={experienceLinks(flags)} hidden={hidden} draftArtwork={localDrafts} approvedArtwork={brand.mark}
+      solutions={solutions.map(({slug,title})=>({title,href:"/solutions/"+slug}))}/>
     {localDrafts&&<div className="preview-note">{t.preview}</div>}
     <main id="main-content" tabIndex={-1}>{children}</main>
-    <Footer locale={locale}/>
+    <Footer locale={locale} hidden={hidden} draftArtwork={localDrafts} approvedArtwork={brand.mark}/>
     {ambient&&<div className="site-width"><AmbientAudio src={ambient}/></div>}
-    <Assistant locale={locale} enabled={Boolean(aiConfig())} speech={flags.ai_speech}/>
+    {(showAssistant||whatsappHref)&&<div className="contact-launchers">
+      {showAssistant&&<Assistant locale={locale} enabled={assistantEnabled} speech={flags.ai_speech}/>}
+      {whatsappHref&&<a className="whatsapp-launch" aria-label={t.whatsapp} href={whatsappHref} target="_blank" rel="noopener noreferrer">
+        <span className="whatsapp-launch-icon" aria-hidden="true"><MessageCircle size={23}/><Phone size={10}/></span>
+        WhatsApp
+      </a>}
+    </div>}
     {analyticsEnabled&&<Analytics/>}
   </Providers></body></html>;
 }

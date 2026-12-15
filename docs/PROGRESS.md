@@ -1,5 +1,61 @@
 # Implementation progress
 
+## P-Tenq 4.0 recovery — 15 December 2026
+
+The existing site reads 91 proposed English records in localhost. Review begins with AMPCOR 360 and UniSmartAssist. The owner-approved WhatsApp channel is available on the local enquiry pages. The recovery also keeps private content out of public search and indexing, removes empty public profile sections and reduces service-card spacing. See [the recovery audit](audits/PRODUCTION_RECOVERY_AUDIT.md), [content inventory](content/CONTENT_INVENTORY.md) and [test results](testing/TEST_RESULTS.md).
+
+## Premium visual experience
+
+The visual review is on `feature/p-tenq-visual-experience`. The baseline and updated site share the existing Next.js, localization, auth, publication and Supabase Storage paths. The upgrade adds the Digital Core hero, section compositions, licensed editorial photographs, a screenshot carousel, media attribution and crop controls, and an additive local database migration. Founder and software evidence await owner approval. See the [visual audit](VISUAL_AUDIT.md), [asset manifest](VISUAL_ASSET_MANIFEST.md) and [performance audit](PERFORMANCE_AUDIT.md).
+
+## Enterprise completion pass — 15 December 2026
+
+The local preview now includes private founder and product drafts. Approved brand artwork and reviewed legal text have publication paths in the CMS. Work filters and engineering catalog details are localized, and published product pages can show approved screenshots and linked solutions.
+
+The Command Centre records confirmed consultation times separately from requested preferences and tracks requester acknowledgements. The client portal adds a project updates dashboard and restricts its rollout switch to the owner. Removing the last project assignment also removes that user’s organization membership.
+
+## Enterprise technology brand migration — 14 December 2026
+
+The `migration/p-tenq-enterprise` branch carries the existing working-tree changes and adds the customer-first homepage, company navigation, localized catalog pages and canonical aliases for portfolio and Labs bookmarks. The production site uses the existing verification boundary. The approved-content CMS is the source for public service scope, product details, founder claims, work and media.
+
+The enterprise intake migration extends the contact inbox with transactional quote and consultation records, private supporting PDFs and CRM status history. The portal migration adds owner-managed organizations, assignments, project records, document policies and support threads. The portal stays behind the environment and database switches.
+
+The [implementation plan](IMPLEMENTATION_PLAN.md), [migration plan](MIGRATION_PLAN.md), and [release checklist](RELEASE_CHECKLIST.md) describe the local deliverables and outstanding staging and owner approvals.
+
+## Browser verification and draft artwork
+
+Playwright generates synthetic branding in an ignored test directory. CI checks the optimized public build and the optimized draft preview separately. The release checks cover draft artwork, project detail routes, search and the sitemap. The preview checks exercise keyboard navigation and automated accessibility across Projects, a case study and the enquiry setup page.
+
+Draft logos use the preview endpoint’s `private, no-store` response directly. The image optimizer accepts public editorial images and approved media paths. The build excludes private files and the Playwright artwork from the preview route’s deployment manifest.
+
+The full optimized preview reported passes for all 38 scenarios. After the final artwork changes, the focused preview passed eight scenarios and the release build passed four. The final browser runs reused separately started Windows servers to avoid a Playwright server shutdown hang. Both build manifests excluded private and generated draft artwork. Live provider and manual screen reader checks still require staging.
+
+## Motion and responsive polish — 13 December 2026
+
+The homepage hero now enters with a short stagger, and its editorial sections reveal once as they scroll into view. The reveals use the existing lightweight Motion import and only run in full-motion mode; reduced and minimal settings keep the content still and visible. The mobile AI launcher is a 48px icon button within the device safe area, while public builds hide the launcher until an AI provider is configured. Local draft preview retains the setup-state dialog.
+
+Verification: ESLint, TypeScript, 21 unit/integration tests, and the optimized build passed. Four focused Edge desktop and mobile browser scenarios passed against the optimized local preview, covering reduced-motion preferences and the assistant setup state. An initial run against the dev server timed out during navigation; rerunning against the optimized preview passed.
+
+## Public content and release safety cleanup — 13 December 2026
+
+The homepage now leads with published projects, journey entries, writing and contact setup. Static owner identity, location, role and social profile claims were removed from public metadata, shared navigation and profile fallbacks. The supplied logo PNGs moved out of `public/` into ignored `private/draft-media/brand/`; they are available only in local draft preview, while public pages use a neutral mark and text favicon. Immersive demonstrations and optional homepage sections default off publicly and remain available in local preview. Contact, legal-pending and error states now have English, French and German copy. Privacy and terms are omitted from the sitemap and marked noindex.
+
+Verification after these changes: ESLint, TypeScript, 21 unit/integration tests, the optimized production build, and all 36 Edge desktop and mobile browser scenarios passed. The homepage and course catalog passed automated WCAG checks in both viewports. The tracked and untracked source scan found no supported credential patterns, and `git diff --check` passed.
+
+The fresh production build returned 404 for draft logo endpoints, the old public logo path, disabled immersive routes and the vCard endpoint. The neutral favicon, homepage, contact setup page and legal-pending pages returned 200. Privacy and terms include noindex and are absent from the sitemap; public searches returned no owner draft content, and the unconfigured assistant returned 503. The supplied artwork is available only in local draft preview.
+
+Three fresh Edge contexts against the optimized local build measured these medians:
+
+| Local median | Desktop | Mobile |
+| --- | ---: | ---: |
+| Time to first byte | 24 ms | 20 ms |
+| Largest contentful paint | 220 ms | 292 ms |
+| Cumulative layout shift | 0.0017 | 0 |
+| Encoded JavaScript | 167,294 B | 167,294 B |
+| Resource transfer | 329,914 B | 362,389 B |
+
+These local measurements do not replace deployed field performance. Live provider setup, owner content verification and deployment remain pending.
+
 ## Free courses and visual updates
 
 The localized `/courses` catalog links to ten free courses and guides across four learning paths. Visitors can search by course or provider, filter by topic, and share the filtered URL. The homepage, Explore menu, Resources page, command palette and P-Tenq OS link to the catalog.

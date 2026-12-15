@@ -10,7 +10,7 @@ const settingRoutes=["appearance","animations","homepage-sections","desktop","fe
 export const experienceAdminRoutes=[...settingRoutes,"guestbook","newsletter","collaborations"];
 type Client=Awaited<ReturnType<typeof requireAdmin>>["client"];
 
-async function AppearancePanel({path,client}:{path:string;client:Client}){
+async function AppearancePanel({path,client,owner}:{path:string;client:Client;owner:boolean}){
   const [{appearance},records]=await Promise.all([experienceSettings(),client.from("feature_flags").select("feature_key,enabled")]);
   const known=new Map(records.data?.map(row=>[row.feature_key,row.enabled]));
   if(path==="booking")return <>
@@ -24,17 +24,19 @@ async function AppearancePanel({path,client}:{path:string;client:Client}){
       <label>Default desktop wallpaper<select name="wallpaper" defaultValue={appearance.wallpaper}>
         {wallpapers.map(value=><option key={value} value={value}>{wallpaperLabels[value]}</option>)}
       </select></label>
-      <label>Approved availability text<input name="availability" defaultValue={appearance.availability} maxLength={120}/></label>
       <label>Hidden homepage sections (comma-separated)<input name="hidden" defaultValue={appearance.hidden.join(", ")}/></label>
       <label>Homepage section order (comma-separated)<input name="order" defaultValue={appearance.order.join(", ")} placeholder={homepageOrder.join(", ")}/></label>
       <p>Section keys: {homepageOrder.join(", ")}. Change featured projects in the project editor.</p>
       <label className="check"><input type="checkbox" name="particles" defaultChecked={appearance.particles}/>Enable background particles</label>
       <div><Button type="submit" variant="primary">Save appearance</Button></div>
     </form>}
-    <h2 className="subhead">Feature flags</h2><form className="admin-form" action={saveFlags.bind(null,path)}>
+    <h2 className="subhead">Feature flags</h2><p className="notice">Public demos and profile features default to off. Enable them only after their content, media and service setup have been verified.</p>
+    <form className="admin-form" action={saveFlags.bind(null,path)}>
       <div className="feature-grid">{Object.entries(flagDefaults).map(([name,fallback])=><label className="check" key={name}>
-        <input type="checkbox" name={name} defaultChecked={known.get(name)??fallback}/>{name.replaceAll("_"," ")}
+        <input type="checkbox" name={name} defaultChecked={known.get(name)??fallback} disabled={name==="client_portal"&&!owner}/>
+        {name==="client_portal"?"Client portal (owner only)":name.replaceAll("_"," ")}
       </label>)}</div>
+      <label className="check"><input type="checkbox" name="confirm_verified_content"/>I confirm the enabled public features use verified content and approved media, and their integrations are ready.</label>
       <div><Button type="submit" variant="primary">Save flags</Button></div>
     </form>
   </>;
@@ -106,9 +108,9 @@ async function CollaborationsAdmin({client}:{client:Client}){
   </>;
 }
 export async function ExperienceAdmin({path}:{path:string}){
-  const {client}=await requireAdmin();
+  const {client,member}=await requireAdmin();
   if(path==="guestbook")return <Moderation client={client}/>;
   if(path==="newsletter")return <NewsletterAdmin client={client}/>;
   if(path==="collaborations")return <CollaborationsAdmin client={client}/>;
-  return <AppearancePanel path={path} client={client}/>;
+  return <AppearancePanel path={path} client={client} owner={member.role==="owner"}/>;
 }
