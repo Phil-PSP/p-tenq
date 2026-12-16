@@ -3,7 +3,6 @@ import { catalogEntries } from "@/lib/business/public";
 import type { Locale } from "@/i18n/paths";
 import { intakeCopy } from "@/i18n/intake";
 import { BusinessEstimator, BusinessRequestForm } from "./business-request-form";
-import { BusinessLink } from "./business-home";
 import { EnquiryChannels, hasEnquiryChannel } from "./enquiry-channels";
 
 export async function BusinessIntake({locale,mode}:{locale:Locale;mode:"quote"|"consultation"|"estimator"}){

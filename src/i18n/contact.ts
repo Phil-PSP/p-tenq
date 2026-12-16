@@ -71,7 +71,7 @@ const copy = {
     types: ["Berufliche Möglichkeit", "Softwareentwicklungsprojekt", "Website-Entwicklung", "Technologieberatung", "Geschäftliche Zusammenarbeit", "Technischer Support", "Allgemeine Anfrage"],
   },
 } satisfies Record<Locale, {
-  required: string; fullName: string; email: string; organization: string; budget: string; timeline: string; subject: string;
+  required: string; fullName: string; email: string; phone: string; organization: string; budget: string; timeline: string; subject: string;
   enquiryType: string; chooseType: string; message: string; leaveEmpty: string; acknowledge: string; privacyPolicy: string;
   sending: string; send: string; received: string; failed: string; checkField: string; chooseEnquiry: string; types: string[]
 }>;
