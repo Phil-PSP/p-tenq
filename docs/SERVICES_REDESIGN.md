@@ -6,4 +6,4 @@ CMS project records remain optional enhancements. Only verified, published recor
 
 The page includes original service-specific SVG illustrations, responsive layouts, a scope configurator, consultation and quote actions, and localized English, French, and German content. The configurator prefills the existing business request form and submits through `/api/business/enquiry`, retaining its validation, consent, idempotency, and rate limits.
 
-Local production build, route, locale, theme, responsive, and browser screenshot verification are recorded in `docs/PROGRESS.md`. No database schema or production records were changed. This work has not been pushed, merged, or deployed.
+Local production build, route, locale, theme, responsive, and browser screenshot verification are recorded in `docs/PROGRESS.md`. No database schema or production records were changed. The changes are pushed to `origin/feature/services-redesign` and remain unmerged and undeployed.

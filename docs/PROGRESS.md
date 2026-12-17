@@ -184,4 +184,4 @@ The page includes search and category filters, original service SVGs, engineerin
 
 Verification: ESLint passed, TypeScript passed, all 30 unit tests passed, and the optimized production build passed. Edge browser checks passed for all 36 localized service details and the three catalogue pages. Dark/light desktop and mobile screenshots were captured in `test-results/services-public/`; the 390px mobile page has no horizontal overflow. A production E2E release check passed its brand/draft-artwork test and service publication/sitemap assertions, then failed an existing unrelated assertion because `/recruiter` returned 200 instead of the test expected 404. The build retains one existing warning about dynamic filesystem tracing in `src/lib/content/repository.ts`.
 
-No database schema, production records, remote push, merge, or deployment was changed.
+No database schema or production records were changed. The work is pushed to `origin/feature/services-redesign` and remains unmerged and undeployed.
