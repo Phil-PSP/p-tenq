@@ -1,0 +1,1549 @@
+{
+    "hero":  {
+                 "section_id":  "services-hero",
+                 "eyebrow":  "TECHNOLOGY. INNOVATION. ENGINEERING.",
+                 "heading":  "Engineering solutions.",
+                 "accent_heading":  "Building possibilities.",
+                 "description":  "P-TENQ designs, develops and delivers intelligent digital solutions that help businesses operate smarter, connect with customers and grow confidently. From custom software and modern websites to artificial intelligence and reliable IT infrastructure, we engineer technology around your business.",
+                 "primary_button":  {
+                                        "label":  "Explore Our Services",
+                                        "action":  "scroll",
+                                        "target":  "#service-catalogue"
+                                    },
+                 "secondary_button":  {
+                                          "label":  "Start a Project",
+                                          "action":  "navigate",
+                                          "target":  "existing localized quotation route"
+                                      },
+                 "visual":  {
+                                "type":  "Original responsive SVG architecture illustration",
+                                "concept":  "An interconnected digital ecosystem representing applications, APIs, databases, cloud infrastructure, networking, automation and security.",
+                                "animation":  "Slow flowing connections and subtle layered motion",
+                                "external_assets_required":  false,
+                                "decorative":  true
+                            }
+             },
+    "engineering_principles":  {
+                                   "layout":  "Compact horizontal strip",
+                                   "items":  [
+                                                 {
+                                                     "icon":  "Target",
+                                                     "title":  "Business Focused",
+                                                     "description":  "Technology aligned with your objectives."
+                                                 },
+                                                 {
+                                                     "icon":  "ShieldCheck",
+                                                     "title":  "Security by Design",
+                                                     "description":  "Security considered from the beginning."
+                                                 },
+                                                 {
+                                                     "icon":  "Layers",
+                                                     "title":  "Built to Scale",
+                                                     "description":  "Architecture designed with growth in mind."
+                                                 },
+                                                 {
+                                                     "icon":  "Settings",
+                                                     "title":  "Engineered for Reliability",
+                                                     "description":  "Maintainable solutions built with purpose."
+                                                 }
+                                             ]
+                               },
+    "service_catalogue":  {
+                              "section_id":  "service-catalogue",
+                              "eyebrow":  "01 / OUR CAPABILITIES",
+                              "heading":  "Expertise across the digital ecosystem.",
+                              "description":  "Whether you are launching a new business, modernizing existing operations or building your next digital product, our services cover the technology lifecycle from strategy to implementation and continuous improvement.",
+                              "enable_filtering":  true,
+                              "enable_search":  true,
+                              "categories":  [
+                                                 {
+                                                     "id":  "all",
+                                                     "label":  "All Services"
+                                                 },
+                                                 {
+                                                     "id":  "development",
+                                                     "label":  "Software \u0026 Development"
+                                                 },
+                                                 {
+                                                     "id":  "intelligence",
+                                                     "label":  "AI \u0026 Data"
+                                                 },
+                                                 {
+                                                     "id":  "infrastructure",
+                                                     "label":  "Cloud \u0026 Infrastructure"
+                                                 },
+                                                 {
+                                                     "id":  "security",
+                                                     "label":  "Cybersecurity"
+                                                 },
+                                                 {
+                                                     "id":  "design",
+                                                     "label":  "Design \u0026 Strategy"
+                                                 },
+                                                 {
+                                                     "id":  "support",
+                                                     "label":  "Support \u0026 Education"
+                                                 }
+                                             ],
+                              "services":  [
+                                               {
+                                                   "id":  "SVC-001",
+                                                   "slug":  "custom-software-development",
+                                                   "category":  "development",
+                                                   "icon":  "CodeXml",
+                                                   "title":  "Custom Software Development",
+                                                   "tagline":  "Your business is unique. Your software should be too.",
+                                                   "summary":  "Purpose-built software that simplifies complex operations, connects business processes and supports long-term growth.",
+                                                   "description":  "We develop custom software solutions tailored to the unique requirements of businesses and organizations. Our approach combines business analysis, system architecture, modern development practices and security considerations to create software that solves practical operational challenges.",
+                                                   "capabilities":  [
+                                                                        "Enterprise resource planning systems",
+                                                                        "Customer relationship management systems",
+                                                                        "School and university management systems",
+                                                                        "Hospital and healthcare management systems",
+                                                                        "Restaurant and hospitality management systems",
+                                                                        "Fleet and logistics management systems",
+                                                                        "Inventory and warehouse management",
+                                                                        "Human resource management systems",
+                                                                        "Financial management and reporting systems",
+                                                                        "Business intelligence dashboards",
+                                                                        "API development and integration",
+                                                                        "Legacy system modernization"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Reduced manual work",
+                                                                    "Improved operational visibility",
+                                                                    "Centralized business information",
+                                                                    "Better employee productivity",
+                                                                    "More consistent business processes",
+                                                                    "Architecture tailored to business growth"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Software requirements specification",
+                                                                        "System architecture",
+                                                                        "Database design",
+                                                                        "Functional software application",
+                                                                        "Administrative dashboard",
+                                                                        "API documentation",
+                                                                        "Testing and validation",
+                                                                        "Deployment documentation",
+                                                                        "Technical handover"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "Next.js",
+                                                                        "React",
+                                                                        "TypeScript",
+                                                                        "Node.js",
+                                                                        "Python",
+                                                                        "Django",
+                                                                        "PostgreSQL",
+                                                                        "Supabase"
+                                                                    ],
+                                                   "visual_concept":  "Layered enterprise software architecture with interconnected application modules and databases.",
+                                                   "cta":  "Build Your Custom Software",
+                                                   "featured":  true
+                                               },
+                                               {
+                                                   "id":  "SVC-002",
+                                                   "slug":  "website-design-development",
+                                                   "category":  "development",
+                                                   "icon":  "Globe",
+                                                   "title":  "Website Design \u0026 Development",
+                                                   "tagline":  "More than a website. A digital experience.",
+                                                   "summary":  "Modern, responsive and high-performance websites that strengthen your brand and attract customers.",
+                                                   "description":  "We create professionally engineered websites that combine visual excellence, usability, performance and business objectives. Our websites are designed to communicate your brand effectively and provide a reliable digital experience across different devices.",
+                                                   "capabilities":  [
+                                                                        "Corporate websites",
+                                                                        "E-commerce platforms",
+                                                                        "Business websites",
+                                                                        "Personal and professional portfolios",
+                                                                        "Educational websites",
+                                                                        "Real estate platforms",
+                                                                        "Restaurant and online ordering websites",
+                                                                        "Booking and reservation platforms",
+                                                                        "Content management systems",
+                                                                        "Landing pages",
+                                                                        "Payment gateway integration",
+                                                                        "Search engine optimization",
+                                                                        "Multilingual websites",
+                                                                        "Website redesign and modernization"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Stronger online presence",
+                                                                    "Improved customer experience",
+                                                                    "Mobile-friendly interactions",
+                                                                    "Better content management",
+                                                                    "Clearer customer conversion journeys",
+                                                                    "Improved search visibility foundations"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Responsive website",
+                                                                        "Custom user interface",
+                                                                        "Content management functionality where required",
+                                                                        "SEO configuration",
+                                                                        "Accessibility improvements",
+                                                                        "Performance optimization",
+                                                                        "Deployment and hosting configuration",
+                                                                        "Website documentation"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "Next.js",
+                                                                        "React",
+                                                                        "TypeScript",
+                                                                        "Tailwind CSS",
+                                                                        "Supabase",
+                                                                        "Vercel",
+                                                                        "Netlify"
+                                                                    ],
+                                                   "visual_concept":  "Responsive website interfaces displayed across desktop, tablet and mobile screens.",
+                                                   "cta":  "Build Your Website",
+                                                   "featured":  true
+                                               },
+                                               {
+                                                   "id":  "SVC-003",
+                                                   "slug":  "mobile-application-development",
+                                                   "category":  "development",
+                                                   "icon":  "Smartphone",
+                                                   "title":  "Mobile Application Development",
+                                                   "tagline":  "Bring your business closer to your customers.",
+                                                   "summary":  "Intuitive mobile applications designed around customer needs, employee workflows and business operations.",
+                                                   "description":  "We design and develop mobile experiences that connect people with digital services. Our approach focuses on usability, reliable backend integration, responsive interfaces and maintainable application architecture.",
+                                                   "capabilities":  [
+                                                                        "Android applications",
+                                                                        "iOS applications",
+                                                                        "Cross-platform applications",
+                                                                        "Progressive web applications",
+                                                                        "Customer-facing mobile applications",
+                                                                        "Employee management applications",
+                                                                        "Delivery and tracking applications",
+                                                                        "Mobile payment integration",
+                                                                        "Push notifications",
+                                                                        "Offline-capable workflows where appropriate",
+                                                                        "Secure authentication",
+                                                                        "Backend and API integration"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Improved customer accessibility",
+                                                                    "Better mobile engagement",
+                                                                    "Connected employee workflows",
+                                                                    "Convenient digital transactions",
+                                                                    "Consistent user experiences"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Mobile application interface",
+                                                                        "Application source code according to agreement",
+                                                                        "Backend integration",
+                                                                        "Authentication functionality",
+                                                                        "Application testing",
+                                                                        "Release preparation",
+                                                                        "Technical documentation"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "React Native",
+                                                                        "TypeScript",
+                                                                        "Node.js",
+                                                                        "REST APIs",
+                                                                        "PostgreSQL",
+                                                                        "Supabase"
+                                                                    ],
+                                                   "visual_concept":  "Premium mobile application interface components with connected backend architecture.",
+                                                   "cta":  "Build Your Mobile App",
+                                                   "featured":  true
+                                               },
+                                               {
+                                                   "id":  "SVC-004",
+                                                   "slug":  "artificial-intelligence-automation",
+                                                   "category":  "intelligence",
+                                                   "icon":  "BrainCircuit",
+                                                   "title":  "Artificial Intelligence \u0026 Automation",
+                                                   "tagline":  "Work smarter. Focus on what matters.",
+                                                   "summary":  "Intelligent systems that reduce repetitive work, improve information access and streamline business operations.",
+                                                   "description":  "We integrate artificial intelligence and automation into practical business workflows. Our solutions focus on improving productivity, supporting decision-making and simplifying repetitive tasks while maintaining appropriate privacy, evaluation and human oversight.",
+                                                   "capabilities":  [
+                                                                        "AI-powered chatbots",
+                                                                        "Intelligent virtual assistants",
+                                                                        "WhatsApp business automation",
+                                                                        "Customer support automation",
+                                                                        "Business workflow automation",
+                                                                        "AI-powered document processing",
+                                                                        "Knowledge-base assistants",
+                                                                        "Intelligent recommendation systems",
+                                                                        "Automated reporting",
+                                                                        "AI API integration",
+                                                                        "Intelligent search",
+                                                                        "Human-in-the-loop workflows"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Reduced repetitive tasks",
+                                                                    "Faster information retrieval",
+                                                                    "Improved workflow efficiency",
+                                                                    "More consistent customer interactions",
+                                                                    "Better access to organizational knowledge"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "AI integration architecture",
+                                                                        "Functional automation workflows",
+                                                                        "AI assistant interface",
+                                                                        "Evaluation and testing",
+                                                                        "Privacy and access controls",
+                                                                        "Human oversight mechanisms",
+                                                                        "Operational documentation"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "AI APIs",
+                                                                        "Python",
+                                                                        "Node.js",
+                                                                        "AI SDK",
+                                                                        "PostgreSQL",
+                                                                        "Workflow automation"
+                                                                    ],
+                                                   "visual_concept":  "Intelligent neural connections linked to business workflows, documents and conversational interfaces.",
+                                                   "cta":  "Automate Your Business",
+                                                   "featured":  true
+                                               },
+                                               {
+                                                   "id":  "SVC-005",
+                                                   "slug":  "it-infrastructure-networking",
+                                                   "category":  "infrastructure",
+                                                   "icon":  "Network",
+                                                   "title":  "IT Infrastructure \u0026 Networking",
+                                                   "tagline":  "Reliable technology starts with a strong foundation.",
+                                                   "summary":  "Secure and dependable IT infrastructure that supports connectivity, collaboration and everyday business operations.",
+                                                   "description":  "We help businesses establish and improve their technology infrastructure through practical network design, server configuration, workstation integration and systems administration.",
+                                                   "capabilities":  [
+                                                                        "Network design and implementation",
+                                                                        "LAN configuration",
+                                                                        "Wireless network configuration",
+                                                                        "Server installation and configuration",
+                                                                        "Windows Server administration",
+                                                                        "Linux server administration",
+                                                                        "Active Directory",
+                                                                        "Group Policy management",
+                                                                        "Computer laboratory setup",
+                                                                        "Office IT infrastructure",
+                                                                        "CCTV and IP camera integration",
+                                                                        "Network monitoring",
+                                                                        "Infrastructure troubleshooting",
+                                                                        "Backup and recovery planning"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Improved network reliability",
+                                                                    "Centralized access management",
+                                                                    "Better infrastructure visibility",
+                                                                    "Reduced avoidable downtime",
+                                                                    "More organized technology environments"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Infrastructure assessment",
+                                                                        "Network topology",
+                                                                        "System configuration",
+                                                                        "Network documentation",
+                                                                        "Access management configuration",
+                                                                        "Deployment plan",
+                                                                        "Maintenance recommendations"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "Windows Server",
+                                                                        "Linux",
+                                                                        "Ubuntu",
+                                                                        "Active Directory",
+                                                                        "TCP/IP",
+                                                                        "Virtualization",
+                                                                        "Network monitoring"
+                                                                    ],
+                                                   "visual_concept":  "Connected office infrastructure featuring network switches, servers, workstations and secure network paths.",
+                                                   "cta":  "Improve Your IT Infrastructure",
+                                                   "featured":  false
+                                               },
+                                               {
+                                                   "id":  "SVC-006",
+                                                   "slug":  "cybersecurity-data-protection",
+                                                   "category":  "security",
+                                                   "icon":  "ShieldCheck",
+                                                   "title":  "Cybersecurity \u0026 Data Protection",
+                                                   "tagline":  "Protect what matters most.",
+                                                   "summary":  "Security-focused engineering that helps identify weaknesses and strengthen the protection of digital systems.",
+                                                   "description":  "We help organizations improve the security of their applications and infrastructure through authorized assessments, secure architecture, configuration reviews and responsible vulnerability remediation.",
+                                                   "capabilities":  [
+                                                                        "Authorized vulnerability assessments",
+                                                                        "Web application security",
+                                                                        "Network security assessments",
+                                                                        "Secure authentication",
+                                                                        "Role-based access control",
+                                                                        "API security",
+                                                                        "Database security",
+                                                                        "Security configuration",
+                                                                        "Application hardening",
+                                                                        "Dependency security auditing",
+                                                                        "Security awareness recommendations",
+                                                                        "Vulnerability remediation",
+                                                                        "Data protection strategies"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Reduced exposure to common vulnerabilities",
+                                                                    "Stronger access controls",
+                                                                    "Improved security visibility",
+                                                                    "Better protection of sensitive information",
+                                                                    "More maintainable security practices"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Security assessment report",
+                                                                        "Prioritized remediation recommendations",
+                                                                        "Authorized security improvements",
+                                                                        "Security configuration documentation",
+                                                                        "Verification testing",
+                                                                        "Security maintenance recommendations"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "Authentication frameworks",
+                                                                        "Authorization systems",
+                                                                        "Database access controls",
+                                                                        "Secure APIs",
+                                                                        "Security analysis tools"
+                                                                    ],
+                                                   "visual_concept":  "A secure digital architecture surrounded by layered access controls and protection boundaries.",
+                                                   "cta":  "Strengthen Your Security",
+                                                   "featured":  false,
+                                                   "disclaimer":  "All security assessments require appropriate authorization. No system can be guaranteed completely secure."
+                                               },
+                                               {
+                                                   "id":  "SVC-007",
+                                                   "slug":  "cloud-computing-devops",
+                                                   "category":  "infrastructure",
+                                                   "icon":  "Cloud",
+                                                   "title":  "Cloud Computing \u0026 DevOps",
+                                                   "tagline":  "Build anywhere. Deploy confidently. Scale efficiently.",
+                                                   "summary":  "Reliable application environments, automated deployment workflows and maintainable cloud infrastructure.",
+                                                   "description":  "We help businesses deploy and manage applications using appropriate cloud technologies. Our approach focuses on reproducible deployments, reliable infrastructure, efficient development workflows and operational maintainability.",
+                                                   "capabilities":  [
+                                                                        "Cloud application deployment",
+                                                                        "Cloud migration planning",
+                                                                        "Application hosting",
+                                                                        "Database hosting",
+                                                                        "Docker containerization",
+                                                                        "CI/CD pipelines",
+                                                                        "GitHub workflow integration",
+                                                                        "Environment configuration",
+                                                                        "Cloud database management",
+                                                                        "Application monitoring",
+                                                                        "Backup and disaster recovery planning",
+                                                                        "Deployment automation",
+                                                                        "Infrastructure optimization"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "More consistent deployments",
+                                                                    "Simplified infrastructure management",
+                                                                    "Improved application maintainability",
+                                                                    "Better development workflows",
+                                                                    "Improved recovery preparedness"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Configured deployment environment",
+                                                                        "CI/CD workflow",
+                                                                        "Environment configuration guide",
+                                                                        "Monitoring configuration",
+                                                                        "Backup strategy",
+                                                                        "Rollback procedure",
+                                                                        "Infrastructure documentation"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "Docker",
+                                                                        "GitHub Actions",
+                                                                        "Vercel",
+                                                                        "Netlify",
+                                                                        "Render",
+                                                                        "Supabase",
+                                                                        "Linux"
+                                                                    ],
+                                                   "visual_concept":  "Cloud infrastructure with containerized services connected through an automated deployment pipeline.",
+                                                   "cta":  "Modernize Your Infrastructure",
+                                                   "featured":  false
+                                               },
+                                               {
+                                                   "id":  "SVC-008",
+                                                   "slug":  "ui-ux-product-design",
+                                                   "category":  "design",
+                                                   "icon":  "PenTool",
+                                                   "title":  "UI/UX \u0026 Digital Product Design",
+                                                   "tagline":  "Beautiful by design. Functional by intention.",
+                                                   "summary":  "User-centred digital experiences that combine visual excellence, usability and accessibility.",
+                                                   "description":  "We design digital products around how people think, work and interact with technology. Our design approach balances business objectives, user needs, clear information architecture and consistent visual systems.",
+                                                   "capabilities":  [
+                                                                        "Website interface design",
+                                                                        "Mobile application design",
+                                                                        "Dashboard design",
+                                                                        "Administrative interface design",
+                                                                        "Wireframing",
+                                                                        "Interactive prototyping",
+                                                                        "Design systems",
+                                                                        "User journey mapping",
+                                                                        "Digital brand experiences",
+                                                                        "Usability improvements",
+                                                                        "Responsive interface design",
+                                                                        "Accessibility-focused design"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Clearer user experiences",
+                                                                    "More intuitive interfaces",
+                                                                    "Consistent digital identity",
+                                                                    "Improved usability",
+                                                                    "Better design-to-development collaboration"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "User flows",
+                                                                        "Wireframes",
+                                                                        "Interface designs",
+                                                                        "Interactive prototypes",
+                                                                        "Component specifications",
+                                                                        "Design system",
+                                                                        "Developer handover"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "Design systems",
+                                                                        "Interactive prototyping",
+                                                                        "Responsive design",
+                                                                        "Component architecture"
+                                                                    ],
+                                                   "visual_concept":  "A layered digital design system with interface components, typography, wireframes and screen layouts.",
+                                                   "cta":  "Design Your Digital Product",
+                                                   "featured":  false
+                                               },
+                                               {
+                                                   "id":  "SVC-009",
+                                                   "slug":  "database-development-data-analytics",
+                                                   "category":  "intelligence",
+                                                   "icon":  "Database",
+                                                   "title":  "Database Development \u0026 Data Analytics",
+                                                   "tagline":  "Transform information into meaningful decisions.",
+                                                   "summary":  "Structured, secure and efficient data solutions that help businesses understand their operations.",
+                                                   "description":  "We design database architectures and analytical systems that organize business information, support reliable applications and provide meaningful operational insights.",
+                                                   "capabilities":  [
+                                                                        "Database design and architecture",
+                                                                        "Relational database development",
+                                                                        "PostgreSQL development",
+                                                                        "MySQL development",
+                                                                        "Database migration",
+                                                                        "Database optimization",
+                                                                        "Business intelligence dashboards",
+                                                                        "Operational reporting",
+                                                                        "Data visualization",
+                                                                        "Data integration",
+                                                                        "Database backup and recovery",
+                                                                        "Database access management"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "More organized business information",
+                                                                    "Improved reporting",
+                                                                    "Better operational insights",
+                                                                    "Reduced data duplication",
+                                                                    "More consistent access to information"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Database schema",
+                                                                        "Entity relationship diagrams",
+                                                                        "Database access configuration",
+                                                                        "Reporting dashboard where required",
+                                                                        "Migration scripts",
+                                                                        "Backup recommendations",
+                                                                        "Technical documentation"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "PostgreSQL",
+                                                                        "MySQL",
+                                                                        "MongoDB",
+                                                                        "Supabase",
+                                                                        "SQL",
+                                                                        "Python",
+                                                                        "Recharts"
+                                                                    ],
+                                                   "visual_concept":  "Connected databases, analytical charts and structured information flowing into an operational dashboard.",
+                                                   "cta":  "Transform Your Business Data",
+                                                   "featured":  false
+                                               },
+                                               {
+                                                   "id":  "SVC-010",
+                                                   "slug":  "it-consulting-digital-transformation",
+                                                   "category":  "design",
+                                                   "icon":  "Lightbulb",
+                                                   "title":  "IT Consulting \u0026 Digital Transformation",
+                                                   "tagline":  "The right technology. The right strategy.",
+                                                   "summary":  "Practical technology guidance that helps businesses make informed decisions and modernize their operations.",
+                                                   "description":  "We help organizations identify technology challenges, evaluate possible solutions and develop realistic implementation strategies aligned with their business objectives and available resources.",
+                                                   "capabilities":  [
+                                                                        "Business technology assessments",
+                                                                        "Digital transformation planning",
+                                                                        "Software requirements analysis",
+                                                                        "System architecture design",
+                                                                        "Technology selection",
+                                                                        "IT infrastructure planning",
+                                                                        "Business process improvement",
+                                                                        "Project feasibility assessments",
+                                                                        "Software implementation roadmaps",
+                                                                        "Technology modernization",
+                                                                        "Integration strategy"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Clearer technology decisions",
+                                                                    "Better project planning",
+                                                                    "Reduced unnecessary technology expenditure",
+                                                                    "Improved alignment between business and IT",
+                                                                    "Practical implementation roadmaps"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Technology assessment",
+                                                                        "Requirements documentation",
+                                                                        "Architecture proposal",
+                                                                        "Recommendations report",
+                                                                        "Implementation roadmap",
+                                                                        "Risk assessment"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "Requirements engineering",
+                                                                        "Systems architecture",
+                                                                        "Business process modeling",
+                                                                        "Technology assessment"
+                                                                    ],
+                                                   "visual_concept":  "A strategic engineering roadmap connecting business objectives, architecture decisions and implementation milestones.",
+                                                   "cta":  "Book a Technology Consultation",
+                                                   "featured":  false
+                                               },
+                                               {
+                                                   "id":  "SVC-011",
+                                                   "slug":  "software-maintenance-technical-support",
+                                                   "category":  "support",
+                                                   "icon":  "Wrench",
+                                                   "title":  "Software Maintenance \u0026 Technical Support",
+                                                   "tagline":  "Technology should evolve with your business.",
+                                                   "summary":  "Ongoing technical assistance to help digital systems remain reliable, secure and relevant.",
+                                                   "description":  "We help businesses maintain, troubleshoot and improve their existing software and technology infrastructure. Support arrangements are tailored to the system, agreed requirements and available resources.",
+                                                   "capabilities":  [
+                                                                        "Website maintenance",
+                                                                        "Software maintenance",
+                                                                        "Application troubleshooting",
+                                                                        "Bug fixes",
+                                                                        "Feature enhancements",
+                                                                        "Software updates",
+                                                                        "Dependency updates",
+                                                                        "Performance optimization",
+                                                                        "Security patches",
+                                                                        "System monitoring",
+                                                                        "Technical documentation",
+                                                                        "Remote technical assistance"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Improved application reliability",
+                                                                    "Reduced technical debt",
+                                                                    "Better system maintainability",
+                                                                    "Continuous product improvements",
+                                                                    "More structured issue resolution"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Maintenance plan",
+                                                                        "Technical assessment",
+                                                                        "Issue tracking",
+                                                                        "Software updates",
+                                                                        "Improvement recommendations",
+                                                                        "Maintenance documentation"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "Application monitoring",
+                                                                        "Git",
+                                                                        "GitHub",
+                                                                        "Automated testing",
+                                                                        "Debugging tools"
+                                                                    ],
+                                                   "visual_concept":  "An operational monitoring interface with application health, issue resolution and maintenance workflows.",
+                                                   "cta":  "Get Technical Support",
+                                                   "featured":  false,
+                                                   "disclaimer":  "Support availability and response expectations are defined in the applicable service agreement."
+                                               },
+                                               {
+                                                   "id":  "SVC-012",
+                                                   "slug":  "software-engineering-training",
+                                                   "category":  "support",
+                                                   "icon":  "GraduationCap",
+                                                   "title":  "Software Engineering Training \u0026 Technology Education",
+                                                   "tagline":  "Empowering the next generation of technology professionals.",
+                                                   "summary":  "Practical technology education through learning resources, guided projects and hands-on technical experiences.",
+                                                   "description":  "Our learning initiatives aim to make technology education accessible and practical by connecting theoretical knowledge with real-world software engineering and information technology projects.",
+                                                   "capabilities":  [
+                                                                        "Web development",
+                                                                        "Programming fundamentals",
+                                                                        "Software engineering",
+                                                                        "Database management",
+                                                                        "Computer networking",
+                                                                        "Git and GitHub",
+                                                                        "Cloud computing fundamentals",
+                                                                        "Artificial intelligence fundamentals",
+                                                                        "Practical software projects",
+                                                                        "IT fundamentals"
+                                                                    ],
+                                                   "benefits":  [
+                                                                    "Practical technical knowledge",
+                                                                    "Improved problem-solving skills",
+                                                                    "Project-based learning",
+                                                                    "Greater familiarity with development tools",
+                                                                    "Preparation for real-world technical challenges"
+                                                                ],
+                                                   "deliverables":  [
+                                                                        "Available learning resources",
+                                                                        "Practical exercises",
+                                                                        "Example projects",
+                                                                        "Technical guides",
+                                                                        "Structured learning materials"
+                                                                    ],
+                                                   "technologies":  [
+                                                                        "HTML",
+                                                                        "CSS",
+                                                                        "JavaScript",
+                                                                        "Python",
+                                                                        "Git",
+                                                                        "GitHub",
+                                                                        "SQL"
+                                                                    ],
+                                                   "visual_concept":  "An interactive learning environment combining source code, technical diagrams and software engineering exercises.",
+                                                   "cta":  "Explore Learning Resources",
+                                                   "cta_route":  "/courses",
+                                                   "featured":  false
+                                               }
+                                           ]
+                          },
+    "service_card_design":  {
+                                "show_service_number":  true,
+                                "show_icon":  true,
+                                "show_category":  true,
+                                "show_visual":  true,
+                                "show_title":  true,
+                                "show_tagline":  false,
+                                "show_summary":  true,
+                                "maximum_visible_capabilities":  4,
+                                "show_detail_link":  true,
+                                "detail_link_label":  "Explore Service",
+                                "hover_effect":  "Subtle elevation, border accent and icon movement",
+                                "keyboard_accessible":  true,
+                                "consistent_card_height":  true,
+                                "icon_mapping":  "Stable service slug mapping",
+                                "image_aspect_ratio":  "16:9"
+                            },
+    "service_detail_pages":  {
+                                 "enabled":  true,
+                                 "route_pattern":  "/services/[slug]",
+                                 "preserve_existing_slugs":  true,
+                                 "generate_for_approved_services":  true,
+                                 "local_preview_for_proposed_services":  true,
+                                 "sections":  [
+                                                  "Breadcrumb navigation",
+                                                  "Service-specific hero",
+                                                  "Service tagline",
+                                                  "Detailed description",
+                                                  "Key capabilities",
+                                                  "Business benefits",
+                                                  "Expected deliverables",
+                                                  "Relevant technologies",
+                                                  "Engineering process",
+                                                  "Related approved projects",
+                                                  "Related services",
+                                                  "Service-specific frequently asked questions",
+                                                  "Request quotation CTA"
+                                              ],
+                                 "navigation":  {
+                                                    "back_button":  "Back to All Services",
+                                                    "quote_button":  "Request a Quote",
+                                                    "consultation_button":  "Book a Consultation"
+                                                },
+                                 "seo":  {
+                                             "title_template":  "{service_title} | P-TENQ",
+                                             "description_source":  "service summary",
+                                             "structured_data_type":  "Service",
+                                             "canonical_urls":  true,
+                                             "localized_metadata":  true
+                                         }
+                             },
+    "featured_capabilities":  {
+                                  "eyebrow":  "02 / WHAT WE DO BEST",
+                                  "heading":  "Engineering technology that works.",
+                                  "description":  "We bring together software engineering, digital design and intelligent infrastructure to solve practical business challenges.",
+                                  "layout":  "Asymmetric editorial bento grid",
+                                  "services":  [
+                                                   "SVC-001",
+                                                   "SVC-002",
+                                                   "SVC-003",
+                                                   "SVC-004"
+                                               ],
+                                  "visual_style":  "Large technical illustrations with short descriptive content and meaningful links."
+                              },
+    "business_challenges":  {
+                                "eyebrow":  "03 / BUSINESS SOLUTIONS",
+                                "heading":  "Real challenges. Practical technology.",
+                                "description":  "Technology should solve problems rather than create unnecessary complexity. We help organizations identify practical opportunities for improvement.",
+                                "items":  [
+                                              {
+                                                  "challenge":  "Too much manual work",
+                                                  "solution":  "Business workflow automation",
+                                                  "description":  "Reduce repetitive tasks and organize everyday operational processes.",
+                                                  "service_id":  "SVC-004",
+                                                  "icon":  "Workflow"
+                                              },
+                                              {
+                                                  "challenge":  "Disconnected business systems",
+                                                  "solution":  "Integrated enterprise software",
+                                                  "description":  "Connect information, departments and business workflows through centralized systems.",
+                                                  "service_id":  "SVC-001",
+                                                  "icon":  "Network"
+                                              },
+                                              {
+                                                  "challenge":  "Weak online presence",
+                                                  "solution":  "Modern websites and digital experiences",
+                                                  "description":  "Create a professional digital presence that communicates your brand and connects with customers.",
+                                                  "service_id":  "SVC-002",
+                                                  "icon":  "Globe"
+                                              },
+                                              {
+                                                  "challenge":  "Limited operational visibility",
+                                                  "solution":  "Business intelligence and analytics",
+                                                  "description":  "Organize business information into useful reports and operational dashboards.",
+                                                  "service_id":  "SVC-009",
+                                                  "icon":  "ChartNoAxesCombined"
+                                              },
+                                              {
+                                                  "challenge":  "Unreliable technology infrastructure",
+                                                  "solution":  "Infrastructure and cloud modernization",
+                                                  "description":  "Improve connectivity, deployment workflows and technology reliability.",
+                                                  "service_id":  "SVC-007",
+                                                  "icon":  "Server"
+                                              },
+                                              {
+                                                  "challenge":  "Security vulnerabilities",
+                                                  "solution":  "Security assessment and hardening",
+                                                  "description":  "Identify authorized security improvement opportunities and strengthen system protections.",
+                                                  "service_id":  "SVC-006",
+                                                  "icon":  "ShieldCheck"
+                                              }
+                                          ]
+                            },
+    "industries":  {
+                       "eyebrow":  "04 / INDUSTRIES WE CAN SERVE",
+                       "heading":  "Different industries. Shared possibilities.",
+                       "description":  "Our technology solutions can be tailored to the unique operational requirements of different industries.",
+                       "layout":  "Responsive visual card grid",
+                       "items":  [
+                                     {
+                                         "name":  "Education",
+                                         "icon":  "GraduationCap",
+                                         "description":  "Digital solutions that connect students, staff and educational institutions.",
+                                         "solutions":  [
+                                                           "Student management systems",
+                                                           "Academic portals",
+                                                           "University chatbots",
+                                                           "Learning platforms",
+                                                           "Examination management",
+                                                           "Institutional websites"
+                                                       ]
+                                     },
+                                     {
+                                         "name":  "Healthcare",
+                                         "icon":  "HeartPulse",
+                                         "description":  "Administrative and operational technology solutions for healthcare organizations.",
+                                         "solutions":  [
+                                                           "Patient administration",
+                                                           "Appointment booking",
+                                                           "Healthcare management systems",
+                                                           "Operational reporting",
+                                                           "Healthcare websites"
+                                                       ]
+                                     },
+                                     {
+                                         "name":  "Engineering \u0026 Construction",
+                                         "icon":  "HardHat",
+                                         "description":  "Connected digital platforms for office and field operations.",
+                                         "solutions":  [
+                                                           "Project management",
+                                                           "Workforce accountability",
+                                                           "Equipment tracking",
+                                                           "Procurement management",
+                                                           "Inventory management",
+                                                           "Site-to-office communication"
+                                                       ]
+                                     },
+                                     {
+                                         "name":  "Restaurants \u0026 Hospitality",
+                                         "icon":  "Utensils",
+                                         "description":  "Digital customer experiences and operational management systems.",
+                                         "solutions":  [
+                                                           "Online ordering",
+                                                           "Digital menus",
+                                                           "Reservations",
+                                                           "Customer loyalty",
+                                                           "Restaurant management",
+                                                           "Payment integration"
+                                                       ]
+                                     },
+                                     {
+                                         "name":  "Retail \u0026 E-Commerce",
+                                         "icon":  "ShoppingCart",
+                                         "description":  "Technology that supports selling, inventory management and customer engagement.",
+                                         "solutions":  [
+                                                           "Online storefronts",
+                                                           "Inventory management",
+                                                           "Sales analytics",
+                                                           "Customer management",
+                                                           "Payment integration"
+                                                       ]
+                                     },
+                                     {
+                                         "name":  "Transportation \u0026 Logistics",
+                                         "icon":  "Truck",
+                                         "description":  "Connected platforms for managing vehicles, dispatch and logistics operations.",
+                                         "solutions":  [
+                                                           "Fleet management",
+                                                           "Vehicle tracking integrations",
+                                                           "Dispatch management",
+                                                           "Driver management",
+                                                           "Operational reporting"
+                                                       ]
+                                     },
+                                     {
+                                         "name":  "Fashion \u0026 Lifestyle",
+                                         "icon":  "Shirt",
+                                         "description":  "Modern digital experiences for fashion businesses and lifestyle brands.",
+                                         "solutions":  [
+                                                           "Fashion storefronts",
+                                                           "Product catalogues",
+                                                           "Fashion management platforms",
+                                                           "Intelligent shopping experiences"
+                                                       ]
+                                     },
+                                     {
+                                         "name":  "Small \u0026 Medium Enterprises",
+                                         "icon":  "Store",
+                                         "description":  "Practical digital solutions tailored to growing businesses.",
+                                         "solutions":  [
+                                                           "Business websites",
+                                                           "Workflow automation",
+                                                           "Business management systems",
+                                                           "Customer management",
+                                                           "Operational reporting"
+                                                       ]
+                                     },
+                                     {
+                                         "name":  "Corporate Organizations",
+                                         "icon":  "Building2",
+                                         "description":  "Integrated digital systems for complex organizational requirements.",
+                                         "solutions":  [
+                                                           "Enterprise software",
+                                                           "IT infrastructure",
+                                                           "Data management",
+                                                           "Digital transformation",
+                                                           "Internal business platforms"
+                                                       ]
+                                     },
+                                     {
+                                         "name":  "Nonprofit Organizations",
+                                         "icon":  "HandHeart",
+                                         "description":  "Technology that helps organizations communicate their mission and manage operations.",
+                                         "solutions":  [
+                                                           "Organization websites",
+                                                           "Donation platforms",
+                                                           "Beneficiary management",
+                                                           "Project reporting",
+                                                           "Volunteer management"
+                                                       ]
+                                     }
+                                 ]
+                   },
+    "why_choose_ptenq":  {
+                             "eyebrow":  "05 / THE P-TENQ APPROACH",
+                             "heading":  "We don\u0027t just write code. We engineer solutions.",
+                             "description":  "Our approach combines technical understanding, thoughtful design and practical business requirements.",
+                             "items":  [
+                                           {
+                                               "icon":  "Target",
+                                               "title":  "Built Around Your Business",
+                                               "description":  "Every solution begins with understanding your organization, challenges and objectives."
+                                           },
+                                           {
+                                               "icon":  "ShieldCheck",
+                                               "title":  "Security by Design",
+                                               "description":  "We consider security, privacy and responsible data management throughout development."
+                                           },
+                                           {
+                                               "icon":  "Layers",
+                                               "title":  "Scalable Architecture",
+                                               "description":  "Our technical approach considers both your current requirements and future growth."
+                                           },
+                                           {
+                                               "icon":  "Cpu",
+                                               "title":  "Modern Technology",
+                                               "description":  "We select appropriate modern technologies to build efficient and maintainable solutions."
+                                           },
+                                           {
+                                               "icon":  "MessagesSquare",
+                                               "title":  "Transparent Communication",
+                                               "description":  "We encourage clear communication, defined milestones and collaborative decision-making."
+                                           },
+                                           {
+                                               "icon":  "TrendingUp",
+                                               "title":  "Long-Term Value",
+                                               "description":  "Our focus extends beyond launch to ensuring technology continues to serve your business."
+                                           }
+                                       ]
+                         },
+    "engineering_process":  {
+                                "eyebrow":  "06 / HOW WE WORK",
+                                "heading":  "From your first idea to a working solution.",
+                                "description":  "A structured engineering lifecycle that connects business objectives with practical technical implementation.",
+                                "layout":  "Interactive engineering timeline",
+                                "steps":  [
+                                              {
+                                                  "number":  "01",
+                                                  "icon":  "Search",
+                                                  "title":  "Discovery \u0026 Consultation",
+                                                  "description":  "We understand your business, identify challenges, discuss expectations and establish project objectives.",
+                                                  "outputs":  [
+                                                                  "Initial consultation",
+                                                                  "Business objectives",
+                                                                  "Problem definition"
+                                                              ]
+                                              },
+                                              {
+                                                  "number":  "02",
+                                                  "icon":  "ClipboardList",
+                                                  "title":  "Planning \u0026 Requirements",
+                                                  "description":  "We define functional requirements, project scope, milestones and the proposed technical approach.",
+                                                  "outputs":  [
+                                                                  "Requirements specification",
+                                                                  "Project scope",
+                                                                  "Implementation plan"
+                                                              ]
+                                              },
+                                              {
+                                                  "number":  "03",
+                                                  "icon":  "Layers",
+                                                  "title":  "Design \u0026 Architecture",
+                                                  "description":  "We design the user experience, software architecture, database structure and security requirements.",
+                                                  "outputs":  [
+                                                                  "Interface designs",
+                                                                  "System architecture",
+                                                                  "Database design"
+                                                              ]
+                                              },
+                                              {
+                                                  "number":  "04",
+                                                  "icon":  "CodeXml",
+                                                  "title":  "Development \u0026 Integration",
+                                                  "description":  "We transform the approved design into functional software using maintainable engineering practices.",
+                                                  "outputs":  [
+                                                                  "Working application",
+                                                                  "System integrations",
+                                                                  "Development documentation"
+                                                              ]
+                                              },
+                                              {
+                                                  "number":  "05",
+                                                  "icon":  "ShieldCheck",
+                                                  "title":  "Testing \u0026 Quality Assurance",
+                                                  "description":  "We evaluate functionality, usability, accessibility, performance and security before release.",
+                                                  "outputs":  [
+                                                                  "Functional testing",
+                                                                  "Issue remediation",
+                                                                  "Release validation"
+                                                              ]
+                                              },
+                                              {
+                                                  "number":  "06",
+                                                  "icon":  "Rocket",
+                                                  "title":  "Deployment \u0026 Launch",
+                                                  "description":  "We prepare the required environment and deploy the approved solution.",
+                                                  "outputs":  [
+                                                                  "Configured environment",
+                                                                  "Deployment",
+                                                                  "Technical handover"
+                                                              ]
+                                              },
+                                              {
+                                                  "number":  "07",
+                                                  "icon":  "RefreshCw",
+                                                  "title":  "Continuous Improvement",
+                                                  "description":  "We identify opportunities for maintenance, updates and ongoing system improvements.",
+                                                  "outputs":  [
+                                                                  "Maintenance recommendations",
+                                                                  "Improvement roadmap",
+                                                                  "Agreed support arrangements"
+                                                              ]
+                                              }
+                                          ]
+                            },
+    "technology_ecosystem":  {
+                                 "eyebrow":  "07 / OUR TECHNOLOGY ECOSYSTEM",
+                                 "heading":  "The right tools for the right solution.",
+                                 "description":  "We work with modern development technologies selected according to the requirements of each project.",
+                                 "display_mode":  "Categorized technology grid with subtle horizontal motion",
+                                 "pause_animation_on_hover":  true,
+                                 "pause_animation_on_focus":  true,
+                                 "groups":  [
+                                                {
+                                                    "name":  "Frontend Development",
+                                                    "technologies":  [
+                                                                         "HTML",
+                                                                         "CSS",
+                                                                         "JavaScript",
+                                                                         "TypeScript",
+                                                                         "React",
+                                                                         "Next.js",
+                                                                         "Tailwind CSS"
+                                                                     ]
+                                                },
+                                                {
+                                                    "name":  "Backend Development",
+                                                    "technologies":  [
+                                                                         "Node.js",
+                                                                         "Express.js",
+                                                                         "Python",
+                                                                         "Django"
+                                                                     ]
+                                                },
+                                                {
+                                                    "name":  "Mobile Development",
+                                                    "technologies":  [
+                                                                         "React Native",
+                                                                         "Progressive Web Applications"
+                                                                     ]
+                                                },
+                                                {
+                                                    "name":  "Databases",
+                                                    "technologies":  [
+                                                                         "PostgreSQL",
+                                                                         "MySQL",
+                                                                         "MongoDB",
+                                                                         "Supabase"
+                                                                     ]
+                                                },
+                                                {
+                                                    "name":  "Cloud \u0026 Deployment",
+                                                    "technologies":  [
+                                                                         "Vercel",
+                                                                         "Netlify",
+                                                                         "Render",
+                                                                         "Docker",
+                                                                         "GitHub Actions"
+                                                                     ]
+                                                },
+                                                {
+                                                    "name":  "Artificial Intelligence",
+                                                    "technologies":  [
+                                                                         "AI APIs",
+                                                                         "AI SDK",
+                                                                         "Knowledge-based systems",
+                                                                         "Workflow automation"
+                                                                     ]
+                                                },
+                                                {
+                                                    "name":  "Infrastructure",
+                                                    "technologies":  [
+                                                                         "Windows Server",
+                                                                         "Linux",
+                                                                         "Ubuntu",
+                                                                         "Active Directory",
+                                                                         "Virtualization"
+                                                                     ]
+                                                }
+                                            ],
+                                 "verify_against_existing_skill_records":  true,
+                                 "claim_official_partnerships":  false
+                             },
+    "portfolio_showcase":  {
+                               "eyebrow":  "08 / ENGINEERING IN ACTION",
+                               "heading":  "Ideas transformed into digital solutions.",
+                               "description":  "Explore selected engineering projects and product initiatives that demonstrate our approach to solving practical technology challenges.",
+                               "layout":  "Responsive featured-project carousel or editorial grid",
+                               "carousel":  {
+                                                "autoplay":  false,
+                                                "navigation_arrows":  true,
+                                                "pagination":  true,
+                                                "touch_swipe":  true,
+                                                "keyboard_navigation":  true
+                                            },
+                               "projects":  [
+                                                {
+                                                    "name":  "AMPCOR 360",
+                                                    "category":  "Enterprise Software",
+                                                    "description":  "An integrated enterprise operations platform designed for engineering and construction businesses.",
+                                                    "capabilities":  [
+                                                                         "Project management",
+                                                                         "Employee accountability",
+                                                                         "Equipment management",
+                                                                         "Inventory management",
+                                                                         "Procurement workflows",
+                                                                         "Site communication"
+                                                                     ],
+                                                    "technologies":  [
+                                                                         "Next.js",
+                                                                         "TypeScript",
+                                                                         "Supabase",
+                                                                         "PostgreSQL"
+                                                                     ],
+                                                    "related_services":  [
+                                                                             "SVC-001",
+                                                                             "SVC-009",
+                                                                             "SVC-010"
+                                                                         ]
+                                                },
+                                                {
+                                                    "name":  "UniSmartAssist",
+                                                    "category":  "Education Technology",
+                                                    "description":  "An intelligent university assistance platform designed to connect students and staff with academic information and institutional resources.",
+                                                    "capabilities":  [
+                                                                         "Intelligent assistance",
+                                                                         "Academic information",
+                                                                         "Student services",
+                                                                         "Institutional communication"
+                                                                     ],
+                                                    "related_services":  [
+                                                                             "SVC-001",
+                                                                             "SVC-004"
+                                                                         ]
+                                                },
+                                                {
+                                                    "name":  "RT Restaurant System",
+                                                    "category":  "Hospitality Technology",
+                                                    "description":  "A digital restaurant platform combining customer ordering, reservations, payment integration and loyalty experiences.",
+                                                    "capabilities":  [
+                                                                         "Digital menus",
+                                                                         "Online ordering",
+                                                                         "Reservations",
+                                                                         "Payment integration",
+                                                                         "Customer loyalty"
+                                                                     ],
+                                                    "related_services":  [
+                                                                             "SVC-001",
+                                                                             "SVC-002"
+                                                                         ]
+                                                },
+                                                {
+                                                    "name":  "NA-NA Fleet",
+                                                    "category":  "Transportation \u0026 Logistics",
+                                                    "description":  "A fleet management initiative designed to improve vehicle management, dispatch operations and operational visibility.",
+                                                    "capabilities":  [
+                                                                         "Fleet management",
+                                                                         "Dispatch workflows",
+                                                                         "Operational tracking",
+                                                                         "Reporting"
+                                                                     ],
+                                                    "related_services":  [
+                                                                             "SVC-001",
+                                                                             "SVC-009"
+                                                                         ]
+                                                },
+                                                {
+                                                    "name":  "StyleAI",
+                                                    "category":  "Fashion Technology",
+                                                    "description":  "A fashion technology project exploring intelligent digital experiences within the fashion and lifestyle industry.",
+                                                    "capabilities":  [
+                                                                         "Fashion experiences",
+                                                                         "Digital product discovery",
+                                                                         "Intelligent features",
+                                                                         "Mobile interfaces"
+                                                                     ],
+                                                    "related_services":  [
+                                                                             "SVC-003",
+                                                                             "SVC-004",
+                                                                             "SVC-008"
+                                                                         ]
+                                                }
+                                            ],
+                               "publication_rules":  {
+                                                         "require_verified_project_record":  true,
+                                                         "require_publication_permission":  true,
+                                                         "use_real_project_screenshots":  true,
+                                                         "display_verified_project_status":  true,
+                                                         "hide_unapproved_projects":  true,
+                                                         "never_invent_client_testimonials":  true,
+                                                         "never_invent_project_metrics":  true
+                                                     },
+                               "cta":  {
+                                           "label":  "Explore Our Work",
+                                           "route":  "/work"
+                                       }
+                           },
+    "project_configurator":  {
+                                 "section_id":  "project-configurator",
+                                 "enabled":  true,
+                                 "eyebrow":  "09 / LET\u0027S BUILD TOGETHER",
+                                 "heading":  "What are you looking to build?",
+                                 "description":  "Tell us a little about your project. We\u0027ll use your requirements to understand your needs and identify a suitable technology approach.",
+                                 "type":  "Interactive multi-step form",
+                                 "show_progress":  true,
+                                 "show_review_summary":  true,
+                                 "allow_back_navigation":  true,
+                                 "steps":  [
+                                               {
+                                                   "step":  1,
+                                                   "title":  "Choose your service",
+                                                   "description":  "What type of technology solution are you looking for?",
+                                                   "field":  "services",
+                                                   "type":  "multiple_selection",
+                                                   "options_source":  "Available service catalogue",
+                                                   "additional_options":  [
+                                                                              "Multiple services",
+                                                                              "Not sure yet"
+                                                                          ],
+                                                   "required":  true
+                                               },
+                                               {
+                                                   "step":  2,
+                                                   "title":  "Describe your project",
+                                                   "field":  "project_type",
+                                                   "type":  "single_selection",
+                                                   "options":  [
+                                                                   "Build a new website",
+                                                                   "Build a new software system",
+                                                                   "Build a mobile application",
+                                                                   "Improve an existing system",
+                                                                   "Automate business operations",
+                                                                   "Integrate existing systems",
+                                                                   "Improve IT infrastructure",
+                                                                   "Security assessment",
+                                                                   "Technical consultation",
+                                                                   "Maintenance and support",
+                                                                   "Other"
+                                                               ],
+                                                   "required":  true
+                                               },
+                                               {
+                                                   "step":  3,
+                                                   "title":  "Define your project scope",
+                                                   "field":  "scope",
+                                                   "type":  "single_selection",
+                                                   "options":  [
+                                                                   "Small project",
+                                                                   "Growing business solution",
+                                                                   "Advanced business platform",
+                                                                   "Enterprise system",
+                                                                   "Not sure yet"
+                                                               ],
+                                                   "required":  true
+                                               },
+                                               {
+                                                   "step":  4,
+                                                   "title":  "Choose your preferred timeline",
+                                                   "field":  "timeline",
+                                                   "type":  "single_selection",
+                                                   "options":  [
+                                                                   "As soon as possible",
+                                                                   "Within one month",
+                                                                   "One to three months",
+                                                                   "Three to six months",
+                                                                   "More than six months",
+                                                                   "Flexible"
+                                                               ],
+                                                   "required":  true
+                                               },
+                                               {
+                                                   "step":  5,
+                                                   "title":  "Estimated budget",
+                                                   "description":  "An optional budget indication helps us understand your project expectations. This is not a project quotation.",
+                                                   "field":  "budget",
+                                                   "type":  "single_selection",
+                                                   "currency":  "GHS",
+                                                   "options":  [
+                                                                   "Below GHS 2,000",
+                                                                   "GHS 2,000 - 5,000",
+                                                                   "GHS 5,001 - 10,000",
+                                                                   "GHS 10,001 - 25,000",
+                                                                   "GHS 25,001 - 50,000",
+                                                                   "Above GHS 50,000",
+                                                                   "Prefer to discuss",
+                                                                   "Not sure yet"
+                                                               ],
+                                                   "required":  false
+                                               },
+                                               {
+                                                   "step":  6,
+                                                   "title":  "Tell us about yourself",
+                                                   "fields":  [
+                                                                  {
+                                                                      "name":  "full_name",
+                                                                      "label":  "Full Name",
+                                                                      "type":  "text",
+                                                                      "required":  true
+                                                                  },
+                                                                  {
+                                                                      "name":  "company_name",
+                                                                      "label":  "Company or Organization",
+                                                                      "type":  "text",
+                                                                      "required":  false
+                                                                  },
+                                                                  {
+                                                                      "name":  "email",
+                                                                      "label":  "Email Address",
+                                                                      "type":  "email",
+                                                                      "required":  true
+                                                                  },
+                                                                  {
+                                                                      "name":  "phone",
+                                                                      "label":  "Phone Number",
+                                                                      "type":  "tel",
+                                                                      "required":  false
+                                                                  },
+                                                                  {
+                                                                      "name":  "project_description",
+                                                                      "label":  "Tell us about your project",
+                                                                      "type":  "textarea",
+                                                                      "required":  true
+                                                                  },
+                                                                  {
+                                                                      "name":  "additional_requirements",
+                                                                      "label":  "Additional Requirements",
+                                                                      "type":  "textarea",
+                                                                      "required":  false
+                                                                  },
+                                                                  {
+                                                                      "name":  "contact_consent",
+                                                                      "label":  "I agree to be contacted regarding this project enquiry.",
+                                                                      "type":  "checkbox",
+                                                                      "required":  true
+                                                                  }
+                                                              ]
+                                               }
+                                           ],
+                                 "submit_button":  "Submit Project Enquiry",
+                                 "success_message":  "Thank you for sharing your project requirements with P-TENQ. Your enquiry has been received successfully.",
+                                 "error_message":  "We couldn\u0027t submit your enquiry. Please try again or use an available contact channel.",
+                                 "integration":  {
+                                                     "reuse_existing_business_intake":  true,
+                                                     "reuse_existing_quotation_system":  true,
+                                                     "create_competing_backend":  false,
+                                                     "server_side_validation":  true,
+                                                     "preserve_rate_limiting":  true,
+                                                     "prevent_duplicate_submissions":  true,
+                                                     "expose_personal_information_in_urls":  false,
+                                                     "generate_automatic_final_prices":  false,
+                                                     "confirm_backend_success_before_success_message":  true,
+                                                     "fallback":  "Use the existing quotation form if direct integration is unavailable."
+                                                 }
+                             },
+    "faq":  {
+                "eyebrow":  "10 / FREQUENTLY ASKED QUESTIONS",
+                "heading":  "Questions? We\u0027ve got answers.",
+                "description":  "Find answers to common questions about our services, development process and project engagement.",
+                "layout":  "Accessible accordion",
+                "items":  [
+                              {
+                                  "question":  "What types of software does P-TENQ develop?",
+                                  "answer":  "Our development services cover custom business software, management systems, websites, mobile applications, intelligent assistants and integrated digital platforms. Solutions are tailored to the requirements of each project."
+                              },
+                              {
+                                  "question":  "How much does a software project cost?",
+                                  "answer":  "Project costs depend on the complexity, features, integrations, infrastructure and technical requirements. An initial consultation helps establish an appropriate project scope and quotation."
+                              },
+                              {
+                                  "question":  "How long does it take to develop a website or application?",
+                                  "answer":  "Development timelines vary according to the project size, complexity, required features and review process. Estimated timelines are established during project planning."
+                              },
+                              {
+                                  "question":  "Can you improve an existing website or software system?",
+                                  "answer":  "Yes. We can assess existing systems and recommend improvements, modernization, redesign, security enhancements or additional functionality."
+                              },
+                              {
+                                  "question":  "Do you work with small businesses?",
+                                  "answer":  "Yes. Technology solutions can be tailored to the operational requirements, objectives and available budget of small businesses as well as larger organizations."
+                              },
+                              {
+                                  "question":  "Can you integrate mobile money and online payments?",
+                                  "answer":  "Payment functionality can be incorporated using suitable payment providers, including supported mobile money, card and online payment services."
+                              },
+                              {
+                                  "question":  "Can you automate my business processes?",
+                                  "answer":  "We can assess repetitive business processes and identify opportunities for workflow automation, system integration and AI-assisted operations."
+                              },
+                              {
+                                  "question":  "Do you provide maintenance after deployment?",
+                                  "answer":  "Maintenance and technical support can be arranged according to the project\u0027s requirements and agreed support terms."
+                              },
+                              {
+                                  "question":  "Can you help me if I only have an idea?",
+                                  "answer":  "Absolutely. Our discovery and consultation process helps transform initial ideas into clear requirements and practical technical implementation plans."
+                              },
+                              {
+                                  "question":  "Will my website work on mobile devices?",
+                                  "answer":  "Responsive design is an essential part of our website development approach. Interfaces are designed to support different screen sizes and device types."
+                              },
+                              {
+                                  "question":  "How do you approach application security?",
+                                  "answer":  "We consider security during architecture, development, testing and deployment, including access controls, input validation, authentication and appropriate data protection measures."
+                              },
+                              {
+                                  "question":  "Can you integrate our existing business systems?",
+                                  "answer":  "Where appropriate interfaces and access permissions are available, we can assess integration options and develop solutions that connect existing systems."
+                              },
+                              {
+                                  "question":  "Who owns the completed software?",
+                                  "answer":  "Ownership, licensing, intellectual property and source-code handover arrangements are defined in the applicable project agreement."
+                              },
+                              {
+                                  "question":  "How do I start a project with P-TENQ?",
+                                  "answer":  "You can submit a project enquiry, request a quotation or book a consultation through our available contact channels. We can then discuss your requirements and determine the next appropriate steps."
+                              }
+                          ]
+            },
+    "consultation_banner":  {
+                                "heading":  "Not sure which service you need?",
+                                "accent_text":  "Technology can be complicated. Choosing the right solution shouldn\u0027t be.",
+                                "description":  "Tell us about your business, your challenges and what you want to achieve. We\u0027ll help you identify a suitable technology approach.",
+                                "button":  {
+                                               "label":  "Book a Consultation",
+                                               "target":  "existing localized consultation route"
+                                           },
+                                "visual_concept":  "Minimal interconnected conversation and engineering diagram."
+                            },
+    "final_cta":  {
+                      "section_id":  "services-contact",
+                      "eyebrow":  "YOUR NEXT BIG IDEA STARTS HERE",
+                      "heading":  "Let\u0027s build something extraordinary.",
+                      "description":  "Whether you\u0027re launching a new business, transforming your existing operations or developing your next innovative digital product, P-TENQ is ready to explore the possibilities with you.",
+                      "closing_statement":  "Your vision. Our engineering. Shared possibilities.",
+                      "buttons":  [
+                                      {
+                                          "label":  "Request a Quote",
+                                          "target":  "existing quotation route",
+                                          "variant":  "primary"
+                                      },
+                                      {
+                                          "label":  "Book a Consultation",
+                                          "target":  "existing consultation route",
+                                          "variant":  "secondary"
+                                      },
+                                      {
+                                          "label":  "Chat on WhatsApp",
+                                          "target":  "existing configured WhatsApp channel",
+                                          "variant":  "outline",
+                                          "hide_if_unconfigured":  true
+                                      }
+                                  ],
+                      "background":  {
+                                         "type":  "Technical grid with subtle blue gradients",
+                                         "animation":  "Restrained ambient movement"
+                                     }
+                  },
+    "visual_assets":  {
+                          "strategy":  "Use existing approved images and original lightweight SVG technical illustrations.",
+                          "service_visuals":  {
+                                                  "required":  12,
+                                                  "unique_per_service":  true,
+                                                  "preferred_format":  "SVG or optimized WebP",
+                                                  "directory":  "public/images/services/",
+                                                  "use_existing_assets_first":  true,
+                                                  "allow_original_svg_creation":  true,
+                                                  "allow_fake_product_screenshots":  false
+                                              },
+                          "requirements":  [
+                                               "Every service should have a distinct visual identity.",
+                                               "Use technology-specific illustrations.",
+                                               "Avoid generic corporate stock images.",
+                                               "Use meaningful alternative text for informative images.",
+                                               "Mark decorative illustrations appropriately.",
+                                               "Lazy-load below-the-fold images.",
+                                               "Preserve the existing Content Security Policy.",
+                                               "Do not introduce external image dependencies."
+                                           ]
+                      }
+}

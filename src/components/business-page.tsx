@@ -72,7 +72,8 @@ export function StructuredData({data}:{data:Record<string,unknown>}) {
 
 export async function CatalogPage({locale,kind,slug}:{locale:Locale;kind:CatalogKind;slug?:string}) {
   const c=businessCopy(locale);
-  const collection=await catalogEntries(kind,locale);
+  const result=await catalogEntries(kind,locale);
+  const collection=result.entries;
   if(!slug) return <BusinessPageHead locale={locale} section={kind} description={businessDescription(locale,kind)}>
     {collection.length>0&&<TopicGrid items={collection} base={kind} locale={locale} headingLevel={2}/>}
     {!collection.length&&kind!=="solutions"&&<p className="prose">{c.purpose}</p>}
@@ -83,9 +84,10 @@ export async function CatalogPage({locale,kind,slug}:{locale:Locale;kind:Catalog
   if(!item) notFound();
   const linkedKind=kind==="solutions"?"services":"solutions";
   const linkedSlugs=kind==="industries"?industrySolutions[slug]:kind==="solutions"?solutionServices[slug]:item.entry?.tags;
-  const [projects,linked,gallery]=await Promise.all([entries("projects",locale),
-    linkedSlugs?.length?catalogEntries(linkedKind,locale):Promise.resolve([]),
+  const linkedResult=linkedSlugs?.length?await catalogEntries(linkedKind,locale):{entries:[]};
+  const [projects,gallery]=await Promise.all([entries("projects",locale),
     kind==="products"&&item.entry?entries("gallery",locale):Promise.resolve([])]);
+  const linked=linkedResult.entries;
   const related=projects.filter(project=>project.verified&&project.status==="published"&&(project.slug===slug||project.tags.includes(slug)));
   const screenshots=gallery.filter(asset=>asset.verified&&asset.status==="published"&&asset.category===slug&&asset.media_url);
   const relatedCatalog=linked.filter(candidate=>linkedSlugs?.includes(candidate.slug));

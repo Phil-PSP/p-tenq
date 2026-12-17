@@ -24,14 +24,16 @@ function bytesAsBase64(bytes:Uint8Array){
   return btoa(value);
 }
 
-export function BusinessRequestForm({locale,mode,enabled,services,industries,initialScope}:{
+export function BusinessRequestForm({locale,mode,enabled,services,industries,initialScope,initialFields}:{
   locale:Locale;mode:InquiryMode;enabled:boolean;services:Options;industries:Options;initialScope?:string;
+  initialFields?:Partial<Record<IntakeField,string>>;
 }){
   const c=intakeCopy(locale);
   const groups=mode==="quote"?[contact,project,budget,[]]:[contact,appointment,[]];
   const titles=mode==="quote"?["contact","project","budget","review"] as const:["contact","appointment","review"] as const;
   const [step,setStep]=useState(0);
   const [fields,setFields]=useState<Partial<Record<IntakeField,string>>>({
+    ...initialFields,
     ...(mode==="consultation"?{timezone:Intl.DateTimeFormat().resolvedOptions().timeZone}:{}),
     ...(initialScope?{features:initialScope}:{}),
   });

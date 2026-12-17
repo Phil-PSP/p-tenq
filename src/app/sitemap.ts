@@ -10,6 +10,7 @@ import { businessPaths } from "@/i18n/business";
 import { catalogKinds } from "@/lib/business/catalog";
 import { catalogEntries } from "@/lib/business/public";
 import { indexableCollection } from "@/lib/content/discovery";
+import { builtInServices } from "@/lib/business/services-content";
 
 export const revalidate=120;
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
@@ -30,8 +31,11 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
       const collection=await entries(kind,locale);
       for(const item of collection.filter(item=>item.verified&&item.status==="published"&&item.locale===locale)) output.push({url:siteUrl+localized(locale,entryHref(item)),lastModified:item.updated_at??item.published_at??undefined});
     }
+    for(const service of builtInServices(locale)) output.push({url:siteUrl+localized(locale,"/services/"+service.slug)});
     for(const kind of catalogKinds){
-      for(const item of await catalogEntries(kind,locale)) if(item.entry&&item.locale===locale) output.push({url:siteUrl+localized(locale,entryHref(item.entry)),
+      if(kind==="services") continue;
+      const result=await catalogEntries(kind,locale);
+      for(const item of result.entries) if(item.entry&&item.locale===locale) output.push({url:siteUrl+localized(locale,entryHref(item.entry)),
         lastModified:item.entry.updated_at??item.entry.published_at??undefined});
     }
   }

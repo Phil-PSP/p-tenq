@@ -42,8 +42,10 @@ test("production excludes draft entries from pages, search and the sitemap",asyn
   expect(xml).toContain("/courses</loc>");
   expect(xml).not.toContain("/work</loc>");
   expect(xml).not.toContain(draftPath);
-  expect(xml).not.toContain("/services/software-engineering");
-  expect((await request.get("/services/software-engineering")).status()).toBe(404);
+  expect(xml).toContain("/services/software-engineering</loc>");
+  const service=await request.get("/services/software-engineering");
+  expect(service.status()).toBe(200);
+  expect(await service.text()).toContain("SVC-001");
   expect((await request.get("/products/ampcor-360")).status()).toBe(404);
   expect((await request.get("/api/client/file/5924f402-22d7-41ae-a49b-a55e51653f73")).status()).toBe(404);
   expect((await request.get("/company/founder")).status()).toBe(404);

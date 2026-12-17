@@ -65,10 +65,13 @@ export function BusinessProcess({locale}: {locale:Locale}) {
 
 export async function BusinessHome({locale}: {locale:Locale}) {
   const c=businessCopy(locale);
-  const [services,solutions,industries,projects,articles,skills,founder,homepage]=await Promise.all([
+  const [servicesResult,solutionsResult,industriesResult,projects,articles,skills,founder,homepage]=await Promise.all([
     catalogEntries("services",locale),catalogEntries("solutions",locale),catalogEntries("industries",locale),
     entries("projects",locale),entries("journal",locale),entries("skills",locale),entries("about",locale),entries("homepage",locale),
   ]);
+  const services=servicesResult.entries;
+  const solutions=solutionsResult.entries;
+  const industries=industriesResult.entries;
   const publishedProjects=projects.filter(item=>item.verified&&item.status==="published");
   const work=publishedProjects.length?publishedProjects:localDrafts?projects:[];
   const featured=work.toSorted((left,right)=>Number(right.featured)-Number(left.featured)).slice(0,4);

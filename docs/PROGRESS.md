@@ -175,3 +175,13 @@ The application and migration are in the local `2d39ca2` checkpoint on `developm
 ## Editorial photography
 
 The homepage uses Nenad Stojković’s photograph of a computer motherboard. The site stores an optimized WebP at `public/editorial/motherboard.webp`, crops the photograph to the layout, and links to the author and license in the image caption. An approved owner portrait takes precedence when available. [Source photograph](https://commons.wikimedia.org/wiki/File:Old_pc_motherboard_with_blue_neon_light.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+
+## Public Services catalogue
+
+The approved 12-service catalogue now renders publicly without Supabase configuration or CMS service entries. Its localized root pages and all 36 service detail routes return HTTP 200 in the optimized local production build. Each locale lists all 12 services; the sitemap includes every canonical service detail route. Browser checks found no supplied draft project concepts in public page text. A simulated unreachable Supabase endpoint also returned HTTP 200 for the Services page after optional reads failed.
+
+The page includes search and category filters, original service SVGs, engineering principles, six business challenges, ten industries, the seven-step process, technology groups, 14 FAQs, and the scope configurator. Service cards reveal with a short stagger as visitors scroll, use a slow breathing glow on their icon, and respond to mouse movement with a small magnetic tilt. Hover and keyboard focus add a lift and illustration response. The effects honor the site's motion setting and reduced-motion preference; pointer movement is disabled on touch. Service detail metadata uses canonical localized paths. The layout and footer now tolerate failed optional CMS reads. Public read requests use a two-second timeout so optional provider failures return to the built-in content.
+
+Verification: ESLint passed, TypeScript passed, all 30 unit tests passed, and the optimized production build passed. Edge browser checks passed for all 36 localized service details and the three catalogue pages. Dark/light desktop and mobile screenshots were captured in `test-results/services-public/`; the 390px mobile page has no horizontal overflow. A production E2E release check passed its brand/draft-artwork test and service publication/sitemap assertions, then failed an existing unrelated assertion because `/recruiter` returned 200 instead of the test expected 404. The build retains one existing warning about dynamic filesystem tracing in `src/lib/content/repository.ts`.
+
+No database schema, production records, remote push, merge, or deployment was changed.

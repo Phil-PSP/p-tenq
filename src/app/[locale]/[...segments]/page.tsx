@@ -37,10 +37,12 @@ import { catalogEntries } from "@/lib/business/public";
 import { BusinessIntake } from "@/components/business-intake";
 import { EnquiryChannels, hasEnquiryChannel } from "@/components/enquiry-channels";
 import { Home } from "@/components/home";
+import { ServiceDetailPage, ServicesPage } from "@/components/services/services-page";
 import { experienceLinks, routeFlags } from "@/lib/immersive/model";
 import { experienceSettings } from "@/lib/immersive/settings";
 import { approvedBrand } from "@/lib/content/published-brand";
 import { emptyBusinessLinks, indexedLocales } from "@/lib/content/discovery";
+import { builtInServiceBySlug, servicesPageContent } from "@/lib/business/services-content";
 import "../../immersive-features.css";
 
 type Params={locale:Locale;segments:string[]};
@@ -61,10 +63,30 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const mapped=sectionPatch(section);
   const c=businessCopy(locale);
   const company=section==="company"&&slug&&Object.hasOwn(companyPages,slug)?companyPages[slug as keyof typeof companyPages]:null;
-  const catalog=isCatalogKind(section)&&slug?(await catalogEntries(section,locale)).find(item=>item.slug===slug):null;
+  const catalogResult=isCatalogKind(section)&&section!=="services"&&slug?(await catalogEntries(section,locale)):null;
+  const catalog=catalogResult?.entries.find(item=>item.slug===slug)??null;
+  const builtInService=section==="services"&&slug?builtInServiceBySlug(locale,slug):undefined;
   const aliased=slug&&section==="labs"&&Object.hasOwn(labAliases,slug)?experienceRoutes[labAliases[slug as keyof typeof labAliases]]:null;
   const editorial=slug&&(section==="work"||section==="insights")?await findEntry(section==="work"?"projects":"journal",slug,locale):null;
   const businessKey=company??(isCatalogKind(section)?section:businessPages.find(item=>item===mapped));
+  if(section==="services"&&!slug){
+    const content=servicesPageContent(locale);
+    const title=content.hero.heading+" "+content.hero.accent+" | P-TENQ";
+    const description=content.hero.description;
+    const canonical=localized(locale,"/services");
+    return {title,description,alternates:{canonical,languages:Object.fromEntries(locales.map(language=>[language,localized(language,"/services")]))},robots:localDrafts?{index:false,follow:false}:undefined,
+      openGraph:{title,description,url:canonical,siteName:"P-Tenq",locale,type:"website"},
+      twitter:{card:"summary",title,description}};
+  }
+  if(builtInService){
+    const canonicalPath="/services/"+builtInService.slug;
+    const canonical=localized(locale,canonicalPath);
+    return {title:builtInService.title+" | P-TENQ",description:builtInService.summary,
+      alternates:{canonical,languages:Object.fromEntries(locales.map(language=>[language,localized(language,canonicalPath)]))},
+      robots:localDrafts?{index:false,follow:false}:undefined,
+      openGraph:{title:builtInService.title,description:builtInService.summary,url:canonical,siteName:"P-Tenq",locale,type:"website"},
+      twitter:{card:"summary",title:builtInService.title,description:builtInService.summary}};
+  }
   if(businessKey){
     const title=catalog?.title??editorial?.title??aliased?.[0]??c.labels[businessKey];
     const description=catalog?.summary??editorial?.summary??aliased?.[2]??businessDescription(locale,businessKey);
@@ -138,7 +160,7 @@ async function SectionContent({section,locale,query}:{section:Section;locale:Loc
   if (section==="contact") {
     if(!contactEnabled) return hasEnquiryChannel?null:<p>{home.contactSetup}</p>;
     const isDemo=value(query,"enquiry")==="demo";
-    const product=isDemo&&value(query,"product")?(await catalogEntries("products",locale)).find(item=>item.entry&&item.slug===value(query,"product")):null;
+    const product=isDemo&&value(query,"product")?(await catalogEntries("products",locale)).entries.find(item=>item.entry&&item.slug===value(query,"product")):null;
     const demoText={en:"Demonstration request",fr:"Demande de démonstration",de:"Demo-Anfrage"}[locale];
     return <ContactForm privacyUrl={href("/privacy")} locale={locale} initialType={isDemo?"Business Collaboration":undefined}
       initialSubject={isDemo?[demoText,product?.title].filter(Boolean).join(" · "):undefined}/>;
@@ -296,7 +318,18 @@ export default async function Page({params,searchParams}:Props){
     return <ExperiencePage route={route} slug={sub} locale={locale} query={query} draftArtwork={localDrafts}/>;
   }
   if(segments.length>2) notFound();
-  if(isCatalogKind(section)) return <CatalogPage kind={section} locale={locale} slug={slug}/>;
+  if(isCatalogKind(section)){
+    if(section==="services"&&!slug){
+      let projects:Entry[]=[];
+      if(!localDrafts){
+        try { projects=(await entries("projects",locale)).filter(item=>item.status==="published"&&item.verified); }
+        catch { /* Published projects are optional enhancements to the built-in services catalogue. */ }
+      }
+      return <ServicesPage locale={locale} approvedProjects={projects}/>;
+    }
+    if(section==="services"&&slug&&builtInServiceBySlug(locale,slug)) return <ServiceDetailPage locale={locale} slug={slug}/>;
+    return <CatalogPage kind={section} locale={locale} slug={slug}/>;
+  }
   if(section==="company"){
     if(slug&&!Object.hasOwn(companyPages,slug)) notFound();
     const key=slug?companyPages[slug as keyof typeof companyPages]:"company";

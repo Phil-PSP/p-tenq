@@ -24,7 +24,7 @@ test("quote discovery preserves values and shows submission setup state",async({
   await page.getByLabel("Email",{exact:false}).fill("browser@example.test");
   await page.getByRole("button",{name:"Continue"}).click();
   await page.getByLabel("Project name").fill("Synthetic project");
-  await page.getByLabel("Service category").selectOption("Custom Software Engineering");
+  await page.getByLabel("Service category").selectOption("Custom Software Development");
   await page.getByLabel("Business problem or project summary").fill("Our staff needs a shared workspace for test enquiries.");
   await page.getByRole("button",{name:"Continue"}).click();
   await page.getByLabel("Currency").selectOption("GHS");
@@ -42,7 +42,7 @@ test("consultation review preserves the requested time and explains provider set
   await page.getByLabel("Full name").fill("Browser Test");
   await page.getByLabel("Email").fill("browser@example.test");
   await page.getByRole("button",{name:"Continue"}).click();
-  await page.getByLabel("Service category").selectOption("Custom Software Engineering");
+  await page.getByLabel("Service category").selectOption("Custom Software Development");
   await page.getByLabel("Business problem or project summary").fill("Our staff needs a shared workspace for test enquiries.");
   await page.getByLabel("Preferred date").fill("2099-07-18");
   await page.getByLabel("Preferred time").fill("10:30");

@@ -5,9 +5,14 @@ import { cookies } from "next/headers";
 import { databaseConfig, serviceKey } from "@/lib/config";
 import type { Database } from "./types";
 
+const publicReadFetch:typeof fetch=(input,init)=>fetch(input,{
+  ...init,
+  signal:init?.signal?AbortSignal.any([init.signal,AbortSignal.timeout(2000)]):AbortSignal.timeout(2000),
+});
+
 export function publicClient() {
   return databaseConfig ? createClient<Database>(databaseConfig.url,databaseConfig.key,{
-    auth:{persistSession:false,autoRefreshToken:false}
+    auth:{persistSession:false,autoRefreshToken:false},global:{fetch:publicReadFetch}
   }) : null;
 }
 export function serviceClient() {

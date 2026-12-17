@@ -1,0 +1,1133 @@
+.services {
+  --services-blue: var(--blue);
+  --services-space: clamp(3.75rem, 8vw, 7.5rem);
+}
+
+.services-hero {
+  background: var(--base);
+  color: var(--text);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.services-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 70% 35%, color-mix(in srgb, var(--blue) 12%, transparent), transparent 55%);
+}
+
+.services-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  min-height: clamp(28rem, 45vw, 42rem);
+}
+
+.services-hero-content {
+  z-index: 1;
+  padding-block: clamp(3rem, 9vw, 8rem);
+}
+
+.services-eyebrow {
+  color: var(--services-blue);
+  font: 650 0.72rem / 1.4 "JetBrains Mono Variable", monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.services-eyebrow span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0.9rem color-mix(in srgb, var(--blue) 60%, transparent);
+}
+
+.services-hero h1 {
+  font-size: clamp(3rem, 5.7vw, 6.35rem);
+  letter-spacing: -0.07em;
+  line-height: 0.99;
+  max-width: 13ch;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.services-hero h1 span {
+  display: block;
+  color: color-mix(in srgb, var(--blue) 70%, var(--text));
+}
+
+.services-wrapper {
+  --services-blue: var(--blue);
+}
+
+.services-draft-notice {
+  margin-block: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--blue) 40%, var(--line));
+  border-radius: 0.65rem;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--blue) 7%, var(--panel));
+  font-size: 0.9rem;
+}
+
+.services-hero h1 span {
+  margin-top: 0.12em;
+}
+
+.services-hero-intro {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.55vw, 1.22rem);
+  line-height: 1.6;
+  max-width: 31rem;
+  margin-top: 1.5rem;
+}
+
+.services-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+.services-hero-art {
+  position: relative;
+  width: 115%;
+  aspect-ratio: 1;
+  justify-self: end;
+  margin-inline-end: -7%;
+  mask-image: radial-gradient(ellipse at center, #000 40%, transparent 70%);
+  pointer-events: none;
+}
+
+.services-hero-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.services-art-gradient-start {
+  stop-color: var(--blue);
+}
+
+.services-art-gradient-end {
+  stop-color: #34d399;
+}
+
+.services-art-surface {
+  fill: var(--panel);
+  stroke: var(--line);
+}
+
+.services-art-nodes {
+  stroke: var(--base);
+}
+
+.services-art-label {
+  fill: var(--base);
+  stroke: var(--line);
+}
+
+.services-art-label-text {
+  fill: var(--muted);
+}
+
+.services-hero-bottom {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+}
+
+.services-hero-bottom a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.95rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.services-hero-bottom a:hover {
+  color: var(--text);
+}
+
+.services-section {
+  padding-block: var(--services-space);
+  scroll-margin-top: 5rem;
+}
+
+.services-section + .services-section {
+  border-top: 1px solid var(--line);
+}
+
+.services-section-head {
+  margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.services-section-head h2 {
+  font-size: clamp(2.05rem, 4.5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  max-width: 21ch;
+  text-wrap: balance;
+}
+
+.services-section-head p {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  max-width: 42rem;
+}
+
+.services-catalogue {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.service-card-reveal {
+  height: 100%;
+}
+
+.service-card {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border-radius: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-wrap: anywhere;
+  transition: border-color 0.24s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card a {
+  transition: inherit;
+}
+
+.service-card-motion:hover,
+.service-card-motion:focus-within {
+  border-color: var(--services-blue);
+  transform: perspective(900px) translate3d(var(--magnet-x, 0px), calc(var(--magnet-y, 0px) - 6px), 0)
+    rotateX(var(--magnet-rotate-x, 0deg)) rotateY(var(--magnet-rotate-y, 0deg));
+  box-shadow: 0 18px 38px -22px color-mix(in srgb, var(--services-blue) 55%, transparent);
+}
+
+.service-card-motion .service-card-art {
+  transition: border-color 0.28s, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card-motion:hover .service-card-art,
+.service-card-motion:focus-within .service-card-art {
+  border-color: color-mix(in srgb, var(--services-blue) 55%, var(--line));
+  transform: translateY(-2px) scale(1.015);
+}
+
+.service-card-motion .service-icon-wrap {
+  transition: background-color 0.24s, border-color 0.24s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: service-card-breathe 4.8s ease-in-out infinite;
+  animation-delay: var(--service-breath-delay, 0s);
+}
+
+.service-card-motion:hover .service-icon-wrap,
+.service-card-motion:focus-within .service-icon-wrap {
+  border-color: color-mix(in srgb, var(--services-blue) 55%, var(--line));
+  background: color-mix(in srgb, var(--services-blue) 15%, var(--panel));
+  transform: rotate(-5deg) scale(1.06);
+  animation-play-state: paused;
+}
+
+.service-card-motion:hover .service-icon-wrap {
+  animation-play-state: paused;
+}
+
+.service-card-motion .service-detail-link svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card-motion:hover .service-detail-link svg,
+.service-card-motion:focus-within .service-detail-link svg {
+  transform: translate(2px, -2px);
+}
+
+.service-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.service-icon-wrap {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid color-mix(in srgb, var(--blue) 35%, var(--line));
+  border-radius: 0.75rem;
+  color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 8%, var(--panel));
+}
+
+.service-number,
+.challenge-number {
+  margin: 1.1rem 0 0.35rem;
+  color: var(--quiet);
+  font: 600 0.75rem/1.4 "JetBrains Mono Variable", monospace;
+  letter-spacing: 0.08em;
+}
+
+.service-tagline {
+  margin-top: 0.5rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.service-icon {
+  color: var(--services-blue);
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.service-illustration {
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--services-blue);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--panel) 85%, var(--base));
+}
+
+.service-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.service-illustration-surface {
+  fill: var(--panel);
+  stroke: var(--line);
+}
+
+.service-card-art {
+  margin-block: 0 1.2rem;
+}
+
+.service-detail-art {
+  max-width: 48rem;
+  margin-block: 2rem;
+}
+
+.service-detail-art svg {
+  max-height: 22rem;
+}
+
+.service-category {
+  display: inline-block;
+  margin-block: 0.9rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-family: "JetBrains Mono Variable", monospace;
+}
+
+.service-card h3 {
+  font-size: 1.25rem;
+  line-height: 1.18;
+  margin: 0 0 0.6rem;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+  line-height: 1.6;
+  max-width: 42ch;
+  margin-bottom: 1rem;
+}
+
+.service-capabilities {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.service-capabilities li {
+  border: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  border-radius: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  color: var(--quiet);
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+}
+
+.service-card-footer {
+  margin-top: auto;
+  border-top: 1px solid color-mix(in srgb, var(--line) 40%, transparent);
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.service-detail-link {
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.service-detail-link:hover {
+  color: var(--services-blue);
+}
+
+.services-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.services-filter label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.services-filter input,
+.services-filter select,
+.configurator-field select {
+  min-height: 2.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--text);
+  background: var(--panel);
+  font: inherit;
+}
+
+.services-filter input {
+  min-width: min(25rem, 82vw);
+}
+
+.services-result-count {
+  color: var(--quiet);
+  font-size: 0.82rem;
+  margin: -1.1rem 0 1rem;
+}
+
+.services-challenges,
+.services-industries,
+.services-why {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.services-featured-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.services-featured-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-height: 4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--panel);
+  padding: 0.9rem;
+  color: var(--text);
+}
+
+.services-featured-list span {
+  flex: 0 0 auto;
+  color: var(--blue);
+  font: 600 0.72rem/1.5 "JetBrains Mono Variable", monospace;
+}
+
+.challenge-card,
+.industry-card,
+.services-why article,
+.service-project-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: var(--panel);
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+}
+
+.challenge-card h3,
+.industry-card h3,
+.services-why h3,
+.service-project-card h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
+  margin: 0.3rem 0 0.65rem;
+}
+
+.challenge-card p,
+.industry-card p,
+.services-why p,
+.service-project-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.challenge-solution {
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+  color: var(--text) !important;
+  font-weight: 600;
+}
+
+.industry-card ul,
+.service-project-card ul,
+.service-detail ul,
+.services-process details ul {
+  padding-inline-start: 1.2rem;
+  color: var(--muted);
+}
+
+.industry-card li,
+.service-project-card li,
+.service-detail li,
+.services-process details li {
+  margin-block: 0.3rem;
+}
+
+.service-project-status {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.22rem 0.6rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.service-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 2rem;
+}
+
+.service-detail-grid section {
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--panel);
+}
+
+.service-detail-grid h2 {
+  font-size: 1.15rem;
+}
+
+.service-detail .business-actions {
+  margin-top: 2rem;
+}
+
+.service-related {
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+}
+
+.service-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.service-related a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  color: var(--text);
+  background: var(--panel);
+}
+
+.service-related a:hover {
+  border-color: var(--services-blue);
+  color: var(--services-blue);
+}
+
+.services-consultation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block: 1rem var(--services-space);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+
+.services-consultation h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.services-consultation p {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.services-process details ul {
+  padding: 0 1rem 1rem 2.3rem;
+  margin: 0;
+}
+
+.services-filter label {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-family: "JetBrains Mono Variable", monospace;
+}
+
+.services-filter select {
+  min-width: 180px;
+}
+
+.services-empty {
+  text-align: center;
+  padding-block: var(--services-space);
+}
+
+.services-empty h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.services-empty p {
+  color: var(--muted);
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  line-height: 1.6;
+}
+
+.services-principles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.principle-card {
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--panel);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.principle-icon {
+  color: var(--services-blue);
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.principle-card h3 {
+  font-size: 1rem;
+  margin: 0;
+  color: var(--text);
+}
+
+.principle-card p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.principle-disclaimer {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--quiet);
+  font-style: italic;
+}
+
+.services-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 1.25rem;
+  gap: 1rem;
+}
+
+.services-solutions-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 1.25rem;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.15rem 0.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.services-solutions-row:first-child {
+  border-top: 0;
+}
+
+.services-solutions-row a {
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.services-solutions-row a:hover {
+  color: var(--services-blue);
+}
+
+.services-solutions-row strong {
+  font-weight: 650;
+  font-size: 0.84rem;
+}
+
+.services-solutions-row span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.services-process {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.services-process li {
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--panel);
+}
+
+.services-process details {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.services-process summary {
+  padding: 1rem;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.services-process summary span {
+  margin-inline: 0.25rem 0.5rem;
+  font: 550 0.79rem "JetBrains Mono Variable", monospace;
+  color: var(--services-blue);
+}
+
+.services-process p {
+  padding: 0 1rem 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.services-process details[open] {
+  border-color: var(--services-blue);
+}
+
+.services-projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.services-technologies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.tech-group {
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--panel);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.tech-group h4 {
+  font-size: 1rem;
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-family: "JetBrains Mono Variable", monospace;
+}
+
+.tech-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tech-items li {
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--base);
+}
+
+.services-configurator {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.configurator-form {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+  padding: clamp(2rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.configurator-step {
+  display: none;
+}
+
+.configurator-step.active {
+  display: block;
+  animation: config-enter 0.4s ease-out both;
+}
+
+.configurator-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-family: "JetBrains Mono Variable", monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.configurator-progress span {
+  color: var(--services-blue);
+  font-weight: 700;
+}
+
+.configurator-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.configurator-field label {
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.configurator-field select,
+.configurator-field input,
+.configurator-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--base);
+  color: var(--text);
+  min-height: 42px;
+  font-family: inherit;
+}
+
+.configurator-field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.configurator-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.configurator-review {
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--panel);
+  padding: clamp(1.5rem, 4vw, 2rem);
+  margin-top: 1.5rem;
+}
+
+.configurator-review h4 {
+  font-size: 1rem;
+  margin: 0 0 1rem;
+  color: var(--text);
+}
+
+.configurator-review dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+  gap: 0.5rem 1rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.configurator-review dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.configurator-review dd {
+  color: var(--text);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.configurator-notice {
+  padding: 1rem;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--blue) 8%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--blue) 30%, var(--line));
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-top: 1rem;
+}
+
+.services-faq {
+  max-width: 54rem;
+}
+
+.services-faq details {
+  border-block-end: 1px solid var(--line);
+}
+
+.services-faq details:first-child {
+  border-block-start: 1px solid var(--line);
+}
+
+.services-faq summary {
+  padding: 1rem;
+  cursor: pointer;
+  font-weight: 650;
+  list-style: none;
+  color: var(--text);
+}
+
+.services-faq summary:hover {
+  color: var(--services-blue);
+}
+
+.services-faq p {
+  padding: 0 1rem 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.services-cta {
+  background: radial-gradient(ellipse at 85% 20%, color-mix(in srgb, var(--blue) 14%, var(--panel)), var(--base) 66%);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(2.5rem, 6vw, 4rem);
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.services-cta h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
+}
+
+.services-cta p {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.7vw, 1.18rem);
+  line-height: 1.6;
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+}
+
+.services-cta-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1050px) {
+  .services-hero-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .services-hero-content {
+    padding: 3.25rem 0 1rem;
+  }
+
+  .services-hero h1 {
+    font-size: clamp(2.6rem, 9vw, 4.4rem);
+    max-width: 14ch;
+  }
+
+  .services-hero-art {
+    width: min(100%, 420px);
+    margin: -1.25rem 0 -0.8rem;
+    justify-self: center;
+  }
+
+  .services-catalogue {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .services-technologies {
+    grid-template-columns: 1fr;
+  }
+
+  .services-process {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .services-catalogue {
+    grid-template-columns: 1fr;
+  }
+
+  .services-challenges,
+  .services-industries,
+  .services-why,
+  .services-featured-list,
+  .service-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-principles {
+    grid-template-columns: 1fr;
+  }
+
+  .services-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .services-process {
+    grid-template-columns: 1fr;
+  }
+
+  .services-solutions-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 1rem;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+  }
+
+  .services-solutions-row {
+    padding: 0.85rem 0.2rem;
+    gap: 0.55rem;
+  }
+
+  .services-section {
+    padding-block: clamp(2rem, 8vw, 4rem);
+  }
+
+  .services-cta-actions {
+    flex-direction: column;
+  }
+
+  .services-consultation {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .service-card-motion:hover,
+  .service-card-motion:focus-within,
+  .service-card-motion:hover .service-card-art,
+  .service-card-motion:focus-within .service-card-art,
+  .service-card-motion:hover .service-icon-wrap,
+  .service-card-motion:focus-within .service-icon-wrap {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@keyframes config-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes service-card-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--services-blue) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--services-blue) 11%, transparent);
+  }
+}

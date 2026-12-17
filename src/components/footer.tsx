@@ -7,11 +7,13 @@ import { localized } from "@/i18n/routing";
 import type {Locale} from "@/lib/content/model";
 import {BrandLockup} from "@/components/brand-lockup";
 import { businessEmail, businessPhone, whatsappHref } from "@/lib/config";
-import { findEntry } from "@/lib/content/repository";
+import { entries } from "@/lib/content/repository";
 export async function Footer({locale,hidden=[],draftArtwork=false,approvedArtwork}:{locale:Locale;hidden?:BusinessKey[];draftArtwork?:boolean;approvedArtwork?:string}) {
   const t=messages[locale];
   const c=businessCopy(locale);
-  const [privacy,terms]=await Promise.all([findEntry("settings","privacy-policy",locale),findEntry("settings","terms-of-service",locale)]);
+  const settings=await entries("settings",locale).catch(()=>[]);
+  const privacy=settings.find(item=>item.slug==="privacy-policy"&&item.verified&&item.status==="published");
+  const terms=settings.find(item=>item.slug==="terms-of-service"&&item.verified&&item.status==="published");
   return <footer className="site-footer"><div className="site-width">
     <div className="footer-top"><div><Link href={localized(locale,"/")} aria-label={"P-Tenq · "+c.home}><BrandLockup draftArtwork={draftArtwork} approvedArtwork={approvedArtwork}/></Link><p>{c.eyebrow}</p></div>
     <div className="business-footer-links">{(["services","solutions","products","industries","work","company","founder","insights","contact","faq"] as const).filter(key=>!hidden.includes(key)).map(key=>

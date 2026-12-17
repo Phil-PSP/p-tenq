@@ -18,7 +18,8 @@ import { entries } from "@/lib/content/repository";
 import { approvedBrand } from "@/lib/content/published-brand";
 import { emptyBusinessLinks } from "@/lib/content/discovery";
 import { catalogEntries } from "@/lib/business/public";
-import { experienceLinks,initialMotionScript } from "@/lib/immersive/model";
+import { experienceLinks,initialMotionScript,flagDefaults,previewFlagDefaults } from "@/lib/immersive/model";
+import { publicOptionsDefaults } from "@/lib/immersive/options";
 import { experienceSettings } from "@/lib/immersive/settings";
 import { AmbientAudio } from "@/components/immersive/optional-effects";
 import "@fontsource-variable/geist";
@@ -27,6 +28,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "../globals.css";
 import "../immersive.css";
 import "../business.css";
+import "../services.css";
 import "../visual-experience.css";
 
 export const revalidate=120;
@@ -41,7 +43,7 @@ export function generateStaticParams(){return routing.locales.map(locale=>({loca
 export async function generateMetadata({params}:{params:Promise<{locale:string}>}):Promise<Metadata>{
   const {locale}=await params;
   if(!hasLocale(routing.locales,locale)) notFound();
-  const brand=await approvedBrand(locale);
+  const brand:Awaited<ReturnType<typeof approvedBrand>>=await approvedBrand(locale).catch(()=>({}));
   return {...baseMetadata,icons:brand.icon||brand.monogram?{icon:brand.icon??brand.monogram!,apple:brand.monogram}:baseMetadata.icons};
 }
 export default async function LocaleLayout({children,params}:{children:ReactNode;params:Promise<{locale:string}>}){
@@ -49,7 +51,14 @@ export default async function LocaleLayout({children,params}:{children:ReactNode
   if(!hasLocale(routing.locales,locale)) notFound();
   setRequestLocale(locale);
   const t=messages[locale];
-  const [items,{flags,appearance},solutions,brand,hidden]=await Promise.all([entries("navigation",locale),experienceSettings(),catalogEntries("solutions",locale),approvedBrand(locale),emptyBusinessLinks(locale)]);
+  const [items,{flags,appearance},solutionsResult,brand,hidden]=await Promise.all([
+    entries("navigation",locale).catch(()=>[]),
+    experienceSettings().catch(()=>({flags:localDrafts?previewFlagDefaults:flagDefaults,appearance:publicOptionsDefaults})),
+    catalogEntries("solutions",locale).catch(()=>({entries:[]})),
+    approvedBrand(locale).catch(():Awaited<ReturnType<typeof approvedBrand>>=>({})),
+    emptyBusinessLinks(locale).catch(()=>[]),
+  ]);
+  const solutions=solutionsResult.entries;
   const nav=items.filter(item=>item.href&&item.verified).slice(0,3)
     .map(item=>({title:item.title,href:item.href!}));
   const assistantEnabled=Boolean(aiConfig());
