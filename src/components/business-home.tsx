@@ -5,14 +5,15 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, Building2, Cloud, Code2, Ne
 import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
 import { localized, type Locale } from "@/i18n/paths";
 import { entries } from "@/lib/content/repository";
-import { businessIntakeEnabled, localDrafts } from "@/lib/config";
+import { businessIntakeEnabled, contactEnabled, localDrafts } from "@/lib/config";
+import { enterprisePreview } from "@/lib/business/editorial-preview";
 import { catalogEntries, type CatalogEntry } from "@/lib/business/public";
 import { EntryCard } from "@/components/entry-card";
 import { MotionReveal } from "@/components/immersive/motion";
 import { entryVisual, ImageCredit, VisualFigure, VisualImage } from "@/components/visual-media";
 import { topicVisual, visuals } from "@/lib/content/visual-assets";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
-import { hasEnquiryChannel } from "./enquiry-channels";
+import { EnquiryChannels, hasEnquiryChannel } from "./enquiry-channels";
 import type { ReactNode } from "react";
 
 const serviceIcons = [Code2, PanelsTopLeft, Workflow, Boxes, Network, Cloud, Building2];
@@ -77,21 +78,25 @@ export async function BusinessHome({locale}: {locale:Locale}) {
   const featured=work.toSorted((left,right)=>Number(right.featured)-Number(left.featured)).slice(0,4);
   const writing=articles.filter(item=>item.verified&&item.status==="published"||localDrafts&&item.featured).slice(0,3);
   const profile=founder.find(item=>item.verified&&item.status==="published")??(localDrafts?founder[0]:undefined);
+  const draftFounder=!profile&&localDrafts?(await enterprisePreview())?.founder:null;
+  const founderStory=profile?{name:profile.title,summary:profile.summary,locale:profile.locale}:
+    draftFounder?{name:draftFounder.name,summary:draftFounder.summary,locale:"en"}:null;
   const technologies=skills.filter(item=>item.verified&&item.status==="published").slice(0,12);
   const portrait=entryVisual(profile,locale);
   const copy=(slug:string)=>homepage.find(item=>item.slug===slug&&item.locale===locale);
   const heroEntry=copy("enterprise-hero");
   const hero=entryVisual(heroEntry,locale);
   const intro=copy("home-introduction");
-  const directEnquiry=businessIntakeEnabled||hasEnquiryChannel||localDrafts;
-  const previewPortrait=profile?.status==="draft"?draftPortraitSrc():null;
+  const requestEnabled=businessIntakeEnabled||localDrafts;
+  const enquiryAvailable=requestEnabled||contactEnabled||hasEnquiryChannel;
+  const previewPortrait=profile?.status==="draft"||draftFounder?draftPortraitSrc():null;
   return <div className="business">
     <section className="business-hero">
       <div className="site-width business-hero-grid">
         <div className="business-hero-content">
           <p className="business-eyebrow"><span aria-hidden="true"/>{c.eyebrow}</p>
           <h1>{heroEntry?.title||c.headline}</h1><p className="business-hero-intro">{heroEntry?.summary||c.intro}</p>
-          <div className="business-actions"><BusinessLink locale={locale} to={directEnquiry?"quote":"contact"} primary>{c.start}</BusinessLink>
+          <div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.start:c.labels.services}</BusinessLink>
             {featured.length>0&&<BusinessLink locale={locale} to="work">{c.explore}</BusinessLink>}</div>
         </div>
         <figure className="business-hero-art">
@@ -123,13 +128,17 @@ export async function BusinessHome({locale}: {locale:Locale}) {
     </BusinessSection>
     {industries.length>0&&<BusinessSection id="business-industries" title={c.industryHeading}><TopicGrid items={industries} base="industries" locale={locale}/></BusinessSection>}
     <BusinessSection id="business-process" title={c.processHeading}><BusinessProcess locale={locale}/></BusinessSection>
+    <BusinessSection id="business-engagement" title={c.engagementHeading} intro={c.engagementIntro}>
+      <div className="business-grid company-purpose">{c.engagements.map(([title,description])=><article className="business-tile" key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
+      {enquiryAvailable&&<div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":"contact"}>{requestEnabled?c.labels.quote:c.discuss}</BusinessLink></div>}
+    </BusinessSection>
     <BusinessSection id="business-principles" title={c.principlesHeading}><ul className="business-values">{c.values.map(value=><li key={value}>{value}</li>)}</ul></BusinessSection>
     {technologies.length>0&&<BusinessSection id="business-technology" title={c.technologyHeading}><ul className="tags">{technologies.map(item=><li key={item.id}>{item.title}</li>)}</ul></BusinessSection>}
-    {profile&&<BusinessSection id="business-founder" title={copy("home-founder")?.title||c.founderHeading}>
+    {founderStory&&<BusinessSection id="business-founder" title={copy("home-founder")?.title||c.founderHeading}>
       <div className="business-founder-story">
-        <div lang={profile.locale}><h3>{profile.title}</h3><p>{profile.summary||c.founderIntro}</p><div className="business-actions"><BusinessLink locale={locale} to="founder"/></div></div>
+        <div lang={founderStory.locale}><h3>{founderStory.name}</h3><p>{founderStory.summary||c.founderIntro}</p><div className="business-actions"><BusinessLink locale={locale} to="founder"/></div></div>
         {portrait&&<VisualFigure asset={portrait} locale={locale} shape="portrait"/>}
-        {previewPortrait&&<Image src={previewPortrait} alt={profile.title} width={280} height={340} unoptimized className="business-portrait"/>}
+        {previewPortrait&&<Image src={previewPortrait} alt={founderStory.name} width={280} height={340} unoptimized className="business-portrait"/>}
       </div>
     </BusinessSection>}
     {writing.length>0&&<BusinessSection id="business-insights" title={copy("home-insights")?.title||c.insightsHeading}>
@@ -138,7 +147,8 @@ export async function BusinessHome({locale}: {locale:Locale}) {
     </BusinessSection>}
     <BusinessSection id="business-faq" title={c.labels.faq}><BusinessFaq locale={locale}/></BusinessSection>
     <div className="business-final"><BusinessSection id="business-contact" title={copy("home-contact")?.title||c.finalHeading} intro={copy("home-contact")?.summary||c.finalIntro}>
-      <div className="business-actions"><BusinessLink locale={locale} to="contact" primary>{c.discuss}</BusinessLink>{directEnquiry&&<BusinessLink locale={locale} to="consultation"/>}</div>
+      <div className="business-actions"><BusinessLink locale={locale} to={enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.discuss:c.labels.services}</BusinessLink>{requestEnabled&&<BusinessLink locale={locale} to="consultation"/>}</div>
+      <EnquiryChannels locale={locale}/>
     </BusinessSection></div>
   </div>;
 }
