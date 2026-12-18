@@ -21,7 +21,18 @@ test("homepage links, brand art, and responsive width",async({page})=>{
   await expect.poll(()=>photo.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   const fits=await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth);
   expect(fits).toBe(true);
+  const founder=page.getByRole("main").getByRole("link",{name:"Meet the Founder",exact:true});
+  await expect(founder).toHaveAttribute("href","/company/founder");
+  await expect(page.locator("#business-founder").getByRole("heading",{level:3})).toBeVisible();
+  const engagement=page.locator("#business-engagement");
+  await expect(engagement.getByRole("heading",{level:3})).toHaveCount(4);
+  await expect(engagement.getByRole("link",{name:"Request a Quote"})).toHaveAttribute("href","/request-quote");
+  await founder.click();
+  await expect(page).toHaveURL(/\/company\/founder$/);
+  await expect(page.getByRole("heading",{level:1})).toBeVisible();
+  await page.goto("/company");
   await expect(page.getByRole("main").getByRole("link",{name:"Meet the Founder",exact:true})).toHaveAttribute("href","/company/founder");
+  await page.goto("/");
   await page.getByRole("link",{name:"Explore Our Work",exact:true}).click();
   await expect(page).toHaveURL(/\/work$/,{timeout:15000});
   await expect(page.getByRole("heading",{name:"Point-of-Sale Systems"})).toBeVisible();
