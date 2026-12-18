@@ -5,6 +5,7 @@ import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { localDrafts } from "@/lib/config";
 import { publicClient } from "@/lib/supabase/server";
+import { activeResume } from "@/lib/documents";
 import { contentSchema, filterEntries, type Entry, type Locale, type Section, sections, entryHref } from "./model";
 import type { ContentRow } from "@/lib/supabase/types";
 
@@ -26,7 +27,8 @@ const repositoryAssets = async (rows: ContentRow[]): Promise<Entry[]> => {
 
 async function localRecords(name:string):Promise<unknown[]|null>{
   const directory=process.env.P_TENQ_EDITORIAL_DIR??join(process.cwd(),"private","editorial");
-  const path=join(directory,name);
+  if(name.includes("..")||name.includes("/")||name.includes("\\")) throw new Error("Invalid editorial record name.");
+  const path=join(/* turbopackIgnore: true */ directory,name);
   try{
     const rows:unknown=JSON.parse(await readFile(/* turbopackIgnore: true */ path,"utf8"));
     if(!Array.isArray(rows)) throw new Error("Expected an array of editorial records.");
@@ -76,6 +78,12 @@ export const entries = cache(async (kind:Entry["kind"],locale:Locale):Promise<En
   const liveSlugs=new Set(published.map(item=>item.slug));
   const previews=(await drafts()).filter(item=>item.kind===kind&&!liveSlugs.has(item.slug)&&(item.locale===locale||item.locale==="en"));
   return combine([...published,...previews],locale);
+});
+
+export const loadRecruiterContent=cache(async (locale:Locale)=>{
+  const groups=["experience","education","leadership","skills","projects","certifications"] as const;
+  const [resume,about,...lists]=await Promise.all([activeResume(locale),entries("about",locale),...(groups).map(kind=>entries(kind,locale))]);
+  return {resume,about,lists};
 });
 
 const publishedEntry=unstable_cache(async (kind:Entry["kind"],slug:string,locale:Locale) => {

@@ -25,11 +25,10 @@ import { learning, learningTitle } from "@/i18n/learning";
 import { sectionCopy } from "@/i18n/sections";
 import { localized } from "@/i18n/paths";
 import { detailSections,journalSeries,locales,readingMinutes,sections,type Section,type Locale,type Entry } from "@/lib/content/model";
-import { entries,findEntry,searchPreview } from "@/lib/content/repository";
+import { entries,findEntry,searchPreview,loadRecruiterContent } from "@/lib/content/repository";
 import { businessIntakeEnabled,contactEnabled,localDrafts,siteUrl } from "@/lib/config";
 import { searchSchema } from "@/lib/forms";
 import { publicClient } from "@/lib/supabase/server";
-import { activeResume } from "@/lib/documents";
 import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
 import { businessDescription, Breadcrumbs, BusinessPageHead, CatalogPage, CompanyPage, FaqPage, isCatalogKind, StructuredData } from "@/components/business-page";
 import { BusinessLink } from "@/components/business-home";
@@ -155,8 +154,7 @@ function Fallback({locale,items}:{locale:Locale;items:Entry[]}){
 
 async function Recruiter({locale,recruiter}:{locale:Locale;recruiter:boolean}){
   const groups=["experience","education","leadership","skills","projects","certifications"] as const;
-  const [resume,about,...lists]=await Promise.all([activeResume(locale),entries("about",locale),...(groups)
-    .map(kind=>entries(kind,locale))]);
+  const {resume,about,lists}=await loadRecruiterContent(locale);
   if(!localDrafts&&!about.length&&!resume) notFound();
   const visible=lists.map((items,index)=>index===groups.length-1?items.filter(item=>item.verified&&item.status==="published"):items);
   return <>
@@ -409,6 +407,10 @@ export default async function Page({params,searchParams}:Props){
   if (slug) {
     if (!detailSections.some(value=>value===key)||!/^[a-z0-9-]{1,90}$/.test(slug)) notFound();
     return <Detail section={key as typeof detailSections[number]} locale={locale} slug={slug}/>;
+  }
+  if((key==="recruiter"||key==="resume")&&!localDrafts){
+    const content=await loadRecruiterContent(locale);
+    if(!content.about.length&&!content.resume) notFound();
   }
   const [label,title,description]=sectionCopy(locale,key);
   return <div className="site-width page"><header className="page-head"><p className="eyebrow">{label}</p><h1>{title}</h1><p>{description}</p></header>
