@@ -122,6 +122,8 @@ export async function CompanyPage({locale,section,portfolio}:{locale:Locale;sect
   const collection=section==="company"?[]:await entries(section==="founder"?"about":"philosophy",locale);
   const published=collection.filter(item=>item.verified&&item.status==="published");
   const company=section==="company"?await findEntry("homepage","company-overview",locale):null;
+  const companyFounderAvailable=section==="company"&&((await entries("about",locale)).length>0||
+    (localDrafts&&Boolean((await enterprisePreview())?.founder)));
   const profile=published[0];
   const localProfile=localDrafts?collection[0]:null;
   const draftFounder=section==="founder"&&!profile&&!localProfile?(await enterprisePreview())?.founder:null;
@@ -147,7 +149,7 @@ export async function CompanyPage({locale,section,portfolio}:{locale:Locale;sect
       <section className="section-block"><h2>{c.introduction}</h2><p className="prose">{c.purpose}</p></section>
       <section className="section-block"><h2>{c.principlesHeading}</h2><ul className="business-values">{c.values.map(value=><li key={value}>{value}</li>)}</ul></section>
       </>}
-      <div className="business-actions">{(await entries("about",locale)).length>0&&<BusinessLink locale={locale} to="founder"/>}<BusinessLink locale={locale} to="philosophy"/><BusinessLink locale={locale} to="labs"/>
+      <div className="business-actions">{companyFounderAvailable&&<BusinessLink locale={locale} to="founder"/>}<BusinessLink locale={locale} to="philosophy"/><BusinessLink locale={locale} to="labs"/>
         {(await entries("journal",locale)).length>0&&<BusinessLink locale={locale} to="insights"/>}</div>
     </>}
     {published.map(item=><div key={item.id}>{renderProfile(item)}</div>)}

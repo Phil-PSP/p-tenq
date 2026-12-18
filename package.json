@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check:production": "node --env-file-if-exists=.env.local scripts/check-production.mjs",
+    "check:commercial": "node --env-file-if-exists=.env.local scripts/check-production.mjs --commercial",
     "seed:drafts": "node --env-file-if-exists=.env.local scripts/seed-drafts.mjs"
   },
   "dependencies": {

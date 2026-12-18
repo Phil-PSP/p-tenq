@@ -6,6 +6,16 @@ for(const key of ["NEXT_PUBLIC_SITE_URL","NEXT_PUBLIC_SUPABASE_URL","UPSTASH_RED
   try {if(new URL(env[key]).protocol!=="https:")failed.add(key);} catch {failed.add(key);}
 }
 if(env.P_TENQ_LOCAL_PREVIEW==="1") failed.add("P_TENQ_LOCAL_PREVIEW");
+if(process.argv.includes("--commercial")){
+  if(env.PTENQ_BUSINESS_INTAKE!=="true") failed.add("PTENQ_BUSINESS_INTAKE");
+  if(env.PTENQ_PUBLIC_CONTACT_APPROVED!=="true") failed.add("PTENQ_PUBLIC_CONTACT_APPROVED");
+  const email=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(env.PTENQ_PUBLIC_CONTACT_EMAIL?.trim()??"");
+  const phonePattern=/^\+[1-9]\d{1,14}$/;
+  const phone=phonePattern.test(env.PTENQ_PUBLIC_CONTACT_PHONE?.trim()??"");
+  const whatsapp=phonePattern.test(env.P_TENQ_WHATSAPP_NUMBER?.trim()??"");
+  if(!email&&!phone&&!whatsapp) failed.add("PTENQ_PUBLIC_CONTACT_EMAIL or PTENQ_PUBLIC_CONTACT_PHONE or P_TENQ_WHATSAPP_NUMBER");
+}
+
 if(env.AI_ENABLED==="true"){
   const provider=env.AI_PROVIDER??"openai";
   const keyName=provider==="gateway"?"AI_GATEWAY_API_KEY":"OPENAI_API_KEY";

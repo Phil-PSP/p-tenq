@@ -4,6 +4,11 @@ test("production uses the original P-Tenq logo and blocks draft artwork",async({
   await page.goto("/");
   await expect(page.getByRole("heading",{level:1})).toBeVisible();
   await expect(page.getByText("Local draft preview.")).toHaveCount(0);
+  await expect(page.locator("#business-founder")).toHaveCount(0);
+  await expect(page.locator("#business-engagement").getByRole("heading",{level:3})).toHaveCount(4);
+  await expect(page.locator(".business-hero-content").getByRole("link",{name:"Services",exact:true})).toHaveAttribute("href","/services");
+  await expect(page.locator("#business-engagement").getByRole("link",{name:"Request a Quote"})).toHaveCount(0);
+  await expect(page.locator("#business-contact").getByRole("link",{name:"Book a Consultation"})).toHaveCount(0);
   const favicon="/images/brand/p-tenq-favicon.png";
   const monogram="/images/brand/p-tenq-monogram.png";
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href",favicon);
