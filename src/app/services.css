@@ -1131,3 +1131,273 @@
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--services-blue) 11%, transparent);
   }
 }
+
+.industry-showcase-eyebrow {
+  margin-bottom: 0.7rem;
+  color: var(--services-blue);
+  font: 650 0.72rem / 1.4 "JetBrains Mono Variable", monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.services-industry-showcase .services-industries {
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.industry-card-reveal {
+  height: 100%;
+  min-width: 0;
+}
+
+.services-industry-showcase .industry-card {
+  --industry-accent: var(--blue);
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 18px;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.3, 1), border-color 320ms ease, box-shadow 320ms ease;
+}
+
+.industry-card-media {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: color-mix(in srgb, var(--industry-accent) 25%, var(--raised));
+}
+
+.industry-card-image,
+.industry-card-fallback-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.industry-card-image {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.industry-card-fallback-art {
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--industry-accent) 85%, white);
+  background:
+    radial-gradient(ellipse at 75% 22%, color-mix(in srgb, var(--industry-accent) 38%, transparent), transparent 47%),
+    linear-gradient(135deg, color-mix(in srgb, var(--industry-accent) 14%, var(--panel)), var(--raised));
+}
+
+.industry-card-fallback-art svg {
+  width: clamp(3.5rem, 8vw, 5.5rem);
+  height: auto;
+  stroke-width: 1.15;
+  filter: drop-shadow(0 0 1.4rem color-mix(in srgb, var(--industry-accent) 45%, transparent));
+}
+
+.industry-card-image-overlay {
+  position: absolute;
+  z-index: 1;
+  inset: 25% 0 0;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, #080c15 72%, transparent));
+  pointer-events: none;
+}
+
+.industry-card-icon {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 1rem;
+  inset-block-end: 1rem;
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--industry-accent) 55%, white 18%);
+  border-radius: 0.85rem;
+  color: white;
+  background: color-mix(in srgb, var(--industry-accent) 28%, #0b1322 72%);
+  box-shadow: 0 0.5rem 1.4rem color-mix(in srgb, var(--industry-accent) 28%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.industry-card-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke-width: 1.8;
+}
+
+.industry-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.15rem, 2.4vw, 1.55rem);
+}
+
+.services-industry-showcase .industry-card-category {
+  margin: 0 0 0.45rem;
+  color: color-mix(in srgb, var(--industry-accent) 78%, var(--text));
+  font: 650 0.68rem / 1.4 "JetBrains Mono Variable", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.services-industry-showcase .industry-card h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.services-industry-showcase .industry-card-tagline {
+  margin: 0.6rem 0 0;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.services-industry-showcase .industry-card-description {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.services-industry-showcase .industry-card-capabilities {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.services-industry-showcase .industry-card-capabilities li {
+  position: relative;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  line-height: 1.5;
+}
+
+.industry-card-capabilities li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--industry-accent);
+  content: "✳";
+  font-size: 0.78rem;
+}
+
+.industry-card-more {
+  width: 100%;
+  margin-top: 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+.industry-card-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  padding-block: 0.75rem 0.2rem;
+  color: var(--industry-accent);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 650;
+  list-style: none;
+}
+
+.industry-card-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.industry-card-more summary::after {
+  content: "+";
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.industry-card-more[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.industry-card-more[open] .industry-view-all,
+.industry-card-more:not([open]) .industry-show-less {
+  display: none;
+}
+
+.industry-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: var(--industry-accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.industry-card-cta svg {
+  flex: 0 0 auto;
+  transition: transform 180ms ease;
+}
+
+.services-industry-showcase .industry-card:focus-within {
+  border-color: var(--industry-accent);
+  box-shadow: 0 18px 42px -30px color-mix(in srgb, var(--industry-accent) 72%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services-industry-showcase .industry-card:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--industry-accent) 68%, var(--line));
+    box-shadow: 0 22px 45px -28px color-mix(in srgb, var(--industry-accent) 62%, transparent);
+  }
+
+  .industry-card:hover .industry-card-image {
+    transform: scale(1.06);
+  }
+
+  .industry-card-cta:hover svg,
+  .industry-card-cta:focus-visible svg {
+    transform: translateX(5px);
+  }
+}
+
+html[data-motion="reduced"] .services-industry-showcase .industry-card,
+html[data-motion="minimal"] .services-industry-showcase .industry-card,
+html[data-motion="reduced"] .industry-card-image,
+html[data-motion="minimal"] .industry-card-image,
+html[data-motion="reduced"] .industry-card-more summary::after,
+html[data-motion="minimal"] .industry-card-more summary::after,
+html[data-motion="reduced"] .industry-card-cta svg,
+html[data-motion="minimal"] .industry-card-cta svg {
+  transition: none;
+}
+
+html[data-motion="reduced"] .services-industry-showcase .industry-card:hover,
+html[data-motion="minimal"] .services-industry-showcase .industry-card:hover,
+html[data-motion="reduced"] .industry-card:hover .industry-card-image,
+html[data-motion="minimal"] .industry-card:hover .industry-card-image,
+html[data-motion="reduced"] .industry-card-cta:hover svg,
+html[data-motion="minimal"] .industry-card-cta:hover svg {
+  transform: none;
+}
+
+@media (max-width: 1050px) {
+  .services-industry-showcase .services-industries {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .services-industry-showcase .services-industries {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -17,9 +17,9 @@ import type { ReactNode } from "react";
 
 const serviceIcons = [Code2, PanelsTopLeft, Workflow, Boxes, Network, Cloud, Building2];
 
-export function BusinessSection({id, title, intro, children}: {id:string; title:string; intro?:string; children:ReactNode}) {
+export function BusinessSection({id, title, intro, children, contentLang}: {id:string; title:string; intro?:string; children:ReactNode;contentLang?:string}) {
   return <section id={id} className="site-width business-section" aria-labelledby={id+"-heading"}>
-    <div className="business-section-head"><h2 id={id+"-heading"}>{title}</h2>{intro&&<p>{intro}</p>}</div>
+    <div className="business-section-head"><h2 id={id+"-heading"} lang={contentLang}>{title}</h2>{intro&&<p lang={contentLang}>{intro}</p>}</div>
     {children}
   </section>;
 }

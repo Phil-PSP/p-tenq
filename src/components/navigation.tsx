@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowUpRight, ChevronDown, Globe2, Moon, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, BrainCircuit, ChevronDown, Globe2, Moon, Search, ShieldCheck, ShoppingCart, Truck, Users, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { messages } from "@/i18n/messages";
@@ -18,9 +18,12 @@ const navigation = [
   ["services",[]],["solutions",["industries","consultation","faq"]],["products",[]],["work",[]],
   ["company",["founder","philosophy","labs","insights"]],
 ] as const satisfies ReadonlyArray<readonly [BusinessKey,readonly BusinessKey[]]>;
-type CustomLink = {title:string; href:string};
+type CustomLink = {title:string; href:string;description?:string};
+type SolutionCategoryLink = {title:string;id:string;icon:string;items:CustomLink[]};
+const solutionIcons:Record<string,typeof Building2>={Building2,BrainCircuit,ShoppingCart,Users,Truck,ShieldCheck};
+const solutionsMenuCopy={en:{heading:"Explore Business Solutions",description:"Technology engineered around the challenges modern organizations face.",all:"View All Solutions",footer:"Not sure where to start?",finder:"Find My Solution"},fr:{heading:"Découvrir les solutions métier",description:"Des technologies conçues pour les défis des organisations modernes.",all:"Voir toutes les solutions",footer:"Vous ne savez pas par où commencer ?",finder:"Trouver ma solution"},de:{heading:"Businesslösungen entdecken",description:"Technologie für die Herausforderungen moderner Organisationen.",all:"Alle Lösungen ansehen",footer:"Sie wissen nicht, wo Sie anfangen sollen?",finder:"Lösung finden"}} as const;
 
-export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArtwork=false,approvedArtwork}:{locale:Locale;custom:CustomLink[];immersive:CustomLink[];solutions:CustomLink[];hidden?:BusinessKey[];draftArtwork?:boolean;approvedArtwork?:string}) {
+export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArtwork=false,approvedArtwork}:{locale:Locale;custom:CustomLink[];immersive:CustomLink[];solutions:SolutionCategoryLink[];hidden?:BusinessKey[];draftArtwork?:boolean;approvedArtwork?:string}) {
   const t=messages[locale];
   const c=businessCopy(locale);
   const pathname=usePathname();
@@ -39,9 +42,9 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
   const openSearch=()=>{searchDialog.current?.showModal();setPalette(true);};
   useEffect(()=>{
     function keyboard(event:KeyboardEvent){
-      if(event.key==="Escape"&&event.target instanceof HTMLElement){
-        const menu=event.target.closest<HTMLDetailsElement>(".nav-dropdown[open]");
-        if(menu){event.preventDefault();menu.open=false;menu.querySelector("summary")?.focus();return;}
+      if(event.key==="Escape"){
+        const menu=header.current?.querySelector<HTMLDetailsElement>(".nav-dropdown[open]");
+        if(menu){event.preventDefault();const focus=menu.contains(document.activeElement);header.current?.querySelectorAll<HTMLDetailsElement>(".nav-dropdown[open]").forEach(item=>item.open=false);if(focus)menu.querySelector("summary")?.focus();return;}
       }
       if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"&&!document.querySelector("dialog[open]")){
         event.preventDefault();
@@ -50,6 +53,13 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
     }
     window.addEventListener("keydown",keyboard);
     return ()=>window.removeEventListener("keydown",keyboard);
+  },[]);
+  useEffect(()=>{
+    function closeOutside(event:PointerEvent){
+      if(event.target instanceof Node&&!header.current?.contains(event.target))header.current?.querySelectorAll<HTMLDetailsElement>(".nav-dropdown[open]").forEach(item=>item.open=false);
+    }
+    document.addEventListener("pointerdown",closeOutside);
+    return ()=>document.removeEventListener("pointerdown",closeOutside);
   },[]);
   useEffect(()=>{
     const element=header.current;
@@ -69,6 +79,17 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
     return ()=>{document.body.style.overflow=previous;};
   },[drawer]);
 
+  function solutionsPanel(mobile:boolean,children:readonly BusinessKey[]) {
+    return <div className="dropdown solutions-mega-panel">
+      {!mobile&&<div className="solutions-mega-head"><div><strong>{solutionsMenuCopy[locale].heading}</strong><p>{solutionsMenuCopy[locale].description}</p></div><Link href={localized(locale,"/solutions")} onClick={event=>event.currentTarget.closest(".nav-item-mega")?.querySelector("details")?.removeAttribute("open")}>{solutionsMenuCopy[locale].all}<ArrowRight size={15}/></Link></div>}
+      <div className="solutions-mega-grid">{solutions.map(category=>{const CategoryIcon=solutionIcons[category.icon]??Building2;return <section key={category.id} className="solutions-mega-category">
+        {mobile?<details><summary><span><CategoryIcon size={16}/>{category.title}</span><ChevronDown aria-hidden="true" size={14}/></summary><div>{category.items.map(item=><Link key={item.href} href={localized(locale,item.href)} prefetch={false} aria-current={current===item.href?"page":undefined} onClick={dismiss}>{item.title}</Link>)}</div></details>:
+          <><Link className="solutions-mega-title" href={localized(locale,"/solutions#category-"+category.id)} onClick={event=>event.currentTarget.closest(".nav-item-mega")?.querySelector("details")?.removeAttribute("open")}><CategoryIcon size={16}/>{category.title}<ChevronDown size={12}/></Link><div>{category.items.map(item=><Link key={item.href} href={localized(locale,item.href)} prefetch={false} aria-current={current===item.href?"page":undefined} onClick={event=>event.currentTarget.closest(".nav-item-mega")?.querySelector("details")?.removeAttribute("open")}><strong>{item.title}</strong>{item.description&&<small>{item.description}</small>}</Link>)}</div></>}
+      </section>;})}</div>
+      <div className="solutions-mega-footer"><div><strong>{solutionsMenuCopy[locale].footer}</strong><span>{solutionsMenuCopy[locale].description}</span></div><Link className="solutions-mega-find" href={localized(locale,"/solutions#solution-finder")} onClick={mobile?dismiss:undefined}>{solutionsMenuCopy[locale].finder}<ArrowRight size={15}/></Link><Link href={localized(locale,"/solutions#all-solutions")} onClick={mobile?dismiss:undefined}>{solutionsMenuCopy[locale].all}<ArrowUpRight size={15}/></Link>{children.map(child=><Link prefetch={false} onClick={mobile?dismiss:undefined} key={child} href={localized(locale,businessPaths[child])}>{c.labels[child]}</Link>)}</div>
+    </div>;
+  }
+
   function links(mobile=false) {
     return <><Link prefetch={false} href={localized(locale,"/")} onClick={mobile?dismiss:undefined} aria-current={current==="/"?"page":undefined}>{c.home}</Link>
       {navigation.filter(([key])=>!hidden.includes(key)).map(([key,items])=>{
@@ -76,12 +97,11 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
         return <div className={key==="solutions"?"nav-item nav-item-mega":"nav-item"} key={key}>
       <Link prefetch={false} onClick={mobile?dismiss:undefined} className={active(businessPaths[key])||children.some(child=>active(businessPaths[child]))?"nav-active":""}
         aria-current={current===businessPaths[key]?"page":undefined} href={localized(locale,businessPaths[key])}>{c.labels[key]}{mobile&&children.length===0&&<ArrowUpRight aria-hidden="true" size={17}/>}</Link>
-      {children.length>0&&<details className="nav-dropdown">
+      {key==="solutions"&&mobile&&<details className="nav-dropdown solutions-menu"><summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={17}/></summary>{solutionsPanel(true,children)}</details>}
+      {key==="solutions"&&!mobile&&<><details className="nav-dropdown solutions-menu"><summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={13}/></summary></details>{solutionsPanel(false,children)}</>}
+      {children.length>0&&key!=="solutions"&&<details className="nav-dropdown">
         <summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={mobile?17:13}/></summary>
         <div className="dropdown">
-          {key==="solutions"&&solutions.map(item=><Link key={item.href} href={localized(locale,item.href)} prefetch={false}
-            aria-current={current===item.href?"page":undefined}
-            onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}>{item.title}</Link>)}
           {children.map(child=><Link prefetch={false} onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}
             key={child} href={localized(locale,businessPaths[child])} aria-current={current===businessPaths[child]?"page":undefined}>{c.labels[child]}</Link>)}
           {key==="company"&&<Link prefetch={false} href={localized(locale,"/courses")} aria-current={active("/courses")?"page":undefined}

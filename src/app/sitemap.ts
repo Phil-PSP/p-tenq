@@ -11,6 +11,7 @@ import { catalogKinds } from "@/lib/business/catalog";
 import { catalogEntries } from "@/lib/business/public";
 import { indexableCollection } from "@/lib/content/discovery";
 import { builtInServices } from "@/lib/business/services-content";
+import { solutions } from "@/lib/business/solutions-content";
 
 export const revalidate=120;
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
@@ -32,6 +33,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
       for(const item of collection.filter(item=>item.verified&&item.status==="published"&&item.locale===locale)) output.push({url:siteUrl+localized(locale,entryHref(item)),lastModified:item.updated_at??item.published_at??undefined});
     }
     for(const service of builtInServices(locale)) output.push({url:siteUrl+localized(locale,"/services/"+service.slug)});
+    for(const solution of solutions) output.push({url:siteUrl+localized(locale,"/solutions/"+solution.slug)});
     for(const kind of catalogKinds){
       if(kind==="services") continue;
       const result=await catalogEntries(kind,locale);

@@ -43,6 +43,8 @@ import { experienceSettings } from "@/lib/immersive/settings";
 import { approvedBrand } from "@/lib/content/published-brand";
 import { emptyBusinessLinks, indexedLocales } from "@/lib/content/discovery";
 import { builtInServiceBySlug, servicesPageContent } from "@/lib/business/services-content";
+import { solutionBySlug } from "@/lib/business/solutions-content";
+import { SolutionsOverview, SolutionDetail } from "@/components/solutions/solutions-page";
 import "../../immersive-features.css";
 
 type Params={locale:Locale;segments:string[]};
@@ -63,12 +65,29 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const mapped=sectionPatch(section);
   const c=businessCopy(locale);
   const company=section==="company"&&slug&&Object.hasOwn(companyPages,slug)?companyPages[slug as keyof typeof companyPages]:null;
-  const catalogResult=isCatalogKind(section)&&section!=="services"&&slug?(await catalogEntries(section,locale)):null;
+  const builtInSolution=section==="solutions"&&slug?solutionBySlug(slug):undefined;
+  const catalogResult=isCatalogKind(section)&&section!=="services"&&slug&&!builtInSolution?(await catalogEntries(section,locale)):null;
   const catalog=catalogResult?.entries.find(item=>item.slug===slug)??null;
   const builtInService=section==="services"&&slug?builtInServiceBySlug(locale,slug):undefined;
   const aliased=slug&&section==="labs"&&Object.hasOwn(labAliases,slug)?experienceRoutes[labAliases[slug as keyof typeof labAliases]]:null;
   const editorial=slug&&(section==="work"||section==="insights")?await findEntry(section==="work"?"projects":"journal",slug,locale):null;
   const businessKey=company??(isCatalogKind(section)?section:businessPages.find(item=>item===mapped));
+  if(section==="solutions"&&!slug){
+    const title="Intelligent Business & Enterprise Solutions | P-TENQ";
+    const description="Discover intelligent business solutions including enterprise ERP, workflow automation, project management, digital commerce, business intelligence, workforce management, fleet tracking, inventory management and connected IT infrastructure.";
+    const canonical=localized(locale,"/solutions");
+    return {title,description,alternates:{canonical,languages:Object.fromEntries(locales.map(language=>[language,localized(language,"/solutions")]))},robots:localDrafts?{index:false,follow:false}:undefined,
+      openGraph:{title,description,url:canonical,siteName:"P-Tenq",locale,type:"website",images:["/images/solutions/operations-flow.webp"]},
+      twitter:{card:"summary_large_image",title,description,images:["/images/solutions/operations-flow.webp"]}};
+  }
+  if(builtInSolution){
+    const canonicalPath="/solutions/"+builtInSolution.slug;
+    const canonical=localized(locale,canonicalPath);
+    return {title:builtInSolution.title+" | P-TENQ",description:builtInSolution.summary,
+      alternates:{canonical,languages:Object.fromEntries(locales.map(language=>[language,localized(language,canonicalPath)]))},robots:localDrafts?{index:false,follow:false}:undefined,
+      openGraph:{title:builtInSolution.title,description:builtInSolution.summary,url:canonical,siteName:"P-Tenq",locale,type:"website",images:["/images/solutions/operations-flow.webp"]},
+      twitter:{card:"summary_large_image",title:builtInSolution.title,description:builtInSolution.summary,images:["/images/solutions/operations-flow.webp"]}};
+  }
   if(section==="services"&&!slug){
     const content=servicesPageContent(locale);
     const title=content.hero.heading+" "+content.hero.accent+" | P-TENQ";
@@ -319,6 +338,12 @@ export default async function Page({params,searchParams}:Props){
   }
   if(segments.length>2) notFound();
   if(isCatalogKind(section)){
+    if(section==="solutions"&&!slug){
+      let projects:Entry[]=[];
+      if(!localDrafts){try{projects=(await entries("projects",locale)).filter(item=>item.status==="published"&&item.verified);}catch{/* Approved portfolio items are optional. */}}
+      return <SolutionsOverview locale={locale} approvedProjects={projects}/>;
+    }
+    if(section==="solutions"&&slug&&solutionBySlug(slug)) return <SolutionDetail locale={locale} solution={solutionBySlug(slug)!}/>;
     if(section==="services"&&!slug){
       let projects:Entry[]=[];
       if(!localDrafts){

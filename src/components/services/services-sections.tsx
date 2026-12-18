@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n/paths";
 import { localized } from "@/i18n/paths";
 import type { Entry } from "@/lib/content/model";
 import type { servicesPageContent } from "@/lib/business/services-content";
+import { IndustryShowcase } from "./industry-showcase";
 
 type Content = ReturnType<typeof servicesPageContent>;
 
@@ -54,13 +55,7 @@ export function ServicesSections({ locale, content, catalogue, configurator, app
       </article>)}</div>
     </section>
 
-    <section className="services-section" aria-labelledby="services-industries-heading">
-      <div className="services-section-head"><h2 id="services-industries-heading">{({ en: "Industries we support", fr: "Secteurs que nous accompagnons", de: "Branchen, die wir unterstützen" })[locale]}</h2>
-        <p>{({ en: "Technology services shaped around the requirements of each industry.", fr: "Des services technologiques adaptés aux exigences de chaque secteur.", de: "Technologieleistungen, abgestimmt auf die Anforderungen jeder Branche." })[locale]}</p></div>
-      <div className="services-industries">{content.industries.map((industry) => <article className="industry-card" key={industry.name}>
-        <h3>{industry.name}</h3><p>{industry.description}</p><ul>{industry.solutions.map((item) => <li key={item}>{item}</li>)}</ul>
-      </article>)}</div>
-    </section>
+    <IndustryShowcase locale={locale} industries={content.industries} services={content.services} />
 
     <section className="services-section" aria-labelledby="services-why-heading">
       <div className="services-section-head"><h2 id="services-why-heading">{({ en: "Why work with P-TENQ", fr: "Pourquoi travailler avec P-TENQ", de: "Warum mit P-TENQ arbeiten" })[locale]}</h2></div>

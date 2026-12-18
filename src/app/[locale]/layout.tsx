@@ -17,7 +17,7 @@ import { aiConfig, analyticsEnabled, localDrafts, siteUrl, whatsappHref } from "
 import { entries } from "@/lib/content/repository";
 import { approvedBrand } from "@/lib/content/published-brand";
 import { emptyBusinessLinks } from "@/lib/content/discovery";
-import { catalogEntries } from "@/lib/business/public";
+import { solutionCategories, solutionsForCategory, solutionCategoryTitle } from "@/lib/business/solutions-content";
 import { experienceLinks,initialMotionScript,flagDefaults,previewFlagDefaults } from "@/lib/immersive/model";
 import { publicOptionsDefaults } from "@/lib/immersive/options";
 import { experienceSettings } from "@/lib/immersive/settings";
@@ -29,6 +29,7 @@ import "../globals.css";
 import "../immersive.css";
 import "../business.css";
 import "../services.css";
+import "../solutions.css";
 import "../visual-experience.css";
 
 export const revalidate=120;
@@ -51,14 +52,13 @@ export default async function LocaleLayout({children,params}:{children:ReactNode
   if(!hasLocale(routing.locales,locale)) notFound();
   setRequestLocale(locale);
   const t=messages[locale];
-  const [items,{flags,appearance},solutionsResult,brand,hidden]=await Promise.all([
+  const [items,{flags,appearance},brand,hidden]=await Promise.all([
     entries("navigation",locale).catch(()=>[]),
     experienceSettings().catch(()=>({flags:localDrafts?previewFlagDefaults:flagDefaults,appearance:publicOptionsDefaults})),
-    catalogEntries("solutions",locale).catch(()=>({entries:[]})),
     approvedBrand(locale).catch(():Awaited<ReturnType<typeof approvedBrand>>=>({})),
     emptyBusinessLinks(locale).catch(()=>[]),
   ]);
-  const solutions=solutionsResult.entries;
+  const solutions=solutionCategories.map(category=>({title:solutionCategoryTitle(category,locale),id:category.id,icon:category.icon,items:solutionsForCategory(category.id).map(solution=>({title:solution.title,href:"/solutions/"+solution.slug,description:solution.tagline}))}));
   const nav=items.filter(item=>item.href&&item.verified).slice(0,3)
     .map(item=>({title:item.title,href:item.href!}));
   const assistantEnabled=Boolean(aiConfig());
@@ -69,7 +69,7 @@ export default async function LocaleLayout({children,params}:{children:ReactNode
     <Providers motion={appearance.motion}>
     <a className="skip" href="#main-content">{t.skip}</a>
     <Navigation locale={locale} custom={nav} immersive={experienceLinks(flags)} hidden={hidden} draftArtwork={localDrafts} approvedArtwork={brand.mark}
-      solutions={solutions.map(({slug,title})=>({title,href:"/solutions/"+slug}))}/>
+      solutions={solutions}/>
     {localDrafts&&<div className="preview-note">{t.preview}</div>}
     <main id="main-content" tabIndex={-1}>{children}</main>
     <Footer locale={locale} hidden={hidden} draftArtwork={localDrafts} approvedArtwork={brand.mark}/>

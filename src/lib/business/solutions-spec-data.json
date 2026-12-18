@@ -1,0 +1,2584 @@
+{
+  "megaMenu": {
+    "replace_existing_dropdown": true,
+    "main_navigation": {
+      "label": "Solutions",
+      "destination": "/solutions",
+      "separate_dropdown_toggle": true
+    },
+    "desktop": {
+      "type": "Wide enterprise mega menu",
+      "maximum_width": "1320px",
+      "category_columns": 3,
+      "category_rows": 2,
+      "open_on_hover": true,
+      "open_on_click": true,
+      "show_category_icons": true,
+      "show_all_solution_links": true,
+      "show_short_descriptions_where_space_allows": true,
+      "close_on_escape": true,
+      "close_on_outside_click": true,
+      "prevent_viewport_overflow": true,
+      "allow_internal_scrolling_on_short_viewports": true
+    },
+    "mobile": {
+      "type": "Expandable category accordions",
+      "show_all_categories": true,
+      "show_view_all_solutions_link": true,
+      "touch_friendly": true,
+      "preserve_mobile_navigation_structure": true
+    },
+    "header": {
+      "heading": "Explore Business Solutions",
+      "description": "Technology engineered around the challenges modern organizations face.",
+      "cta": "View All Solutions"
+    },
+    "footer": {
+      "heading": "Not sure where to start?",
+      "description": "Tell us about your business challenges and discover suitable technology solutions.",
+      "cta": "Find My Solution",
+      "destination": "/solutions#solution-finder"
+    },
+    "categories": [
+      {
+        "id": "enterprise-operations",
+        "title": "Enterprise & Operations",
+        "icon": "Building2",
+        "accent": "#60A5FA"
+      },
+      {
+        "id": "intelligence-automation",
+        "title": "Intelligence & Automation",
+        "icon": "BrainCircuit",
+        "accent": "#A78BFA"
+      },
+      {
+        "id": "commerce-customers",
+        "title": "Commerce & Customers",
+        "icon": "ShoppingCart",
+        "accent": "#FB923C"
+      },
+      {
+        "id": "workforce-productivity",
+        "title": "Workforce & Productivity",
+        "icon": "Users",
+        "accent": "#4ADE80"
+      },
+      {
+        "id": "assets-logistics",
+        "title": "Assets & Logistics",
+        "icon": "Truck",
+        "accent": "#22D3EE"
+      },
+      {
+        "id": "infrastructure-security",
+        "title": "Infrastructure & Security",
+        "icon": "ShieldCheck",
+        "accent": "#FBBF24"
+      }
+    ]
+  },
+  "hero": {
+    "eyebrow": "INTELLIGENT BUSINESS SOLUTIONS",
+    "heading": "Transform the way your business works.",
+    "accent_heading": "Connect. Automate. Accelerate.",
+    "description": "Bring your people, processes, resources and data together through intelligent digital solutions. From everyday business operations to enterprise-wide transformation, P-TENQ engineers technology that helps organizations operate with greater clarity, coordination and control.",
+    "primary_cta": {
+      "label": "Find Your Solution",
+      "destination": "#solution-finder"
+    },
+    "secondary_cta": {
+      "label": "Explore All Solutions",
+      "destination": "#all-solutions"
+    },
+    "layout": {
+      "desktop": "Two-column editorial hero",
+      "left": "Headline, supporting content and conversion buttons",
+      "right": "Interactive business operations command centre",
+      "mobile": "Stacked content and compact responsive dashboard",
+      "maximum_desktop_height": "760px"
+    },
+    "operations_command_centre": {
+      "title": "Business Operations Command Centre",
+      "label": "Interactive Demonstration",
+      "description": "Explore how connected business applications can provide operational visibility.",
+      "data_source": "Synthetic demonstration data",
+      "scenarios": [
+        {
+          "id": "enterprise",
+          "label": "Enterprise",
+          "metrics": [
+            {
+              "label": "Active workflows",
+              "value": 48
+            },
+            {
+              "label": "Pending approvals",
+              "value": 7
+            },
+            {
+              "label": "Completed tasks",
+              "value": 126
+            }
+          ],
+          "events": [
+            "Purchase request submitted",
+            "Manager approved request",
+            "Warehouse stock updated",
+            "Management report generated"
+          ]
+        },
+        {
+          "id": "construction",
+          "label": "Construction",
+          "metrics": [
+            {
+              "label": "Active projects",
+              "value": 5
+            },
+            {
+              "label": "Site personnel",
+              "value": 84
+            },
+            {
+              "label": "Equipment available",
+              "value": 18
+            }
+          ],
+          "events": [
+            "Site report submitted",
+            "Project milestone updated",
+            "Equipment allocated",
+            "Material request received"
+          ]
+        },
+        {
+          "id": "commerce",
+          "label": "Commerce",
+          "metrics": [
+            {
+              "label": "Sample orders",
+              "value": 184
+            },
+            {
+              "label": "Pending dispatch",
+              "value": 12
+            },
+            {
+              "label": "Low-stock products",
+              "value": 6
+            }
+          ],
+          "events": [
+            "Online order received",
+            "Sample payment confirmed",
+            "Inventory synchronized",
+            "Order prepared for dispatch"
+          ]
+        },
+        {
+          "id": "logistics",
+          "label": "Logistics",
+          "metrics": [
+            {
+              "label": "Vehicles available",
+              "value": 24
+            },
+            {
+              "label": "Active deliveries",
+              "value": 16
+            },
+            {
+              "label": "Completed trips",
+              "value": 92
+            }
+          ],
+          "events": [
+            "Vehicle assigned",
+            "Delivery dispatched",
+            "Trip status updated",
+            "Delivery completed"
+          ]
+        }
+      ],
+      "interactions": [
+        "Switch between industry scenarios",
+        "Inspect sample operational metrics",
+        "Filter sample events",
+        "Pause and resume simulated event activity",
+        "Display scenario-specific charts",
+        "Reset demonstration"
+      ],
+      "visual_elements": [
+        "Operational KPI cards",
+        "Compact trend chart",
+        "Activity feed",
+        "Connected module diagram",
+        "Scenario selector"
+      ],
+      "disclaimer": "Illustrative demonstration using synthetic data. Not connected to actual client systems."
+    }
+  },
+  "challenges": {
+    "section_id": "business-challenges",
+    "heading": "What would you like to improve?",
+    "description": "Start with your business challenge. Discover the technology that can help address it.",
+    "layout": "Interactive visual challenge cards",
+    "items": [
+      {
+        "title": "Reduce manual work",
+        "description": "Automate repetitive tasks, approval processes and administrative workflows.",
+        "icon": "Workflow",
+        "solution_slugs": [
+          "business-process-automation",
+          "document-intelligence"
+        ]
+      },
+      {
+        "title": "Improve business visibility",
+        "description": "Understand operational performance through connected dashboards and reporting.",
+        "icon": "ChartNoAxesCombined",
+        "solution_slugs": [
+          "business-intelligence-analytics",
+          "enterprise-resource-planning"
+        ]
+      },
+      {
+        "title": "Manage employees effectively",
+        "description": "Organize employee information, attendance, assignments and workforce schedules.",
+        "icon": "Users",
+        "solution_slugs": [
+          "human-resource-management",
+          "smart-attendance-workforce"
+        ]
+      },
+      {
+        "title": "Grow digital sales",
+        "description": "Connect customers with online storefronts, ordering systems and digital payment channels.",
+        "icon": "ShoppingCart",
+        "solution_slugs": [
+          "digital-commerce-payments",
+          "customer-relationship-management"
+        ]
+      },
+      {
+        "title": "Control stock and purchasing",
+        "description": "Track inventory, purchasing decisions and supplier activities.",
+        "icon": "Warehouse",
+        "solution_slugs": [
+          "smart-inventory-management",
+          "procurement-supply-chain"
+        ]
+      },
+      {
+        "title": "Connect office and field teams",
+        "description": "Improve coordination between project locations, field workers and management.",
+        "icon": "HardHat",
+        "solution_slugs": [
+          "project-site-management",
+          "field-service-management"
+        ]
+      },
+      {
+        "title": "Improve customer support",
+        "description": "Connect customer communication channels and intelligent knowledge assistants.",
+        "icon": "MessagesSquare",
+        "solution_slugs": [
+          "ai-business-assistants",
+          "omnichannel-customer-support"
+        ]
+      },
+      {
+        "title": "Protect your operations",
+        "description": "Strengthen access controls, infrastructure reliability and recovery preparedness.",
+        "icon": "ShieldCheck",
+        "solution_slugs": [
+          "cybersecurity-access-control",
+          "business-continuity-recovery"
+        ]
+      }
+    ]
+  },
+  "catalogue": {
+    "section_id": "all-solutions",
+    "heading": "A connected ecosystem of business solutions.",
+    "description": "Explore configurable technology solutions that address everyday operational challenges and support long-term business improvement.",
+    "total_solutions": 24,
+    "total_categories": 6,
+    "default_display": "All solutions",
+    "search_enabled": true,
+    "category_filtering_enabled": true,
+    "show_results_count": true,
+    "show_category_jump_links": true,
+    "search_placeholder": "Search by solution, capability or business challenge",
+    "cards": {
+      "desktop_columns": 3,
+      "tablet_columns": 2,
+      "mobile_columns": 1,
+      "image_aspect_ratio": "16:9",
+      "show_image": true,
+      "show_category": true,
+      "show_title": true,
+      "show_summary": true,
+      "show_three_capabilities": true,
+      "show_explore_button": true,
+      "equal_height": true,
+      "industry_accent_hover": true
+    },
+    "solutions": [
+      {
+        "id": "SOL-001",
+        "slug": "enterprise-resource-planning",
+        "category": "enterprise-operations",
+        "title": "Enterprise Resource Planning",
+        "short_title": "Enterprise ERP",
+        "icon": "Boxes",
+        "tagline": "One organization. One connected system.",
+        "summary": "Unify business departments, operational information and approval workflows through a centralized enterprise management platform.",
+        "challenge": "Many organizations operate with disconnected spreadsheets, duplicated records, departmental information silos and inconsistent reporting. Management struggles to obtain a coordinated view of business activities.",
+        "description": "P-TENQ can engineer integrated enterprise platforms that bring finance, employees, procurement, inventory, projects and administrative operations together. Each platform is designed around the organization's actual workflows and access requirements.",
+        "capabilities": [
+          "Centralized operational dashboard",
+          "Multi-department management",
+          "Multi-branch operations",
+          "Financial reporting and accounting integrations",
+          "Procurement and inventory integration",
+          "Employee management",
+          "Approval workflows",
+          "Role-based access control",
+          "Audit trails",
+          "Business reporting",
+          "Document management",
+          "Third-party system integration"
+        ],
+        "real_time_features": [
+          "Cross-department data synchronization",
+          "Approval status notifications",
+          "Operational dashboard updates",
+          "Transaction visibility",
+          "Exception notifications"
+        ],
+        "outcomes": [
+          "Reduced information duplication",
+          "Improved departmental coordination",
+          "More consistent operational records",
+          "Improved management visibility"
+        ],
+        "deliverables": [
+          "Enterprise requirements specification",
+          "Modular business platform",
+          "Role-based administration",
+          "Integration architecture",
+          "Reporting dashboard",
+          "Deployment and training documentation"
+        ],
+        "industries": [
+          "Engineering",
+          "Construction",
+          "Manufacturing",
+          "Corporate organizations",
+          "Retail"
+        ],
+        "visual": "Isometric enterprise ecosystem showing connected departments, data systems and management dashboard.",
+        "demo": "Interactive enterprise module explorer",
+        "related_solutions": [
+          "procurement-supply-chain",
+          "human-resource-management",
+          "business-intelligence-analytics"
+        ],
+        "cta": "Build Your Enterprise Platform"
+      },
+      {
+        "id": "SOL-002",
+        "slug": "business-process-automation",
+        "category": "enterprise-operations",
+        "title": "Business Process Automation",
+        "icon": "Workflow",
+        "tagline": "Stop repeating tasks that technology can handle.",
+        "summary": "Digitize repetitive business activities through automated workflows, approvals and intelligent notifications.",
+        "challenge": "Manual forms, paper approvals and repetitive administrative tasks consume productive employee time and make operational accountability difficult.",
+        "description": "We can design workflow automation systems that connect business activities, route information to the right people and reduce unnecessary manual intervention while retaining appropriate human approvals.",
+        "capabilities": [
+          "Digital forms",
+          "Automated approval workflows",
+          "Task assignment",
+          "Scheduled reporting",
+          "Email and messaging notifications",
+          "Workflow escalation",
+          "Recurring task automation",
+          "Electronic documentation",
+          "Departmental process integration",
+          "Human approval checkpoints"
+        ],
+        "real_time_features": [
+          "Approval status updates",
+          "Task assignment notifications",
+          "Escalation alerts",
+          "Workflow progress tracking"
+        ],
+        "outcomes": [
+          "Reduced repetitive administration",
+          "Improved approval coordination",
+          "Clearer workflow accountability"
+        ],
+        "deliverables": [
+          "Process discovery",
+          "Workflow diagrams",
+          "Automated business workflows",
+          "Notification configuration",
+          "Process documentation"
+        ],
+        "visual": "Connected business workflow moving from request through review, approval and completion.",
+        "demo": "Interactive approval workflow simulator",
+        "related_solutions": [
+          "document-intelligence",
+          "procurement-supply-chain",
+          "ai-business-assistants"
+        ],
+        "cta": "Automate Your Business"
+      },
+      {
+        "id": "SOL-003",
+        "slug": "project-site-management",
+        "category": "enterprise-operations",
+        "title": "Project & Site Management",
+        "icon": "HardHat",
+        "tagline": "Every project. Every location. One clear view.",
+        "summary": "Connect project schedules, field activities, employees, equipment and management reporting through integrated platforms.",
+        "challenge": "Project managers frequently rely on calls, spreadsheets and fragmented messages to understand what is happening across active sites.",
+        "description": "Create a digital command centre that helps project stakeholders coordinate tasks, report progress, manage resources and identify operational issues across multiple locations.",
+        "capabilities": [
+          "Project planning",
+          "Milestone tracking",
+          "Task management",
+          "Daily site reporting",
+          "Workforce allocation",
+          "Equipment allocation",
+          "Budget monitoring",
+          "Progress photographs",
+          "Issue tracking",
+          "Project documentation",
+          "Management reports",
+          "Mobile field access"
+        ],
+        "real_time_features": [
+          "Project progress updates",
+          "Site activity notifications",
+          "Task status synchronization",
+          "Resource assignment updates",
+          "Project issue alerts"
+        ],
+        "outcomes": [
+          "Improved project visibility",
+          "Better resource coordination",
+          "More structured project reporting",
+          "Stronger operational accountability"
+        ],
+        "deliverables": [
+          "Project management platform",
+          "Site reporting workflows",
+          "Resource management dashboard",
+          "Mobile-responsive field interface",
+          "Reporting and documentation"
+        ],
+        "visual": "Construction command centre showing connected project sites, cranes, employees and project analytics.",
+        "demo": "Interactive project milestone tracker",
+        "related_solutions": [
+          "field-service-management",
+          "asset-equipment-tracking",
+          "smart-attendance-workforce"
+        ],
+        "cta": "Connect Your Projects"
+      },
+      {
+        "id": "SOL-004",
+        "slug": "procurement-supply-chain",
+        "category": "enterprise-operations",
+        "title": "Procurement & Supply Chain",
+        "icon": "PackageCheck",
+        "tagline": "Control purchasing from request to delivery.",
+        "summary": "Organize purchasing requests, supplier relationships, approvals and goods receiving within one coordinated workflow.",
+        "challenge": "Unstructured purchasing can create delayed approvals, inconsistent supplier records, undocumented expenditure and limited stock visibility.",
+        "description": "Engineer procurement platforms that help organizations manage purchasing requirements, review supplier quotations, authorize expenditure and record goods received.",
+        "capabilities": [
+          "Purchase requisitions",
+          "Departmental approvals",
+          "Supplier management",
+          "Request for quotations",
+          "Quotation comparison",
+          "Purchase order management",
+          "Goods receiving",
+          "Supplier performance reporting",
+          "Invoice reconciliation",
+          "Budget monitoring",
+          "Inventory integration"
+        ],
+        "real_time_features": [
+          "Purchase request status",
+          "Approval notifications",
+          "Order status updates",
+          "Goods receiving notifications"
+        ],
+        "outcomes": [
+          "Improved purchasing transparency",
+          "Better expenditure visibility",
+          "More organized supplier management"
+        ],
+        "deliverables": [
+          "Procurement workflows",
+          "Supplier management module",
+          "Purchase order module",
+          "Receiving workflows",
+          "Procurement reports"
+        ],
+        "visual": "Connected supply chain with supplier, purchasing office, warehouse and digital purchase documentation.",
+        "demo": "Purchase requisition and goods receiving simulation",
+        "related_solutions": [
+          "enterprise-resource-planning",
+          "smart-inventory-management",
+          "business-process-automation"
+        ],
+        "cta": "Modernize Your Procurement"
+      },
+      {
+        "id": "SOL-005",
+        "slug": "ai-business-assistants",
+        "category": "intelligence-automation",
+        "title": "AI-Powered Business Assistants",
+        "icon": "Bot",
+        "tagline": "Your business knowledge, within reach.",
+        "summary": "Connect intelligent conversational assistants with approved organizational information and authorized business workflows.",
+        "challenge": "Employees and customers repeatedly ask similar questions, while important business information is scattered across documents and disconnected systems.",
+        "description": "Build intelligent assistants that help users retrieve business information, navigate internal resources and complete supported tasks through natural conversational interfaces.",
+        "capabilities": [
+          "Internal knowledge assistants",
+          "Customer support chatbots",
+          "Employee onboarding assistants",
+          "Document-based question answering",
+          "Multilingual assistance",
+          "AI API integration",
+          "Knowledge retrieval",
+          "Human escalation",
+          "Conversation history",
+          "Authorized business system integration",
+          "AI response evaluation"
+        ],
+        "real_time_features": [
+          "Interactive conversations",
+          "Authorized information retrieval",
+          "Context-aware responses",
+          "Support escalation notifications"
+        ],
+        "outcomes": [
+          "Improved information accessibility",
+          "Reduced repetitive enquiries",
+          "More coordinated customer assistance"
+        ],
+        "deliverables": [
+          "AI assistant interface",
+          "Knowledge integration architecture",
+          "Access control configuration",
+          "Evaluation framework",
+          "Operational documentation"
+        ],
+        "visual": "Intelligent AI interface connected to enterprise documents, databases and customer communication channels.",
+        "demo": "Sample business knowledge assistant",
+        "related_solutions": [
+          "document-intelligence",
+          "omnichannel-customer-support",
+          "business-process-automation"
+        ],
+        "disclaimer": "AI responses require suitable validation and human oversight.",
+        "cta": "Build Your Intelligent Assistant"
+      },
+      {
+        "id": "SOL-006",
+        "slug": "business-intelligence-analytics",
+        "category": "intelligence-automation",
+        "title": "Business Intelligence & Analytics",
+        "short_title": "Business Intelligence",
+        "icon": "ChartNoAxesCombined",
+        "tagline": "Turn business information into meaningful insight.",
+        "summary": "Transform operational information into interactive dashboards, reporting systems and decision-support tools.",
+        "challenge": "Business leaders cannot make timely decisions when information is fragmented, inconsistent or dependent on manually created reports.",
+        "description": "Develop reporting and analytical platforms that organize information from approved business systems and present it through useful visualizations and operational indicators.",
+        "capabilities": [
+          "Executive dashboards",
+          "Sales analytics",
+          "Financial reporting",
+          "Operational performance monitoring",
+          "Inventory analytics",
+          "Departmental reporting",
+          "Interactive visualization",
+          "Custom KPI dashboards",
+          "Data integration",
+          "Report exports",
+          "Trend comparison"
+        ],
+        "real_time_features": [
+          "Live or periodically refreshed indicators",
+          "Operational threshold notifications",
+          "Interactive data filtering",
+          "Management reporting updates"
+        ],
+        "outcomes": [
+          "Better business visibility",
+          "Faster access to information",
+          "More informed planning",
+          "Improved reporting consistency"
+        ],
+        "deliverables": [
+          "Data model",
+          "Business dashboard",
+          "Reporting architecture",
+          "Data integration workflows",
+          "Analytics documentation"
+        ],
+        "visual": "Executive business intelligence dashboard with interactive charts and connected operational metrics.",
+        "demo": "Interactive sales, operations and expenditure analytics",
+        "related_solutions": [
+          "predictive-analytics",
+          "enterprise-resource-planning",
+          "smart-inventory-management"
+        ],
+        "cta": "Unlock Your Business Data"
+      },
+      {
+        "id": "SOL-007",
+        "slug": "document-intelligence",
+        "category": "intelligence-automation",
+        "title": "Document Intelligence",
+        "icon": "FileSearch",
+        "tagline": "Make your documents work for you.",
+        "summary": "Convert scattered documents into structured, searchable and manageable business information.",
+        "challenge": "Paper records, invoices, reports and contracts are frequently difficult to organize, search and process.",
+        "description": "Create digital document platforms that help organizations classify documents, retrieve approved information and reduce repetitive data extraction tasks.",
+        "capabilities": [
+          "Document digitization",
+          "Text extraction",
+          "Invoice data extraction",
+          "Document classification",
+          "Searchable repositories",
+          "Document version management",
+          "Approval workflows",
+          "Metadata management",
+          "Access restrictions",
+          "Human verification"
+        ],
+        "real_time_features": [
+          "Document processing updates",
+          "New document alerts",
+          "Verification queue updates",
+          "Interactive document search"
+        ],
+        "outcomes": [
+          "Improved information retrieval",
+          "Reduced document handling effort",
+          "More organized digital records"
+        ],
+        "deliverables": [
+          "Document management architecture",
+          "Searchable document repository",
+          "Processing workflow",
+          "Verification interface",
+          "Access management"
+        ],
+        "visual": "Digital document processing pipeline transforming sample invoices and reports into structured information.",
+        "demo": "Sample invoice extraction and verification",
+        "related_solutions": [
+          "ai-business-assistants",
+          "business-process-automation",
+          "digital-workplace-collaboration"
+        ],
+        "cta": "Digitize Your Business Documents"
+      },
+      {
+        "id": "SOL-008",
+        "slug": "predictive-analytics",
+        "category": "intelligence-automation",
+        "title": "Predictive Analytics & Decision Support",
+        "icon": "TrendingUp",
+        "tagline": "Prepare for what comes next.",
+        "summary": "Use appropriate historical information and analytical models to support forecasting and operational planning.",
+        "challenge": "Organizations frequently respond to operational problems after they occur rather than identifying patterns that could support earlier planning.",
+        "description": "Design analytical systems that use suitable business data to generate forecasts, compare scenarios and identify potentially important operational patterns.",
+        "capabilities": [
+          "Sales forecasting",
+          "Demand forecasting",
+          "Inventory replenishment planning",
+          "Historical trend analysis",
+          "Anomaly detection",
+          "Maintenance planning",
+          "Scenario comparison",
+          "Forecast evaluation",
+          "Confidence range visualization"
+        ],
+        "real_time_features": [
+          "Refreshed analytical indicators",
+          "Threshold alerts",
+          "Anomaly notifications where supported",
+          "Interactive scenario comparison"
+        ],
+        "outcomes": [
+          "Improved planning",
+          "Earlier identification of potential issues",
+          "Better resource allocation"
+        ],
+        "deliverables": [
+          "Data readiness assessment",
+          "Analytical model",
+          "Forecast dashboard",
+          "Evaluation documentation",
+          "Model limitations"
+        ],
+        "visual": "Futuristic analytical dashboard showing historical trends, forecasts and confidence intervals.",
+        "demo": "Interactive demand forecast using sample data",
+        "related_solutions": [
+          "business-intelligence-analytics",
+          "smart-inventory-management",
+          "iot-remote-monitoring"
+        ],
+        "disclaimer": "Forecast reliability depends on data quality and model validation.",
+        "cta": "Explore Predictive Intelligence"
+      },
+      {
+        "id": "SOL-009",
+        "slug": "digital-commerce-payments",
+        "category": "commerce-customers",
+        "title": "Digital Commerce & Payments",
+        "icon": "CreditCard",
+        "tagline": "Sell anywhere. Manage everything together.",
+        "summary": "Connect online shopping, customer ordering, inventory and supported payment providers through coordinated commerce platforms.",
+        "challenge": "Businesses using disconnected sales channels often struggle with order management, payment reconciliation and stock availability.",
+        "description": "Create modern e-commerce and digital sales platforms that help businesses manage products, receive customer orders and integrate suitable digital payment systems.",
+        "capabilities": [
+          "Online storefronts",
+          "Product catalogues",
+          "Shopping cart",
+          "Checkout workflows",
+          "Mobile money integration",
+          "Card payment integration",
+          "Order management",
+          "Customer accounts",
+          "Loyalty programmes",
+          "Inventory synchronization",
+          "Payment reconciliation"
+        ],
+        "real_time_features": [
+          "Order notifications",
+          "Verified payment status",
+          "Inventory availability",
+          "Order progress updates"
+        ],
+        "outcomes": [
+          "Expanded digital sales opportunities",
+          "Improved transaction visibility",
+          "More coordinated customer ordering"
+        ],
+        "deliverables": [
+          "Commerce platform",
+          "Product administration",
+          "Order management",
+          "Payment provider integration",
+          "Customer experience"
+        ],
+        "visual": "Modern digital storefront connected to shopping, payment and inventory systems.",
+        "demo": "Simulated checkout and order fulfilment",
+        "related_solutions": [
+          "smart-inventory-management",
+          "customer-relationship-management",
+          "business-intelligence-analytics"
+        ],
+        "cta": "Launch Your Commerce Platform"
+      },
+      {
+        "id": "SOL-010",
+        "slug": "customer-relationship-management",
+        "category": "commerce-customers",
+        "title": "Customer Relationship Management",
+        "short_title": "Customer CRM",
+        "icon": "Contact",
+        "tagline": "Know your customers. Strengthen your relationships.",
+        "summary": "Centralize customer records, sales opportunities, communication history and customer engagement workflows.",
+        "challenge": "Customer information is often spread across personal phones, spreadsheets, email accounts and messaging applications.",
+        "description": "Build customer management platforms that help teams organize customer information, coordinate follow-ups and understand sales activity.",
+        "capabilities": [
+          "Customer profiles",
+          "Lead management",
+          "Sales pipeline",
+          "Communication history",
+          "Follow-up scheduling",
+          "Customer segmentation",
+          "Customer loyalty",
+          "Contact management",
+          "Sales team coordination",
+          "Sales reporting"
+        ],
+        "real_time_features": [
+          "Lead assignment notifications",
+          "Sales pipeline updates",
+          "Customer activity reporting",
+          "Follow-up reminders"
+        ],
+        "outcomes": [
+          "Better customer organization",
+          "Improved follow-up coordination",
+          "Clearer sales visibility"
+        ],
+        "deliverables": [
+          "CRM platform",
+          "Customer database",
+          "Sales pipeline dashboard",
+          "Reporting tools",
+          "User access controls"
+        ],
+        "visual": "Customer relationship platform connecting leads, contacts, sales pipeline and customer interactions.",
+        "demo": "Interactive sales pipeline with sample leads",
+        "related_solutions": [
+          "digital-commerce-payments",
+          "omnichannel-customer-support",
+          "business-intelligence-analytics"
+        ],
+        "cta": "Transform Customer Management"
+      },
+      {
+        "id": "SOL-011",
+        "slug": "omnichannel-customer-support",
+        "category": "commerce-customers",
+        "title": "Omnichannel Customer Support",
+        "icon": "MessagesSquare",
+        "tagline": "Every conversation. One connected experience.",
+        "summary": "Bring supported customer communication channels into a coordinated service and support environment.",
+        "challenge": "Customer messages arriving through different channels can lead to missed enquiries, duplicated responses and inconsistent assistance.",
+        "description": "Connect supported communication platforms with centralized enquiry management, assigned responsibilities, intelligent assistance and human support workflows.",
+        "capabilities": [
+          "Website chat",
+          "WhatsApp Business integration",
+          "Email support integration",
+          "Support tickets",
+          "Conversation assignment",
+          "Response templates",
+          "Knowledge-base integration",
+          "Human escalation",
+          "Support reporting",
+          "Customer communication history"
+        ],
+        "real_time_features": [
+          "Incoming message notifications",
+          "Support queue updates",
+          "Conversation status",
+          "Agent assignment events"
+        ],
+        "outcomes": [
+          "Reduced missed enquiries",
+          "Improved response coordination",
+          "More organized support operations"
+        ],
+        "deliverables": [
+          "Unified support interface",
+          "Communication integrations",
+          "Ticket management",
+          "Access controls",
+          "Support reports"
+        ],
+        "visual": "Unified communication dashboard connecting WhatsApp, web chat, email and support tickets.",
+        "demo": "Interactive sample customer support inbox",
+        "related_solutions": [
+          "ai-business-assistants",
+          "customer-relationship-management",
+          "business-process-automation"
+        ],
+        "cta": "Connect Your Customer Channels"
+      },
+      {
+        "id": "SOL-012",
+        "slug": "booking-reservation-systems",
+        "category": "commerce-customers",
+        "title": "Booking & Reservation Systems",
+        "icon": "CalendarCheck",
+        "tagline": "Make availability accessible.",
+        "summary": "Organize appointments, reservations, available resources and customer confirmations through digital scheduling platforms.",
+        "challenge": "Manual booking processes can create double bookings, scheduling conflicts and inconsistent communication.",
+        "description": "Engineer booking platforms that allow customers to explore availability, make supported reservations and receive appropriate confirmations.",
+        "capabilities": [
+          "Appointment booking",
+          "Restaurant reservations",
+          "Hotel reservation workflows",
+          "Service scheduling",
+          "Availability management",
+          "Customer reminders",
+          "Cancellation management",
+          "Calendar integration",
+          "Payment integration",
+          "Booking administration"
+        ],
+        "real_time_features": [
+          "Availability updates",
+          "Booking confirmations",
+          "Cancellation notifications",
+          "Schedule synchronization"
+        ],
+        "outcomes": [
+          "Reduced scheduling conflicts",
+          "Improved booking convenience",
+          "Better availability visibility"
+        ],
+        "deliverables": [
+          "Booking platform",
+          "Availability management",
+          "Customer booking interface",
+          "Administrative calendar",
+          "Notification workflows"
+        ],
+        "visual": "Premium digital booking calendar with available time slots, customer confirmations and scheduling controls.",
+        "demo": "Interactive sample appointment reservation",
+        "related_solutions": [
+          "digital-commerce-payments",
+          "customer-relationship-management"
+        ],
+        "cta": "Build Your Booking System"
+      },
+      {
+        "id": "SOL-013",
+        "slug": "human-resource-management",
+        "category": "workforce-productivity",
+        "title": "Human Resource Management",
+        "icon": "UsersRound",
+        "tagline": "Put your people at the centre of operations.",
+        "summary": "Centralize employee information, administrative activities and structured human resource workflows.",
+        "challenge": "Employee records, leave requests and departmental information are often maintained across disconnected files and manual processes.",
+        "description": "Build workforce administration platforms that help organizations manage employee records, employee requests and approved HR activities.",
+        "capabilities": [
+          "Employee records",
+          "Department management",
+          "Employee onboarding",
+          "Leave management",
+          "Employee self-service",
+          "Performance review workflows",
+          "Payroll system integration",
+          "Document management",
+          "HR communications",
+          "Workforce reporting"
+        ],
+        "real_time_features": [
+          "Employee request updates",
+          "Leave approval notifications",
+          "Departmental workforce summaries",
+          "HR administrative notifications"
+        ],
+        "outcomes": [
+          "Improved employee information management",
+          "Reduced administrative workload",
+          "More organized HR services"
+        ],
+        "deliverables": [
+          "HR management platform",
+          "Employee portal",
+          "Approval workflows",
+          "Role-based administration",
+          "HR reports"
+        ],
+        "visual": "Modern workforce management dashboard with employee records, department structure and leave calendar.",
+        "demo": "Employee leave request and approval simulation",
+        "related_solutions": [
+          "smart-attendance-workforce",
+          "digital-workplace-collaboration"
+        ],
+        "cta": "Modernize Your HR Operations"
+      },
+      {
+        "id": "SOL-014",
+        "slug": "smart-attendance-workforce",
+        "category": "workforce-productivity",
+        "title": "Smart Attendance & Workforce",
+        "icon": "Fingerprint",
+        "tagline": "Accountability with clarity and fairness.",
+        "summary": "Digitize employee attendance, shift schedules and timesheet workflows through transparent workforce systems.",
+        "challenge": "Paper attendance registers and manual timesheet reconciliation make workforce management time-consuming and inconsistent.",
+        "description": "Develop workforce attendance platforms with suitable access restrictions, transparent monitoring policies and authorized employee check-in mechanisms.",
+        "capabilities": [
+          "Employee check-in",
+          "QR attendance",
+          "Authorized site-based attendance",
+          "Shift scheduling",
+          "Timesheet management",
+          "Attendance reporting",
+          "Overtime records",
+          "Supervisor approval",
+          "Attendance exceptions",
+          "Workforce availability"
+        ],
+        "real_time_features": [
+          "Check-in status",
+          "Shift availability",
+          "Attendance summaries",
+          "Attendance exception notifications"
+        ],
+        "privacy_requirements": [
+          "No covert employee surveillance",
+          "Appropriate employee notice",
+          "Data minimization",
+          "Restricted location information",
+          "Appropriate retention policies"
+        ],
+        "outcomes": [
+          "More consistent attendance records",
+          "Better workforce planning",
+          "Simplified timesheet reconciliation"
+        ],
+        "deliverables": [
+          "Attendance platform",
+          "Employee check-in interface",
+          "Supervisor dashboard",
+          "Timesheet workflows",
+          "Privacy and access configuration"
+        ],
+        "visual": "Workforce attendance interface with shift schedules and authorized site check-in summaries.",
+        "demo": "Interactive employee attendance simulation",
+        "related_solutions": [
+          "human-resource-management",
+          "project-site-management",
+          "field-service-management"
+        ],
+        "cta": "Digitize Workforce Management"
+      },
+      {
+        "id": "SOL-015",
+        "slug": "field-service-management",
+        "category": "workforce-productivity",
+        "title": "Field Service Management",
+        "icon": "MapPin",
+        "tagline": "Connect the office with the work happening outside.",
+        "summary": "Coordinate field assignments, work orders, site documentation and operational reporting through connected mobile systems.",
+        "challenge": "Field teams rely heavily on calls and scattered messages, leaving management without reliable work-order information.",
+        "description": "Engineer connected field management systems that help supervisors assign tasks, coordinate technicians and review completed field activities.",
+        "capabilities": [
+          "Work order management",
+          "Technician scheduling",
+          "Field assignments",
+          "Site documentation",
+          "Mobile work reports",
+          "Equipment allocation",
+          "Offline-capable workflows",
+          "Supervisor approvals",
+          "Job completion records",
+          "Service reporting"
+        ],
+        "real_time_features": [
+          "Assignment notifications",
+          "Job status updates",
+          "Field issue reporting",
+          "Authorized operational visibility"
+        ],
+        "outcomes": [
+          "Improved field coordination",
+          "Faster operational reporting",
+          "Clearer work-order accountability"
+        ],
+        "deliverables": [
+          "Field service platform",
+          "Mobile work interface",
+          "Assignment dashboard",
+          "Reporting workflows",
+          "Supervisor controls"
+        ],
+        "visual": "Connected field technicians using mobile work orders and a central dispatch dashboard.",
+        "demo": "Interactive field work-order assignment",
+        "related_solutions": [
+          "project-site-management",
+          "fleet-dispatch-management",
+          "asset-equipment-tracking"
+        ],
+        "cta": "Connect Your Field Operations"
+      },
+      {
+        "id": "SOL-016",
+        "slug": "digital-workplace-collaboration",
+        "category": "workforce-productivity",
+        "title": "Digital Workplace & Collaboration",
+        "icon": "PanelsTopLeft",
+        "tagline": "Bring your workplace together.",
+        "summary": "Connect teams, organizational resources, documents and collaborative activities through a unified digital workplace.",
+        "challenge": "Employees often depend on disconnected tools for announcements, document sharing, meeting schedules and internal requests.",
+        "description": "Create internal digital workspaces that organize organizational information and provide convenient access to shared resources and approved employee workflows.",
+        "capabilities": [
+          "Employee portals",
+          "Department workspaces",
+          "Task management",
+          "Shared calendars",
+          "Internal announcements",
+          "Document libraries",
+          "Resource directories",
+          "Team collaboration",
+          "Employee requests",
+          "Internal knowledge management"
+        ],
+        "real_time_features": [
+          "Task status updates",
+          "Team notifications",
+          "Internal announcement delivery",
+          "Collaborative workflow updates"
+        ],
+        "outcomes": [
+          "Improved team coordination",
+          "More accessible organizational information",
+          "Reduced tool fragmentation"
+        ],
+        "deliverables": [
+          "Digital workplace",
+          "Employee workspace",
+          "Document sharing workflows",
+          "Task management",
+          "Access management"
+        ],
+        "visual": "Connected digital workplace with team collaboration, documents, calendars and tasks.",
+        "demo": "Interactive sample team workspace",
+        "related_solutions": [
+          "human-resource-management",
+          "document-intelligence",
+          "ai-business-assistants"
+        ],
+        "cta": "Build Your Digital Workplace"
+      },
+      {
+        "id": "SOL-017",
+        "slug": "fleet-dispatch-management",
+        "category": "assets-logistics",
+        "title": "Fleet & Dispatch Management",
+        "icon": "Truck",
+        "tagline": "Every vehicle. Every delivery. Connected.",
+        "summary": "Manage vehicles, trips, drivers and dispatch activities through centralized fleet operations platforms.",
+        "challenge": "Fleet operators struggle to coordinate vehicle availability, trip assignments, fuel records and delivery progress.",
+        "description": "Build fleet management platforms integrating supported tracking hardware, dispatch workflows and maintenance records to improve authorized operational visibility.",
+        "capabilities": [
+          "Vehicle registration",
+          "Driver management",
+          "Dispatch scheduling",
+          "Trip management",
+          "Compatible GPS tracking integration",
+          "Fuel records",
+          "Maintenance scheduling",
+          "Delivery confirmation",
+          "Vehicle availability",
+          "Fleet analytics"
+        ],
+        "real_time_features": [
+          "Supported vehicle location updates",
+          "Dispatch status notifications",
+          "Delivery progress",
+          "Vehicle availability updates"
+        ],
+        "outcomes": [
+          "Improved fleet visibility",
+          "Better dispatch coordination",
+          "More organized maintenance records"
+        ],
+        "deliverables": [
+          "Fleet operations platform",
+          "Dispatch dashboard",
+          "Driver interface",
+          "Supported tracking integration",
+          "Fleet reports"
+        ],
+        "visual": "Connected fleet dashboard with delivery vehicles, route planning and operational indicators.",
+        "demo": "Simulated fleet dispatch map",
+        "related_solutions": [
+          "asset-equipment-tracking",
+          "field-service-management",
+          "iot-remote-monitoring"
+        ],
+        "cta": "Connect Your Fleet"
+      },
+      {
+        "id": "SOL-018",
+        "slug": "smart-inventory-management",
+        "category": "assets-logistics",
+        "title": "Smart Inventory Management",
+        "icon": "Warehouse",
+        "tagline": "Know what you have and when to replenish it.",
+        "summary": "Digitize stock management across stores, warehouses and business locations through connected inventory workflows.",
+        "challenge": "Manual stock records can result in discrepancies, unnecessary purchasing, product shortages and slow reconciliation.",
+        "description": "Develop inventory systems that help businesses manage stock movement, monitor availability and coordinate replenishment across operational locations.",
+        "capabilities": [
+          "Product management",
+          "Stock receiving",
+          "Stock issuing",
+          "Barcode and QR integration",
+          "Multi-location inventory",
+          "Stock transfers",
+          "Reorder thresholds",
+          "Batch management",
+          "Expiry tracking",
+          "Inventory reconciliation",
+          "Stock movement history"
+        ],
+        "real_time_features": [
+          "Stock level updates",
+          "Low-stock notifications",
+          "Inventory availability",
+          "Warehouse transaction visibility"
+        ],
+        "outcomes": [
+          "Improved stock visibility",
+          "Reduced record discrepancies",
+          "Better replenishment planning"
+        ],
+        "deliverables": [
+          "Inventory management platform",
+          "Product catalogue",
+          "Warehouse workflows",
+          "Stock reporting",
+          "Alert configuration"
+        ],
+        "visual": "Intelligent warehouse with digital product tracking, barcode scanning and stock analytics.",
+        "demo": "Interactive sample stock receiving and sales simulation",
+        "related_solutions": [
+          "procurement-supply-chain",
+          "digital-commerce-payments",
+          "business-intelligence-analytics"
+        ],
+        "cta": "Take Control of Your Inventory"
+      },
+      {
+        "id": "SOL-019",
+        "slug": "asset-equipment-tracking",
+        "category": "assets-logistics",
+        "title": "Asset & Equipment Tracking",
+        "icon": "Wrench",
+        "tagline": "Account for every important business asset.",
+        "summary": "Manage equipment ownership, assignments, condition records and maintenance activities through digital asset registers.",
+        "challenge": "Organizations lose visibility into equipment availability, asset movements, maintenance requirements and lifecycle costs.",
+        "description": "Build asset management platforms that organize equipment information and support accountable assignments, movement records and maintenance planning.",
+        "capabilities": [
+          "Digital asset registers",
+          "QR asset identification",
+          "Equipment assignment",
+          "Asset transfer records",
+          "Condition assessments",
+          "Maintenance scheduling",
+          "Asset availability",
+          "Equipment documentation",
+          "Asset lifecycle reporting",
+          "Maintenance history"
+        ],
+        "real_time_features": [
+          "Assignment status updates",
+          "Equipment availability",
+          "Maintenance reminders",
+          "Condition report notifications"
+        ],
+        "outcomes": [
+          "Improved asset accountability",
+          "More organized maintenance records",
+          "Better resource planning"
+        ],
+        "deliverables": [
+          "Asset register",
+          "Equipment management module",
+          "Assignment workflows",
+          "Maintenance dashboard",
+          "Asset reports"
+        ],
+        "visual": "Industrial equipment and business assets connected to a digital tracking and maintenance dashboard.",
+        "demo": "Equipment allocation and maintenance simulation",
+        "related_solutions": [
+          "fleet-dispatch-management",
+          "project-site-management",
+          "iot-remote-monitoring"
+        ],
+        "cta": "Manage Your Business Assets"
+      },
+      {
+        "id": "SOL-020",
+        "slug": "iot-remote-monitoring",
+        "category": "assets-logistics",
+        "title": "IoT & Remote Monitoring",
+        "icon": "RadioTower",
+        "tagline": "Connect physical environments with digital intelligence.",
+        "summary": "Integrate compatible sensors and connected devices to improve visibility into equipment and environmental conditions.",
+        "challenge": "Equipment conditions, connectivity problems and environmental changes can go unnoticed until they disrupt operations.",
+        "description": "Design remote monitoring systems that integrate appropriate hardware, telemetry services and operational alerts according to project requirements.",
+        "capabilities": [
+          "Sensor integration",
+          "Device monitoring",
+          "Temperature monitoring",
+          "Equipment telemetry",
+          "Environmental monitoring",
+          "Connectivity monitoring",
+          "Threshold alerts",
+          "IoT gateway integration",
+          "Historical data recording",
+          "Telemetry visualization"
+        ],
+        "real_time_features": [
+          "Supported sensor measurements",
+          "Device connectivity status",
+          "Threshold notifications",
+          "Equipment condition updates"
+        ],
+        "outcomes": [
+          "Earlier awareness of abnormal conditions",
+          "Improved remote visibility",
+          "Better maintenance planning"
+        ],
+        "deliverables": [
+          "Monitoring architecture",
+          "Compatible device integration",
+          "Telemetry dashboard",
+          "Alert configuration",
+          "Infrastructure documentation"
+        ],
+        "visual": "Industrial IoT sensors, connected equipment and remote telemetry dashboard.",
+        "demo": "Simulated sensor monitoring with adjustable readings",
+        "related_solutions": [
+          "asset-equipment-tracking",
+          "predictive-analytics",
+          "connected-it-infrastructure"
+        ],
+        "disclaimer": "Implementation depends on compatible hardware, connectivity and approved monitoring requirements.",
+        "cta": "Explore Connected Monitoring"
+      },
+      {
+        "id": "SOL-021",
+        "slug": "connected-it-infrastructure",
+        "category": "infrastructure-security",
+        "title": "Connected IT Infrastructure",
+        "icon": "Network",
+        "tagline": "A stronger foundation for digital operations.",
+        "summary": "Modernize business networks, servers and workplace technology to support dependable connectivity and administration.",
+        "challenge": "Inconsistent networking, unmanaged computers and poorly organized infrastructure disrupt everyday business activities.",
+        "description": "Design connected infrastructure environments that support authorized users, centralized administration and appropriate network visibility.",
+        "capabilities": [
+          "Office network design",
+          "Wireless networking",
+          "Server configuration",
+          "Centralized user management",
+          "Workstation integration",
+          "Multi-site connectivity",
+          "Network monitoring",
+          "Network documentation",
+          "Infrastructure troubleshooting",
+          "Access management"
+        ],
+        "real_time_features": [
+          "Network availability",
+          "Device status",
+          "Connectivity alerts",
+          "Infrastructure issue reporting"
+        ],
+        "outcomes": [
+          "Improved connectivity",
+          "Better infrastructure visibility",
+          "More organized IT administration"
+        ],
+        "deliverables": [
+          "Infrastructure assessment",
+          "Network architecture",
+          "Configuration documentation",
+          "Monitoring setup",
+          "Maintenance recommendations"
+        ],
+        "visual": "Connected enterprise office network with servers, workstations, switches and infrastructure monitoring.",
+        "demo": "Interactive network topology explorer",
+        "related_solutions": [
+          "cloud-digital-modernization",
+          "cybersecurity-access-control",
+          "business-continuity-recovery"
+        ],
+        "cta": "Strengthen Your IT Foundation"
+      },
+      {
+        "id": "SOL-022",
+        "slug": "cloud-digital-modernization",
+        "category": "infrastructure-security",
+        "title": "Cloud & Digital Modernization",
+        "icon": "Cloud",
+        "tagline": "Move beyond outdated technology.",
+        "summary": "Modernize business applications and infrastructure through appropriate cloud adoption and maintainable deployment environments.",
+        "challenge": "Legacy systems and isolated infrastructure make application maintenance, integrations and technology improvements difficult.",
+        "description": "Help organizations evaluate existing technology and implement suitable modernization, migration and cloud deployment strategies.",
+        "capabilities": [
+          "Cloud readiness assessment",
+          "Application modernization",
+          "Legacy system migration",
+          "Database migration",
+          "Containerization",
+          "Deployment automation",
+          "Application monitoring",
+          "Cloud resource organization",
+          "Environment configuration",
+          "Infrastructure documentation"
+        ],
+        "real_time_features": [
+          "Deployment status",
+          "Application health indicators",
+          "Infrastructure metrics",
+          "Operational notifications"
+        ],
+        "outcomes": [
+          "Improved system maintainability",
+          "More consistent deployment workflows",
+          "Better infrastructure flexibility"
+        ],
+        "deliverables": [
+          "Modernization roadmap",
+          "Cloud architecture",
+          "Deployment environment",
+          "Application migration",
+          "Rollback documentation"
+        ],
+        "visual": "Cloud architecture connecting containerized applications, databases and deployment pipelines.",
+        "demo": "Interactive application deployment architecture",
+        "related_solutions": [
+          "connected-it-infrastructure",
+          "business-continuity-recovery",
+          "enterprise-resource-planning"
+        ],
+        "cta": "Modernize Your Digital Environment"
+      },
+      {
+        "id": "SOL-023",
+        "slug": "cybersecurity-access-control",
+        "category": "infrastructure-security",
+        "title": "Cybersecurity & Access Control",
+        "icon": "ShieldCheck",
+        "tagline": "Protect access. Protect information. Protect operations.",
+        "summary": "Strengthen digital systems through responsible security engineering, authorized assessments and appropriate access controls.",
+        "challenge": "Weak authentication, outdated configurations and inconsistent access management expose businesses to avoidable security risks.",
+        "description": "Implement appropriate application and infrastructure security measures, assess authorized environments and improve organizational access governance.",
+        "capabilities": [
+          "Secure authentication",
+          "Multi-factor authentication",
+          "Role-based access control",
+          "Authorized security assessments",
+          "Application hardening",
+          "API protection",
+          "Database access controls",
+          "Audit logging",
+          "Security configuration",
+          "Incident management workflows"
+        ],
+        "real_time_features": [
+          "Authentication event visibility",
+          "Supported security notifications",
+          "Access audit updates",
+          "Incident status reporting"
+        ],
+        "outcomes": [
+          "Stronger access governance",
+          "Improved security visibility",
+          "Reduced exposure to common weaknesses"
+        ],
+        "deliverables": [
+          "Security assessment",
+          "Remediation plan",
+          "Implemented approved protections",
+          "Verification testing",
+          "Security documentation"
+        ],
+        "visual": "Layered secure business infrastructure with identity management, protected applications and access boundaries.",
+        "demo": "Simulated security event dashboard",
+        "related_solutions": [
+          "connected-it-infrastructure",
+          "business-continuity-recovery",
+          "cloud-digital-modernization"
+        ],
+        "disclaimer": "All security assessments require authorization. Complete protection cannot be guaranteed.",
+        "cta": "Strengthen Your Business Security"
+      },
+      {
+        "id": "SOL-024",
+        "slug": "business-continuity-recovery",
+        "category": "infrastructure-security",
+        "title": "Business Continuity & Disaster Recovery",
+        "icon": "DatabaseBackup",
+        "tagline": "Be prepared when technology fails.",
+        "summary": "Prepare for operational interruptions through organized backup, recovery and business continuity strategies.",
+        "challenge": "Unexpected system failures, accidental deletions and infrastructure incidents can interrupt essential business activities.",
+        "description": "Help organizations identify critical systems, organize backup strategies and establish tested recovery procedures appropriate to their operational requirements.",
+        "capabilities": [
+          "Critical system assessment",
+          "Backup strategy development",
+          "Automated backup integration",
+          "Disaster recovery planning",
+          "Data restoration procedures",
+          "Recovery testing",
+          "Incident response planning",
+          "Recovery documentation",
+          "Continuity planning",
+          "System dependency assessment"
+        ],
+        "real_time_features": [
+          "Backup completion notifications",
+          "Availability monitoring",
+          "Failure alerts",
+          "Recovery workflow status"
+        ],
+        "outcomes": [
+          "Improved recovery preparedness",
+          "Better understanding of operational dependencies",
+          "Reduced risk of avoidable data loss"
+        ],
+        "deliverables": [
+          "Continuity assessment",
+          "Backup architecture",
+          "Recovery plan",
+          "Recovery testing documentation",
+          "Operational instructions"
+        ],
+        "visual": "Resilient infrastructure with protected backups, redundant data paths and recovery management.",
+        "demo": "Interactive backup and restoration status simulation",
+        "related_solutions": [
+          "cybersecurity-access-control",
+          "cloud-digital-modernization",
+          "connected-it-infrastructure"
+        ],
+        "cta": "Protect Your Business Continuity"
+      }
+    ]
+  },
+  "detail": {
+    "enabled": true,
+    "generate_all_24": true,
+    "public_access": true,
+    "database_required": false,
+    "route": "/solutions/[slug]",
+    "layout": [
+      {
+        "section": "Hero",
+        "requirements": [
+          "Solution-specific headline",
+          "Business-focused tagline",
+          "Concise summary",
+          "Unique visual",
+          "Request This Solution button"
+        ]
+      },
+      {
+        "section": "The Business Challenge",
+        "requirements": [
+          "Explain the actual operational problem.",
+          "Describe why current workflows can become inefficient.",
+          "Use solution-specific content."
+        ]
+      },
+      {
+        "section": "The Proposed Solution",
+        "requirements": [
+          "Explain how the proposed platform could address the problem.",
+          "Include a technical or workflow illustration."
+        ]
+      },
+      {
+        "section": "Core Capabilities",
+        "requirements": [
+          "Display the complete capability list.",
+          "Group related capabilities where useful.",
+          "Use meaningful icons and illustrations."
+        ]
+      },
+      {
+        "section": "Experience the Solution",
+        "requirements": [
+          "Provide an interactive sample demonstration.",
+          "Use synthetic demonstration records.",
+          "Make every displayed action functional.",
+          "Provide a reset action."
+        ]
+      },
+      {
+        "section": "Real-Time Intelligence",
+        "requirements": [
+          "Display applicable real-time functionality.",
+          "Explain integration dependencies.",
+          "Do not claim existing live customer connections."
+        ]
+      },
+      {
+        "section": "Potential Business Outcomes",
+        "requirements": [
+          "Show meaningful business benefits.",
+          "Avoid unsupported ROI percentages.",
+          "Avoid guaranteed performance claims."
+        ]
+      },
+      {
+        "section": "Implementation Deliverables",
+        "requirements": [
+          "Show the supplied potential deliverables.",
+          "Explain that final scope is agreed during consultation."
+        ]
+      },
+      {
+        "section": "Connected Architecture",
+        "requirements": [
+          "Show the user interface layer.",
+          "Show business logic and workflow components.",
+          "Show data and integration layers.",
+          "Show access controls."
+        ]
+      },
+      {
+        "section": "Related Solutions",
+        "requirements": [
+          "Display valid related solution cards.",
+          "Link to existing service capabilities.",
+          "Avoid broken or invented URLs."
+        ]
+      },
+      {
+        "section": "Conversion",
+        "requirements": [
+          "Request This Solution",
+          "Book a Consultation",
+          "Explore Other Solutions"
+        ]
+      }
+    ],
+    "avoid": [
+      "Twenty-four duplicate generic templates with changed titles",
+      "Missing capability sections",
+      "Empty demonstrations",
+      "Unrelated reused illustrations",
+      "Fake statements about existing client deployments"
+    ]
+  },
+  "assetGuidance": {
+    "inspect_existing_directories": [
+      "public/images/ptenq/",
+      "public/images/services/",
+      "public/images/industries/",
+      "public/images/solutions/"
+    ],
+    "destination": "public/images/solutions/",
+    "requirements": [
+      "Reuse suitable existing approved images.",
+      "Create original solution-specific SVG illustrations where required.",
+      "Use meaningful architectural visuals rather than enlarged icons.",
+      "Generate one distinct primary visual per solution.",
+      "Create six consistent category cover illustrations.",
+      "Preserve existing image files.",
+      "Optimize raster images using the existing Sharp dependency.",
+      "Use responsive image sizing.",
+      "Verify all actual image URLs.",
+      "Use local image assets.",
+      "Do not expose restricted media."
+    ],
+    "suggested_category_images": [
+      "enterprise-operations.webp",
+      "intelligence-automation.webp",
+      "commerce-customers.webp",
+      "workforce-productivity.webp",
+      "assets-logistics.webp",
+      "infrastructure-security.webp"
+    ],
+    "missing_asset_strategy": "Create a substantial original technical SVG illustration rather than leave a blank image container.",
+    "security": [
+      "Inspect current Next.js rewrites and local image patterns.",
+      "Preserve existing CSP.",
+      "Do not indiscriminately remove blocked media routes.",
+      "Do not depend on remote unlicensed images."
+    ]
+  },
+  "finder": {
+    "section_id": "solution-finder",
+    "eyebrow": "FIND THE RIGHT TECHNOLOGY",
+    "heading": "Tell us what's slowing your business down.",
+    "description": "Answer a few questions about your organization and discover technology solutions suited to your operational challenges.",
+    "type": "Interactive rule-based recommendation engine",
+    "requires_external_ai": false,
+    "requires_database": false,
+    "steps": [
+      {
+        "title": "Your industry",
+        "field": "industry",
+        "options": [
+          "Education",
+          "Healthcare",
+          "Engineering & Construction",
+          "Restaurants & Hospitality",
+          "Retail & Commerce",
+          "Transportation & Logistics",
+          "Manufacturing",
+          "Corporate Services",
+          "Fashion & Lifestyle",
+          "Nonprofit",
+          "Other"
+        ]
+      },
+      {
+        "title": "Organization size",
+        "field": "organization_size",
+        "options": [
+          "Individual or startup",
+          "2-10 employees",
+          "11-50 employees",
+          "51-100 employees",
+          "101-500 employees",
+          "More than 500 employees"
+        ]
+      },
+      {
+        "title": "Primary challenges",
+        "field": "challenges",
+        "multiple": true,
+        "options": [
+          {
+            "label": "Too much manual work",
+            "solutions": [
+              "business-process-automation",
+              "document-intelligence"
+            ]
+          },
+          {
+            "label": "Disconnected business departments",
+            "solutions": [
+              "enterprise-resource-planning"
+            ]
+          },
+          {
+            "label": "Employee administration problems",
+            "solutions": [
+              "human-resource-management",
+              "smart-attendance-workforce"
+            ]
+          },
+          {
+            "label": "Poor project and field visibility",
+            "solutions": [
+              "project-site-management",
+              "field-service-management"
+            ]
+          },
+          {
+            "label": "Inventory and purchasing problems",
+            "solutions": [
+              "smart-inventory-management",
+              "procurement-supply-chain"
+            ]
+          },
+          {
+            "label": "Difficulty managing vehicles and assets",
+            "solutions": [
+              "fleet-dispatch-management",
+              "asset-equipment-tracking"
+            ]
+          },
+          {
+            "label": "Limited digital sales",
+            "solutions": [
+              "digital-commerce-payments"
+            ]
+          },
+          {
+            "label": "Poor customer management",
+            "solutions": [
+              "customer-relationship-management",
+              "omnichannel-customer-support"
+            ]
+          },
+          {
+            "label": "Repetitive customer enquiries",
+            "solutions": [
+              "ai-business-assistants"
+            ]
+          },
+          {
+            "label": "Inadequate operational reporting",
+            "solutions": [
+              "business-intelligence-analytics",
+              "predictive-analytics"
+            ]
+          },
+          {
+            "label": "Booking and scheduling conflicts",
+            "solutions": [
+              "booking-reservation-systems"
+            ]
+          },
+          {
+            "label": "Poor internal collaboration",
+            "solutions": [
+              "digital-workplace-collaboration"
+            ]
+          },
+          {
+            "label": "Equipment condition monitoring",
+            "solutions": [
+              "iot-remote-monitoring"
+            ]
+          },
+          {
+            "label": "Unreliable IT infrastructure",
+            "solutions": [
+              "connected-it-infrastructure",
+              "cloud-digital-modernization"
+            ]
+          },
+          {
+            "label": "Security and data loss concerns",
+            "solutions": [
+              "cybersecurity-access-control",
+              "business-continuity-recovery"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Your current tools",
+        "field": "current_tools",
+        "multiple": true,
+        "options": [
+          "Paper records",
+          "Excel spreadsheets",
+          "WhatsApp",
+          "Standalone applications",
+          "Existing ERP or CRM",
+          "Cloud applications",
+          "No existing system"
+        ]
+      },
+      {
+        "title": "Primary objective",
+        "field": "objective",
+        "options": [
+          "Reduce manual work",
+          "Improve productivity",
+          "Improve management visibility",
+          "Centralize information",
+          "Improve customer experience",
+          "Improve security",
+          "Modernize existing systems"
+        ]
+      }
+    ],
+    "recommendation_engine": {
+      "challenge_match_weight": 5,
+      "industry_relevance_weight": 2,
+      "objective_relevance_weight": 2,
+      "existing_tools_relevance_weight": 1,
+      "organization_size_usage": "Tailor scope recommendations rather than assume suitability solely from employee count.",
+      "return_top_matches": 3,
+      "allow_additional_recommendations": true,
+      "explain_recommendations": true,
+      "show_related_capabilities": true,
+      "no_fake_confidence_percentages": true
+    },
+    "results": {
+      "heading": "Your recommended technology solutions",
+      "show_business_context": true,
+      "show_recommended_solution_cards": true,
+      "show_why_each_solution_matches": true,
+      "show_suggested_implementation_order": true,
+      "show_alternative_solutions": true,
+      "primary_cta": "Discuss My Recommended Solutions",
+      "secondary_cta": "Start Again"
+    },
+    "integration": {
+      "reuse_existing_quote_workflow": true,
+      "pass_solution_ids_using_existing_supported_fields": true,
+      "never_include_personal_information_in_urls": true,
+      "never_create_unvalidated_submission_endpoint": true
+    }
+  },
+  "ecosystem": {
+    "heading": "One connected business. Not disconnected applications.",
+    "description": "The greatest value often comes from coordinating business systems rather than operating them independently.",
+    "visual": "Interactive hub-and-spoke enterprise architecture",
+    "central_node": "Unified Business Platform",
+    "nodes": [
+      {
+        "name": "Operations",
+        "modules": [
+          "ERP",
+          "Projects",
+          "Procurement"
+        ]
+      },
+      {
+        "name": "People",
+        "modules": [
+          "HR",
+          "Attendance",
+          "Digital Workplace"
+        ]
+      },
+      {
+        "name": "Customers",
+        "modules": [
+          "CRM",
+          "Commerce",
+          "Support"
+        ]
+      },
+      {
+        "name": "Resources",
+        "modules": [
+          "Inventory",
+          "Fleet",
+          "Equipment"
+        ]
+      },
+      {
+        "name": "Intelligence",
+        "modules": [
+          "Analytics",
+          "Automation",
+          "AI"
+        ]
+      },
+      {
+        "name": "Technology",
+        "modules": [
+          "Cloud",
+          "Networking",
+          "Security"
+        ]
+      }
+    ],
+    "interactive_scenarios": [
+      {
+        "name": "Customer places an order",
+        "sequence": [
+          "Order received",
+          "Supported payment confirmation",
+          "Inventory updated",
+          "Dispatch task created",
+          "Sales dashboard updated"
+        ]
+      },
+      {
+        "name": "Department requests equipment",
+        "sequence": [
+          "Purchase request submitted",
+          "Budget review",
+          "Manager approval",
+          "Procurement processing",
+          "Equipment received and recorded"
+        ]
+      },
+      {
+        "name": "Employee checks in",
+        "sequence": [
+          "Authorized check-in recorded",
+          "Attendance record updated",
+          "Supervisor dashboard refreshed",
+          "Timesheet prepared"
+        ]
+      }
+    ],
+    "requirements": [
+      "Highlight active system connections.",
+      "Allow users to select scenarios.",
+      "Provide valid solution detail links.",
+      "Use synthetic workflow events.",
+      "Respect reduced-motion settings."
+    ]
+  },
+  "businessLab": {
+    "section_id": "business-lab",
+    "heading": "Don't just read about technology. Experience it.",
+    "description": "Explore functional demonstrations of how connected systems can support everyday business operations.",
+    "layout": "Tabbed interactive demonstration environment",
+    "demos": [
+      {
+        "id": "procurement-demo",
+        "title": "Smart Procurement",
+        "initial_state": {
+          "request": "Not created",
+          "approval": "Pending",
+          "purchase_order": "Not issued",
+          "received": false
+        },
+        "actions": [
+          "Create sample purchase request",
+          "Approve or reject request",
+          "Generate sample purchase order",
+          "Mark sample goods as received",
+          "Reset demonstration"
+        ],
+        "rules": [
+          "A purchase order requires an approved request.",
+          "Receiving requires an issued purchase order.",
+          "Every action updates the visible status and audit history."
+        ]
+      },
+      {
+        "id": "inventory-demo",
+        "title": "Real-Time Inventory",
+        "initial_products": [
+          {
+            "name": "Office supplies",
+            "quantity": 45,
+            "reorder_threshold": 10
+          },
+          {
+            "name": "Network cables",
+            "quantity": 32,
+            "reorder_threshold": 8
+          },
+          {
+            "name": "Safety equipment",
+            "quantity": 18,
+            "reorder_threshold": 5
+          }
+        ],
+        "actions": [
+          "Select product",
+          "Receive stock",
+          "Issue stock",
+          "Show transaction history",
+          "Display low-stock warning",
+          "Reset inventory"
+        ],
+        "rules": [
+          "Prevent negative stock.",
+          "Update quantities immediately.",
+          "Calculate low-stock warnings from actual demonstration values.",
+          "Maintain a sample transaction history."
+        ]
+      },
+      {
+        "id": "fleet-demo",
+        "title": "Connected Fleet",
+        "initial_vehicles": [
+          {
+            "id": "DEMO-001",
+            "status": "Available"
+          },
+          {
+            "id": "DEMO-002",
+            "status": "Available"
+          },
+          {
+            "id": "DEMO-003",
+            "status": "Maintenance"
+          }
+        ],
+        "actions": [
+          "Select sample vehicle",
+          "Assign sample delivery",
+          "Mark delivery dispatched",
+          "Complete sample delivery",
+          "Reset fleet"
+        ],
+        "rules": [
+          "Prevent assignments to unavailable vehicles.",
+          "Update available vehicle counts.",
+          "Display dispatch status changes.",
+          "Use an illustrative map rather than actual client locations."
+        ]
+      },
+      {
+        "id": "assistant-demo",
+        "title": "Intelligent Business Assistant",
+        "implementation": "Rule-based sample knowledge assistant",
+        "sample_questions": [
+          "Which purchases are awaiting approval?",
+          "Which products are low in stock?",
+          "How many vehicles are available?",
+          "What projects require attention?"
+        ],
+        "requirements": [
+          "Respond using synthetic sample records.",
+          "Return meaningful responses.",
+          "Explain that responses are part of a demonstration.",
+          "Provide useful unsupported-question handling.",
+          "Do not pretend a rule-based assistant is a connected production AI system."
+        ]
+      },
+      {
+        "id": "projects-demo",
+        "title": "Project Command Centre",
+        "initial_projects": [
+          {
+            "name": "Sample Office Complex",
+            "progress": 65
+          },
+          {
+            "name": "Sample Infrastructure Project",
+            "progress": 42
+          },
+          {
+            "name": "Sample Facility Upgrade",
+            "progress": 88
+          }
+        ],
+        "actions": [
+          "Select project",
+          "Update sample milestone",
+          "Assign sample equipment",
+          "Add simulated site report",
+          "Inspect progress history",
+          "Reset projects"
+        ]
+      },
+      {
+        "id": "analytics-demo",
+        "title": "Executive Intelligence",
+        "actions": [
+          "Select reporting period",
+          "Filter business department",
+          "Compare sample revenue and expenditure",
+          "Inspect operational trends",
+          "Reset filters"
+        ],
+        "requirements": [
+          "Use existing Recharts dependency.",
+          "Provide labelled units.",
+          "Calculate metrics from synthetic datasets.",
+          "Update charts when filters change."
+        ]
+      },
+      {
+        "id": "iot-demo",
+        "title": "Connected Equipment Monitoring",
+        "actions": [
+          "Select sample sensor",
+          "Adjust simulated temperature",
+          "Change simulated connectivity",
+          "Trigger a sample threshold alert",
+          "Reset sensor readings"
+        ],
+        "requirements": [
+          "Use synthetic device records.",
+          "Clearly identify simulated conditions.",
+          "Never connect to actual client equipment."
+        ]
+      },
+      {
+        "id": "booking-demo",
+        "title": "Smart Reservations",
+        "actions": [
+          "Choose sample appointment date",
+          "Select available time",
+          "Create sample booking",
+          "Cancel sample booking",
+          "Reset reservations"
+        ],
+        "requirements": [
+          "Prevent duplicate bookings.",
+          "Update availability when booking changes.",
+          "Do not collect actual customer information."
+        ]
+      }
+    ],
+    "shared_rules": [
+      "All demonstrations must function.",
+      "Use local component state.",
+      "Do not submit real transactions.",
+      "Do not call production payment or procurement APIs.",
+      "Do not require a database connection.",
+      "Label demonstrations clearly.",
+      "Avoid loading every demo at once.",
+      "Lazy-load inactive demonstrations where practical.",
+      "Provide accessible controls and reset buttons.",
+      "Reuse compatible demo components on solution detail pages."
+    ]
+  },
+  "industryBundles": {
+    "heading": "Complete digital solutions for your industry.",
+    "description": "Combine complementary business capabilities into an integrated platform designed around your industry.",
+    "layout": "Illustrated industry bundle cards",
+    "reuse_existing_industry_images": true,
+    "bundles": [
+      {
+        "industry": "Engineering & Construction",
+        "title": "Connected Construction Platform",
+        "description": "Connect project sites, workforce operations, procurement, equipment and management reporting.",
+        "modules": [
+          "project-site-management",
+          "smart-attendance-workforce",
+          "procurement-supply-chain",
+          "asset-equipment-tracking",
+          "field-service-management",
+          "business-intelligence-analytics"
+        ]
+      },
+      {
+        "industry": "Education",
+        "title": "Intelligent Digital Campus",
+        "description": "Connect institutional administration, internal resources, student assistance and information management.",
+        "modules": [
+          "enterprise-resource-planning",
+          "ai-business-assistants",
+          "document-intelligence",
+          "digital-workplace-collaboration"
+        ]
+      },
+      {
+        "industry": "Healthcare",
+        "title": "Connected Healthcare Administration",
+        "description": "Coordinate appointments, administrative information, workforce management and operational resources with appropriate privacy safeguards.",
+        "modules": [
+          "booking-reservation-systems",
+          "human-resource-management",
+          "smart-inventory-management",
+          "cybersecurity-access-control"
+        ]
+      },
+      {
+        "industry": "Restaurants & Hospitality",
+        "title": "Intelligent Hospitality Platform",
+        "description": "Connect digital menus, ordering, payments, reservations, inventory and customer relationships.",
+        "modules": [
+          "digital-commerce-payments",
+          "booking-reservation-systems",
+          "smart-inventory-management",
+          "customer-relationship-management"
+        ]
+      },
+      {
+        "industry": "Retail & E-Commerce",
+        "title": "Unified Commerce Platform",
+        "description": "Connect online sales, customer information, inventory and sales analytics.",
+        "modules": [
+          "digital-commerce-payments",
+          "smart-inventory-management",
+          "customer-relationship-management",
+          "business-intelligence-analytics"
+        ]
+      },
+      {
+        "industry": "Transportation & Logistics",
+        "title": "Intelligent Mobility Platform",
+        "description": "Coordinate drivers, vehicles, dispatch assignments, operational assets and delivery visibility.",
+        "modules": [
+          "fleet-dispatch-management",
+          "asset-equipment-tracking",
+          "field-service-management",
+          "iot-remote-monitoring"
+        ]
+      },
+      {
+        "industry": "Manufacturing",
+        "title": "Connected Manufacturing Operations",
+        "description": "Coordinate operational resources, equipment condition monitoring, purchasing and business performance.",
+        "modules": [
+          "enterprise-resource-planning",
+          "procurement-supply-chain",
+          "iot-remote-monitoring",
+          "predictive-analytics"
+        ]
+      },
+      {
+        "industry": "Corporate Organizations",
+        "title": "Intelligent Digital Enterprise",
+        "description": "Connect departments, enterprise information, workforce management and business workflows.",
+        "modules": [
+          "enterprise-resource-planning",
+          "human-resource-management",
+          "business-process-automation",
+          "digital-workplace-collaboration"
+        ]
+      },
+      {
+        "industry": "Fashion & Lifestyle",
+        "title": "Connected Fashion Commerce",
+        "description": "Connect digital storefronts, product organization, stock management and customer engagement.",
+        "modules": [
+          "digital-commerce-payments",
+          "smart-inventory-management",
+          "customer-relationship-management",
+          "ai-business-assistants"
+        ]
+      },
+      {
+        "industry": "Nonprofit Organizations",
+        "title": "Digital Impact Platform",
+        "description": "Organize programme activities, documents, administrative workflows and impact reporting.",
+        "modules": [
+          "document-intelligence",
+          "business-process-automation",
+          "digital-workplace-collaboration",
+          "business-intelligence-analytics"
+        ]
+      }
+    ],
+    "cta": "Discuss This Industry Solution",
+    "disclaimer": "These are configurable solution combinations rather than claims of completed industry deployments."
+  },
+  "assessment": {
+    "section_id": "digital-assessment",
+    "heading": "How digitally ready is your organization?",
+    "description": "Identify technology improvement opportunities through a short business self-assessment.",
+    "questions": [
+      {
+        "dimension": "Process digitization",
+        "question": "How are your everyday business processes managed?"
+      },
+      {
+        "dimension": "Information management",
+        "question": "How is essential business information stored and accessed?"
+      },
+      {
+        "dimension": "Systems integration",
+        "question": "How effectively do your existing systems communicate?"
+      },
+      {
+        "dimension": "Workforce productivity",
+        "question": "How are employee tasks, schedules and responsibilities coordinated?"
+      },
+      {
+        "dimension": "Customer experience",
+        "question": "How effectively do customers interact with your business digitally?"
+      },
+      {
+        "dimension": "Security and resilience",
+        "question": "How organized are your access controls, backup procedures and recovery plans?"
+      }
+    ],
+    "answer_options": [
+      {
+        "value": 0,
+        "label": "Mostly manual"
+      },
+      {
+        "value": 1,
+        "label": "Partially digitized"
+      },
+      {
+        "value": 2,
+        "label": "Digitized but disconnected"
+      },
+      {
+        "value": 3,
+        "label": "Integrated and measurable"
+      }
+    ],
+    "score_range": {
+      "minimum": 0,
+      "maximum": 18
+    },
+    "levels": [
+      {
+        "minimum": 0,
+        "maximum": 4,
+        "label": "Digital Foundation"
+      },
+      {
+        "minimum": 5,
+        "maximum": 9,
+        "label": "Developing Digital Operations"
+      },
+      {
+        "minimum": 10,
+        "maximum": 14,
+        "label": "Connected Organization"
+      },
+      {
+        "minimum": 15,
+        "maximum": 18,
+        "label": "Advanced Digital Readiness"
+      }
+    ],
+    "results": [
+      "Calculate actual self-assessment score.",
+      "Display per-category breakdown.",
+      "Identify lowest-scoring dimensions.",
+      "Recommend relevant solutions.",
+      "Provide suggested implementation priorities.",
+      "Allow users to retake the assessment."
+    ],
+    "disclaimer": "Indicative self-assessment, not a certified technology or security audit.",
+    "cta": "Discuss Your Digital Transformation"
+  },
+  "intelligence": {
+    "heading": "Know what's happening when it matters.",
+    "description": "We design connected technology systems that can deliver timely information, synchronized workflows and appropriate operational notifications.",
+    "capabilities": [
+      {
+        "title": "Live Operational Dashboards",
+        "description": "View authorized information through live or appropriately refreshed operational dashboards.",
+        "icon": "Activity"
+      },
+      {
+        "title": "Instant Notifications",
+        "description": "Notify relevant users when important approvals, assignments or operational events require attention.",
+        "icon": "BellRing"
+      },
+      {
+        "title": "Connected Information",
+        "description": "Keep integrated business systems aligned using appropriate APIs and data synchronization.",
+        "icon": "Network"
+      },
+      {
+        "title": "Intelligent Alerts",
+        "description": "Identify predefined thresholds, workflow exceptions and operational conditions.",
+        "icon": "MessageSquareWarning"
+      },
+      {
+        "title": "Centralized Command Centres",
+        "description": "Bring relevant business information together in coordinated management interfaces.",
+        "icon": "LayoutDashboard"
+      },
+      {
+        "title": "Mobile-Connected Operations",
+        "description": "Connect office and field personnel through appropriate responsive and mobile experiences.",
+        "icon": "Smartphone"
+      }
+    ],
+    "potential_technical_approaches": [
+      "WebSockets",
+      "Server-sent events",
+      "Supabase Realtime",
+      "Verified webhooks",
+      "Event-driven architectures",
+      "Background processing",
+      "MQTT for compatible IoT hardware",
+      "Database-backed notifications"
+    ],
+    "important": "Real-time capabilities must depend on actual project requirements, reliable data sources and supported integrations. Do not falsely advertise simulated website data as actual real-time business information."
+  },
+  "portfolioGuidance": {
+    "heading": "Engineering ideas into practical systems.",
+    "description": "Explore approved product initiatives and relevant engineering projects.",
+    "publication_rules": [
+      "Display only approved public project records.",
+      "Preserve existing project publication restrictions.",
+      "Use real approved project screenshots.",
+      "Distinguish prototypes, pilots and production deployments.",
+      "Do not invent client testimonials.",
+      "Do not invent client performance metrics.",
+      "Hide unapproved project entries."
+    ]
+  },
+  "process": {
+    "heading": "From operational challenge to engineered solution.",
+    "description": "A structured engineering approach that connects business requirements with practical technology.",
+    "position": "Near the bottom of the Solutions overview",
+    "reuse_existing_process_component": true,
+    "steps": [
+      {
+        "title": "Discover",
+        "description": "Understand business operations, user requirements and current challenges."
+      },
+      {
+        "title": "Diagnose",
+        "description": "Identify operational bottlenecks and technology improvement opportunities."
+      },
+      {
+        "title": "Architect",
+        "description": "Define the system architecture, business workflows and integration requirements."
+      },
+      {
+        "title": "Engineer",
+        "description": "Develop approved functionality using maintainable engineering practices."
+      },
+      {
+        "title": "Validate",
+        "description": "Evaluate functionality, security, usability and operational reliability."
+      },
+      {
+        "title": "Deploy",
+        "description": "Introduce approved technology into its intended operating environment."
+      },
+      {
+        "title": "Evolve",
+        "description": "Review feedback and identify suitable opportunities for maintenance and improvement."
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Making business technology easier to understand.",
+    "items": [
+      {
+        "question": "What is a business solution?",
+        "answer": "A business solution combines suitable technology capabilities to address a specific operational problem or organizational requirement."
+      },
+      {
+        "question": "What is the difference between Services and Solutions?",
+        "answer": "Services describe our engineering capabilities. Solutions combine relevant services to address practical business challenges."
+      },
+      {
+        "question": "Can P-TENQ develop a solution specifically for my organization?",
+        "answer": "Yes. The proposed functionality, architecture and implementation scope can be tailored to your organization's processes and requirements."
+      },
+      {
+        "question": "Can several solutions work together?",
+        "answer": "Complementary modules such as inventory, procurement, employee management and analytics can be designed to operate together as part of an integrated platform."
+      },
+      {
+        "question": "Do I need to replace all my existing software?",
+        "answer": "Not necessarily. Existing systems can be assessed to determine whether integration, modernization or replacement is appropriate."
+      },
+      {
+        "question": "Can these platforms provide real-time information?",
+        "answer": "Timely operational updates can be supported through suitable data sources, connected devices, APIs and event-driven architectures."
+      },
+      {
+        "question": "Can employees access systems from different locations?",
+        "answer": "Multi-location applications can support appropriately authorized access for employees, branches and field teams."
+      },
+      {
+        "question": "Can our business systems work on mobile devices?",
+        "answer": "Responsive web applications or dedicated mobile applications can be designed according to the project's requirements."
+      },
+      {
+        "question": "How much does a business solution cost?",
+        "answer": "Costs depend on functionality, integration requirements, infrastructure, data migration and implementation scope. A consultation helps establish a suitable quotation."
+      },
+      {
+        "question": "Can implementation be completed in phases?",
+        "answer": "Yes. Larger platforms can be introduced in phases, starting with priority operational requirements."
+      },
+      {
+        "question": "What happens to our existing data?",
+        "answer": "Existing information can be assessed for migration or integration using appropriate backup, validation and security procedures."
+      },
+      {
+        "question": "How is sensitive information protected?",
+        "answer": "Project-specific security requirements can include authentication, authorization, access controls, appropriate data protection and audit mechanisms."
+      },
+      {
+        "question": "Will our employees receive training?",
+        "answer": "Documentation, onboarding and training arrangements can be agreed as part of the project scope."
+      },
+      {
+        "question": "Are the demonstrations on this page real client systems?",
+        "answer": "No. Interactive demonstrations use synthetic sample data to illustrate potential functionality without exposing private business information."
+      },
+      {
+        "question": "Can I combine P-TENQ solutions with third-party applications?",
+        "answer": "Integration options can be evaluated where supported interfaces, permissions and appropriate technical documentation are available."
+      },
+      {
+        "question": "What if I do not know which solution I need?",
+        "answer": "Use our Business Solution Finder or book a consultation to discuss your organizational challenges and identify suitable technology options."
+      }
+    ],
+    "interaction": "Accessible accordion or native disclosure components"
+  },
+  "conversion": {
+    "heading": "Stop managing complexity. Start building possibilities.",
+    "description": "Whether you are coordinating project sites, managing employees, serving customers or modernizing your organization, let's identify the right technology for the way your business works.",
+    "primary_cta": "Request a Custom Solution",
+    "secondary_cta": "Book a Strategy Consultation",
+    "tertiary_cta": "Find My Solution",
+    "whatsapp": {
+      "enabled_if_configured": true,
+      "reuse_existing_channel": true
+    },
+    "integration": [
+      "Reuse the existing validated quotation form.",
+      "Pass selected solution information safely.",
+      "Preserve existing backend validation.",
+      "Preserve rate limiting.",
+      "Do not create a competing enquiry backend.",
+      "Do not generate misleading automatic quotations."
+    ]
+  },
+  "seo": {
+    "index_title": "Intelligent Business & Enterprise Solutions | P-TENQ",
+    "index_description": "Discover intelligent business solutions including enterprise ERP, workflow automation, project management, digital commerce, business intelligence, workforce management, fleet tracking, inventory management and connected IT infrastructure.",
+    "detail_title_template": "{solution_title} | P-TENQ",
+    "detail_description_source": "Solution summary",
+    "generate_unique_metadata": true,
+    "localized_canonical_urls": true,
+    "language_alternates": true,
+    "include_public_solution_routes_in_sitemap": true,
+    "breadcrumb_structured_data": true,
+    "accurate_service_structured_data": true,
+    "fake_reviews_allowed": false
+  }
+}
