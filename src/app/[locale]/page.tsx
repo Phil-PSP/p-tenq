@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { hasLocale } from "next-intl";
 import { BusinessHome } from "@/components/business-home";
 import { businessCopy } from "@/i18n/business";
@@ -38,5 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   if (!hasLocale(locales, locale)) notFound();
+  // Private editorial fixtures can change after a preview build. Never bake them into the homepage.
+  if(localDrafts) await connection();
   return <BusinessHome locale={locale} />;
 }
