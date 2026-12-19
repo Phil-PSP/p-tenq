@@ -18,8 +18,7 @@ import type { LucideIcon } from "lucide-react";
 import { MotionReveal } from "@/components/immersive/motion";
 import { businessPaths } from "@/i18n/business";
 import { localized, type Locale } from "@/i18n/paths";
-import { realPhotos, type VisualAsset } from "@/lib/content/visual-assets";
-import { ImageCredit } from "@/components/visual-media";
+import { serviceIndustryPhotos } from "@/lib/content/visual-assets";
 import type { servicesPageContent } from "@/lib/business/services-content";
 
 type PageContent = ReturnType<typeof servicesPageContent>;
@@ -40,13 +39,6 @@ interface IndustryProfile {
 const iconByIndustry: Record<string, LucideIcon> = {
   GraduationCap, HeartPulse, HardHat, Utensils, ShoppingCart,
   Truck, Shirt, Store, Building2, HandHeart,
-};
-
-const industryPhotos: Record<string, VisualAsset> = {
-  GraduationCap: realPhotos.classroom,
-  HardHat: realPhotos.construction,
-  Utensils: realPhotos.hospitality,
-  Truck: realPhotos.logistics,
 };
 
 const industryProfiles: Record<string, IndustryProfile> = {
@@ -160,7 +152,7 @@ export function IndustryShowcase({ locale, industries, services }: {
       <div className="services-industries">
         {industries.map((industry, index) => {
           const profile = industryProfiles[industry.icon];
-          const photo = industryPhotos[industry.icon];
+          const photo = serviceIndustryPhotos[industry.icon];
           const Icon = iconByIndustry[industry.icon] ?? Building2;
           const relatedService = services.find((service) => service.id === profile?.serviceId);
           const href = localized(locale, relatedService
@@ -177,7 +169,7 @@ export function IndustryShowcase({ locale, industries, services }: {
                     ? <Image
                       className="industry-card-image"
                       src={photo?.src ?? profile.image}
-                      alt={photo?.alt?.[locale] ?? profile.alt[locale]}
+                      alt={photo?.alt?.[locale] ?? photo?.alt?.en ?? profile.alt[locale]}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       quality={75}
@@ -188,7 +180,6 @@ export function IndustryShowcase({ locale, industries, services }: {
                   <span className="industry-card-icon" aria-hidden="true"><Icon /></span>
                 </div>
                 <div className="industry-card-body">
-                  {photo?.credit && <ImageCredit credit={photo.credit} locale={locale}/> }
                   <p className="industry-card-category">{profile?.category[locale] ?? "Industry"}</p>
                   <h3>{industry.name}</h3>
                   <p className="industry-card-tagline">{profile?.tagline[locale]}</p>

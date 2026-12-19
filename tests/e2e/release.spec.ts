@@ -63,9 +63,9 @@ test("production excludes draft entries from pages, search and the sitemap",asyn
 test("production displays editorial photographs without breadcrumb navigation",async({page,request})=>{
   await page.goto("/");
   const carousel=page.locator(".business-hero-photos");
-  await expect(carousel.locator("img")).toHaveAttribute("src",/course-workbench\.webp/);
+  await expect(carousel.locator("img")).toHaveAttribute("src",/home-engineering\.webp/);
   await carousel.getByRole("button",{name:"Next photo"}).click();
-  await expect(carousel.locator("img")).toHaveAttribute("src",/server-rack\.webp/);
+  await expect(carousel.locator("img")).toHaveAttribute("src",/home-infrastructure\.webp/);
   await expect.poll(()=>carousel.locator("img").evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   for(const path of ["/services","/services/software-engineering","/solutions","/solutions/project-site-management","/fr/solutions","/de/services","/company","/insights"]){
     await page.goto(path);
@@ -73,8 +73,19 @@ test("production displays editorial photographs without breadcrumb navigation",a
     await expect(page.locator(".business-crumbs")).toHaveCount(0);
   }
   await page.goto("/services");
-  await expect(page.locator(".services-hero-photo img")).toHaveAttribute("src",/course-workbench\.webp/);
-  for(const asset of ["/editorial/course-workbench.webp","/editorial/server-rack.webp","/images/industries/steel-frame.webp","/images/industries/container-port.webp"]){
+  await expect(page.locator(".services-hero-photo img")).toHaveAttribute("src",/services-hero\.webp/);
+  const servicePhotos=await page.locator(".service-card-photo img").evaluateAll(images=>images.map(image=>(image as HTMLImageElement).getAttribute("src")));
+  // Production intentionally displays only the approved catalogue, not draft services.
+  expect(servicePhotos).toHaveLength(6);
+  expect(new Set(servicePhotos).size).toBe(servicePhotos.length);
+  await expect(page.locator(".services-hero-photo .visual-credit")).toHaveCount(0);
+  await expect(page.locator(".service-card-photo .visual-credit")).toHaveCount(0);
+  await page.goto("/solutions");
+  const solutionPhotos=await page.locator(".sol-solution-card .sol-catalogue-photo img").evaluateAll(images=>images.map(image=>(image as HTMLImageElement).getAttribute("src")));
+  expect(solutionPhotos).toHaveLength(24);
+  expect(new Set(solutionPhotos).size).toBe(24);
+  await expect(page.locator(".sol-industry-body .visual-credit")).toHaveCount(0);
+  for(const asset of ["/images/editorial/photography/home-engineering.webp","/images/editorial/photography/home-infrastructure.webp","/images/editorial/photography/home-construction.webp","/images/editorial/photography/home-logistics.webp"]){
     await expect(await request.get(asset)).toBeOK();
   }
 });

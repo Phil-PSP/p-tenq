@@ -10,7 +10,7 @@ import { ProjectList } from "@/components/project-list";
 import { ContactForm } from "@/components/contact-form";
 import { Gallery } from "@/components/gallery";
 import { entryVisual, VisualFigure } from "@/components/visual-media";
-import { articlePhoto } from "@/lib/content/visual-assets";
+import { articlePhoto, articleFallbacks } from "@/lib/content/visual-assets";
 import { PrintButton } from "@/components/print-button";
 import { ArticleBody,Highlight } from "@/components/article-body";
 import { ExperiencePage } from "@/components/immersive/experience-page";
@@ -146,7 +146,8 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 
 function EntryList({items,locale}:{items:Entry[];locale:Locale}) {
   if(!items.length) return <p className="empty">{messages[locale].empty}</p>;
-  return <div className="entry-grid">{items.map(item=><EntryCard key={item.id} entry={item} locale={locale}/>)}</div>;
+  const photos=articleFallbacks(items);
+  return <div className="entry-grid">{items.map(item=><EntryCard key={item.id} entry={item} locale={locale} editorialPhoto={photos.get(item.slug)??null}/>)}</div>;
 }
 
 function Fallback({locale,items}:{locale:Locale;items:Entry[]}){

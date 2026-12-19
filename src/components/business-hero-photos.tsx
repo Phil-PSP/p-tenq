@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Locale } from "@/i18n/paths";
-import { realPhotos, type VisualAsset } from "@/lib/content/visual-assets";
+import { homePhotos, type VisualAsset } from "@/lib/content/visual-assets";
 import { ImageCredit, VisualImage } from "./visual-media";
 
 const copy = {
@@ -15,7 +15,7 @@ const copy = {
 export function BusinessHeroPhotos({ locale, approvedHero }: { locale: Locale; approvedHero?: VisualAsset }) {
   const [index, setIndex] = useState(0);
   const t = copy[locale];
-  const photos: VisualAsset[] = [approvedHero ?? realPhotos.workbench, realPhotos.serverRack, realPhotos.construction, realPhotos.logistics];
+  const photos: VisualAsset[] = [approvedHero ?? homePhotos[0], ...homePhotos.slice(1)];
   const asset = photos[index];
   const title = index === 0 && approvedHero ? t.approved : t.topics[index];
   const move = (direction: number) => setIndex(current => (current + direction + photos.length) % photos.length);

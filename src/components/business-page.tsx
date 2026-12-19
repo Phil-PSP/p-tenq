@@ -15,7 +15,7 @@ import { Gallery } from "./gallery";
 import { enterprisePreview } from "@/lib/business/editorial-preview";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
 import { entryVisual, VisualFigure } from "./visual-media";
-import { productLandscape, realPhotos, topicVisual, visuals, type VisualAsset } from "@/lib/content/visual-assets";
+import { productLandscape, topicVisual, visuals, type VisualAsset } from "@/lib/content/visual-assets";
 import type { ReactNode } from "react";
 
 const draftNotice={
@@ -24,7 +24,7 @@ const draftNotice={
   de:"Entwurf zur Freigabe. Prüfen Sie Einstufung, Umfang und Rechte vor der Veröffentlichung.",
 };
 
-const pageVisuals: Partial<Record<BusinessKey,VisualAsset>>={company:realPhotos.workbench,labs:visuals.labs,insights:realPhotos.hardware,products:productLandscape};
+const pageVisuals: Partial<Record<BusinessKey,VisualAsset>>={company:visuals.studio,labs:visuals.labs,insights:visuals.editorial,products:productLandscape};
 
 export function BusinessPageHead({locale,section,title,description,children,art}: {
   locale:Locale;section:BusinessKey;title?:string;description?:string;children:ReactNode;art?:VisualAsset;
