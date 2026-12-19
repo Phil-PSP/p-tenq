@@ -43,6 +43,7 @@ beforeAll(async()=>{
   await db.exec(await readFile("supabase/migrations/202612140004_client_portal.sql","utf8"));
   await db.exec(await readFile("supabase/migrations/202612150005_visual_media.sql","utf8"));
   await db.exec(await readFile("supabase/migrations/202612150006_contact_recovery.sql","utf8"));
+  await db.exec(await readFile("supabase/migrations/20261219144150_database_access_hardening.sql","utf8"));
 },120000);
 afterAll(async()=>db.close());
 
@@ -231,4 +232,26 @@ it("queues a confirmed newsletter subscriber and claims a delivery only once in 
     await db.query("select finish_newsletter($1)",[campaign]);
     expect((await db.query("select status from newsletter_campaigns where id=$1",[campaign])).rows).toEqual([{status:"sent"}]);
   }finally{await db.exec("reset role");}
+});
+
+it("restricts membership grants and retains invoker-based MFA authorization",async()=>{
+  await db.exec("set role anon");
+  try {
+    expect((await db.query("select has_function_privilege(current_user,'public.is_admin()','EXECUTE') as allowed")).rows)
+      .toEqual([{allowed:false}]);
+    await expect(db.query("select * from public.admin_users")).rejects.toThrow(/permission denied/);
+  } finally {await db.exec("reset role");}
+  await db.exec(`set role authenticated;
+    select set_config('request.jwt.claim.sub','${user}',false);
+    select set_config('request.jwt.claims','{"aal":"aal1"}',false);`);
+  try {
+    expect((await db.query("select user_id from public.admin_users")).rows).toEqual([{user_id:user}]);
+    expect((await db.query("select has_table_privilege(current_user,'public.admin_users','UPDATE') as allowed")).rows)
+      .toEqual([{allowed:false}]);
+    expect((await db.query("select public.is_admin() as admin,public.is_portal_owner() as owner")).rows)
+      .toEqual([{admin:false,owner:false}]);
+    await db.exec(`select set_config('request.jwt.claims','{"aal":"aal2"}',false);`);
+    expect((await db.query("select public.is_admin() as admin,public.is_portal_owner() as owner")).rows)
+      .toEqual([{admin:true,owner:true}]);
+  } finally {await db.exec("reset role");}
 });
