@@ -15,7 +15,7 @@ const copy = {
 export function BusinessHeroPhotos({ locale, approvedHero }: { locale: Locale; approvedHero?: VisualAsset }) {
   const [index, setIndex] = useState(0);
   const t = copy[locale];
-  const photos = [approvedHero ?? realPhotos.workbench, realPhotos.serverRack, realPhotos.construction, realPhotos.logistics];
+  const photos: VisualAsset[] = [approvedHero ?? realPhotos.workbench, realPhotos.serverRack, realPhotos.construction, realPhotos.logistics];
   const asset = photos[index];
   const title = index === 0 && approvedHero ? t.approved : t.topics[index];
   const move = (direction: number) => setIndex(current => (current + direction + photos.length) % photos.length);
