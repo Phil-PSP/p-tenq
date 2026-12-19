@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/paths";
 import type { CatalogKind } from "@/lib/business/catalog";
+import { routeById } from "@/lib/business/service-routes";
 
 export type VisualCredit = { name?: string; source?: string; license?: string; licenseUrl?: string; editorial?: boolean };
 export type VisualAsset = {
@@ -146,26 +147,31 @@ export const solutionIndustryPhotos: Record<string, VisualAsset> = {
   "Nonprofit Organizations": stockPhoto("bundle-nonprofit"),
 };
 
-const servicePhotos: Record<string, VisualAsset> = {
-  "custom-software-development": stockPhoto("service-software"),
-  "website-design-development": stockPhoto("service-web"),
-  "mobile-application-development": stockPhoto("service-mobile"),
-  "artificial-intelligence-automation": stockPhoto("service-ai"),
-  "it-infrastructure-networking": stockPhoto("service-network"),
-  "cybersecurity-data-protection": stockPhoto("service-cybersecurity"),
-  "cloud-computing-devops": stockPhoto("service-cloud"),
-  "ui-ux-product-design": stockPhoto("service-design"),
-  "database-development-data-analytics": stockPhoto("service-data"),
-  "it-consulting-digital-transformation": stockPhoto("service-consulting"),
-  "software-maintenance-technical-support": stockPhoto("service-support"),
-  "software-engineering-training": stockPhoto("service-training"),
-  "software-engineering": stockPhoto("service-software"),
-  "it-infrastructure": stockPhoto("service-network"),
-  "cloud-deployment": stockPhoto("service-cloud"),
-  "ai-automation": stockPhoto("service-ai"),
+// Match imagery by stable catalogue ID; every canonical route and legacy alias
+// comes from the same registry used to render the services page.
+const servicePhotoKeys: Record<string, PhotoKey> = {
+  "SVC-001": "service-software",
+  "SVC-002": "service-web",
+  "SVC-003": "service-mobile",
+  "SVC-004": "service-ai",
+  "SVC-005": "service-network",
+  "SVC-006": "service-cybersecurity",
+  "SVC-007": "service-cloud",
+  "SVC-008": "service-design",
+  "SVC-009": "service-data",
+  "SVC-010": "service-consulting",
+  "SVC-011": "service-support",
+  "SVC-012": "service-training",
 };
+const servicePhotos = new Map<string, VisualAsset>();
+for (const [id, route] of Object.entries(routeById)) {
+  const key = servicePhotoKeys[id];
+  if (!key) continue;
+  const photo = stockPhoto(key);
+  for (const slug of [route.slug, ...route.aliases]) servicePhotos.set(slug, photo);
+}
 export function servicePhoto(slug: string): VisualAsset | undefined {
-  return servicePhotos[slug];
+  return servicePhotos.get(slug);
 }
 
 const solutionPhotos: Record<string, VisualAsset> = {
