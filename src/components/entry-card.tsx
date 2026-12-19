@@ -4,12 +4,12 @@ import Markdown from "react-markdown";
 import { entryHref,readingMinutes,type Entry,type Locale } from "@/lib/content/model";
 import { homeCopy } from "@/i18n/home";
 import { localized } from "@/i18n/routing";
-import { articlePhoto } from "@/lib/content/visual-assets";
+import { articlePhoto, type VisualAsset } from "@/lib/content/visual-assets";
 import { entryVisual, VisualFigure } from "./visual-media";
 
-export function EntryCard({entry,locale}:{entry:Entry;locale:Locale}) {
+export function EntryCard({entry,locale,editorialPhoto}:{entry:Entry;locale:Locale;editorialPhoto?:VisualAsset|null}) {
   const copy=homeCopy(locale);
-  const visual=entryVisual(entry,locale)??(entry.kind==="journal"?articlePhoto(entry.slug,entry.tags):undefined);
+  const visual=entryVisual(entry,locale)??(entry.kind==="journal"?(editorialPhoto===undefined?articlePhoto(entry.slug,entry.tags):editorialPhoto??undefined):undefined);
   const route=entryHref(entry);
   const destination=route!=="/"+entry.kind?localized(locale,route):entry.href;
   const info=<>

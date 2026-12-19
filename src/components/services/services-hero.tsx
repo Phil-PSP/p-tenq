@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/paths";
 import { localized } from "@/i18n/paths";
 import { VisualFigure } from "@/components/visual-media";
-import { realPhotos } from "@/lib/content/visual-assets";
+import { stockPhoto } from "@/lib/content/visual-assets";
 
 export interface ServicesHeroContent {
   eyebrow: string;
@@ -25,7 +25,7 @@ export function ServicesHero({ locale, content }: { locale: Locale; content: Ser
           <Link className="business-button business-secondary" href={localized(locale, "/quote")} prefetch={false}>{content.secondaryCta}</Link>
         </div>
       </div>
-      <VisualFigure asset={realPhotos.workbench} locale={locale} priority className="services-hero-art services-hero-photo"/>
+      <VisualFigure asset={stockPhoto("services-hero")} locale={locale} priority className="services-hero-art services-hero-photo"/>
     </div>
     <div className="services-hero-bottom"><a href="#services-catalogue">{content.primaryCta}<span aria-hidden="true"> ↓</span></a></div>
   </section>;

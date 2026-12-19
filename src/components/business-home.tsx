@@ -11,7 +11,7 @@ import { catalogEntries, type CatalogEntry } from "@/lib/business/public";
 import { EntryCard } from "@/components/entry-card";
 import { MotionReveal } from "@/components/immersive/motion";
 import { entryVisual, ImageCredit, VisualFigure, VisualImage } from "@/components/visual-media";
-import { topicVisual, realPhotos } from "@/lib/content/visual-assets";
+import { topicVisual, stockPhoto, articleFallbacks } from "@/lib/content/visual-assets";
 import { BusinessHeroPhotos } from "./business-hero-photos";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
 import { EnquiryChannels, hasEnquiryChannel } from "./enquiry-channels";
@@ -78,6 +78,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
   const work=publishedProjects.length?publishedProjects:localDrafts?projects:[];
   const featured=work.toSorted((left,right)=>Number(right.featured)-Number(left.featured)).slice(0,4);
   const writing=articles.filter(item=>item.verified&&item.status==="published"||localDrafts&&item.featured).slice(0,3);
+  const writingPhotos=articleFallbacks(writing);
   const profile=founder.find(item=>item.verified&&item.status==="published")??(localDrafts?founder[0]:undefined);
   const draftFounder=!profile&&localDrafts?(await enterprisePreview())?.founder:null;
   const founderStory=profile?{name:profile.title,summary:profile.summary,locale:profile.locale}:
@@ -115,7 +116,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
       <div className="business-actions"><BusinessLink locale={locale} to="work"/></div>
     </BusinessSection>}
     <BusinessSection id="business-solutions" title={copy("home-challenges")?.title||c.challengeHeading}>
-      <div className="business-editorial-split"><VisualFigure asset={realPhotos.serverRack} locale={locale} className="business-workflow-visual"/>
+      <div className="business-editorial-split"><VisualFigure asset={stockPhoto("home-workflow")} locale={locale} className="business-workflow-visual"/>
       <div className="business-challenges">
         <div className="business-challenge-head"><span>{c.challenge}</span><span>{c.approach}</span></div>
         {c.challenges.map(([challenge,approach,slug])=>{
@@ -140,7 +141,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
       </div>
     </BusinessSection>}
     {writing.length>0&&<BusinessSection id="business-insights" title={copy("home-insights")?.title||c.insightsHeading}>
-      <div className="entry-grid">{writing.map(item=><EntryCard key={item.id} entry={item} locale={locale}/>)}</div>
+      <div className="entry-grid">{writing.map(item=><EntryCard key={item.id} entry={item} locale={locale} editorialPhoto={writingPhotos.get(item.slug)??null}/>)}</div>
       <div className="business-actions"><BusinessLink locale={locale} to="insights"/></div>
     </BusinessSection>}
     <BusinessSection id="business-faq" title={c.labels.faq}><BusinessFaq locale={locale}/></BusinessSection>

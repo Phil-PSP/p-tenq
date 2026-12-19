@@ -5,7 +5,12 @@ import type { VisualAsset, VisualCredit } from "@/lib/content/visual-assets";
 
 const defaultSizes = "(max-width: 680px) calc(100vw - 32px), (max-width: 1180px) 48vw, 640px";
 
+function requiresVisibleCredit(credit:VisualCredit):boolean {
+  return !/^(pexels license|cc0(?: 1\.0)?)$/i.test(credit.license??"");
+}
+
 export function ImageCredit({ credit, locale="en" }: { credit: VisualCredit; locale?:Locale }) {
+  if (!requiresVisibleCredit(credit)) return null;
   const caption={en:"Editorial photo, resized and cropped",fr:"Photo éditoriale, redimensionnée et recadrée",de:"Redaktionelles Foto, skaliert und zugeschnitten"}[locale];
   const license=credit.license||(credit.licenseUrl?{en:"License",fr:"Licence",de:"Lizenz"}[locale]:null);
   return <span className="visual-credit">
@@ -33,7 +38,7 @@ export function VisualFigure({ asset, locale, priority, shape, className }: {
 }) {
   return <figure className={className}>
     <VisualImage asset={asset} locale={locale} shape={shape} priority={priority} />
-    {(asset.caption || asset.credit) && <figcaption className="visual-caption">{asset.caption && <span className="visual-credit">{asset.caption[locale]}</span>}
+    {(asset.caption || (asset.credit && requiresVisibleCredit(asset.credit))) && <figcaption className="visual-caption">{asset.caption && <span className="visual-credit">{asset.caption[locale]}</span>}
       {asset.credit && <ImageCredit credit={asset.credit} locale={locale} />}</figcaption>}
   </figure>;
 }
