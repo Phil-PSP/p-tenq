@@ -58,3 +58,23 @@ test("production excludes draft entries from pages, search and the sitemap",asyn
   expect((await request.get("/client")).status()).toBe(404);
   expect((await request.post("/api/business/enquiry",{data:{kind:"quote"}})).status()).toBe(503);
 });
+
+
+test("production displays editorial photographs without breadcrumb navigation",async({page,request})=>{
+  await page.goto("/");
+  const carousel=page.locator(".business-hero-photos");
+  await expect(carousel.locator("img")).toHaveAttribute("src",/course-workbench\.webp/);
+  await carousel.getByRole("button",{name:"Next photo"}).click();
+  await expect(carousel.locator("img")).toHaveAttribute("src",/server-rack\.webp/);
+  await expect.poll(()=>carousel.locator("img").evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  for(const path of ["/services","/services/software-engineering","/solutions","/solutions/project-site-management","/fr/solutions","/de/services","/company","/insights"]){
+    await page.goto(path);
+    await expect(page.getByRole("heading",{level:1})).toBeVisible();
+    await expect(page.locator(".business-crumbs")).toHaveCount(0);
+  }
+  await page.goto("/services");
+  await expect(page.locator(".services-hero-photo img")).toHaveAttribute("src",/course-workbench\.webp/);
+  for(const asset of ["/editorial/course-workbench.webp","/editorial/server-rack.webp","/images/industries/steel-frame.webp","/images/industries/container-port.webp"]){
+    await expect(await request.get(asset)).toBeOK();
+  }
+});

@@ -11,7 +11,8 @@ import { catalogEntries, type CatalogEntry } from "@/lib/business/public";
 import { EntryCard } from "@/components/entry-card";
 import { MotionReveal } from "@/components/immersive/motion";
 import { entryVisual, ImageCredit, VisualFigure, VisualImage } from "@/components/visual-media";
-import { topicVisual, visuals } from "@/lib/content/visual-assets";
+import { topicVisual, realPhotos } from "@/lib/content/visual-assets";
+import { BusinessHeroPhotos } from "./business-hero-photos";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
 import { EnquiryChannels, hasEnquiryChannel } from "./enquiry-channels";
 import type { ReactNode } from "react";
@@ -99,10 +100,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
           <div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.start:c.labels.services}</BusinessLink>
             {featured.length>0&&<BusinessLink locale={locale} to="work">{c.explore}</BusinessLink>}</div>
         </div>
-        <figure className="business-hero-art">
-          <VisualImage asset={hero??visuals.core} locale={locale} shape="square" priority sizes="(max-width: 760px) 94vw, (max-width: 1200px) 47vw, 650px"/>
-          {hero?.credit&&<figcaption><ImageCredit credit={hero.credit} locale={locale}/></figcaption>}
-        </figure>
+        <BusinessHeroPhotos locale={locale} approvedHero={hero}/>
       </div>
       <div className="site-width business-hero-bottom"><a href={services.length?"#business-services":"#business-solutions"}><ArrowDown size={17} aria-hidden="true"/>{services.length?c.labels.services:c.labels.solutions}</a></div>
     </section>
@@ -117,7 +115,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
       <div className="business-actions"><BusinessLink locale={locale} to="work"/></div>
     </BusinessSection>}
     <BusinessSection id="business-solutions" title={copy("home-challenges")?.title||c.challengeHeading}>
-      <div className="business-editorial-split"><VisualFigure asset={visuals.workflow} locale={locale} className="business-workflow-visual"/>
+      <div className="business-editorial-split"><VisualFigure asset={realPhotos.serverRack} locale={locale} className="business-workflow-visual"/>
       <div className="business-challenges">
         <div className="business-challenge-head"><span>{c.challenge}</span><span>{c.approach}</span></div>
         {c.challenges.map(([challenge,approach,slug])=>{

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import { notFound } from "next/navigation";
-import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
+import { businessCopy, type BusinessKey } from "@/i18n/business";
 import { localized, type Locale } from "@/i18n/paths";
 import { catalogEntries } from "@/lib/business/public";
 import { catalogKinds, industrySolutions, solutionServices, type CatalogKind } from "@/lib/business/catalog";
@@ -15,7 +15,7 @@ import { Gallery } from "./gallery";
 import { enterprisePreview } from "@/lib/business/editorial-preview";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
 import { entryVisual, VisualFigure } from "./visual-media";
-import { productLandscape, topicVisual, visuals, type VisualAsset } from "@/lib/content/visual-assets";
+import { productLandscape, realPhotos, topicVisual, visuals, type VisualAsset } from "@/lib/content/visual-assets";
 import type { ReactNode } from "react";
 
 const draftNotice={
@@ -24,26 +24,15 @@ const draftNotice={
   de:"Entwurf zur Freigabe. Prüfen Sie Einstufung, Umfang und Rechte vor der Veröffentlichung.",
 };
 
-export function Breadcrumbs({locale,section,detail}:{locale:Locale;section:BusinessKey;detail?:string}) {
-  const c=businessCopy(locale);
-  return <nav aria-label={["Breadcrumb","Fil d’Ariane","Brotkrumennavigation"][["en","fr","de"].indexOf(locale)]} className="business-crumbs">
-    <ol><li><Link href={localized(locale,"/")}>{c.home}</Link></li>
-      {(section==="founder"||section==="philosophy")&&<li><Link href={localized(locale,"/company")}>{c.labels.company}</Link></li>}
-      <li>{detail?<Link href={localized(locale,businessPaths[section])}>{c.labels[section]}</Link>:<span aria-current="page">{c.labels[section]}</span>}</li>
-      {detail&&<li aria-current="page">{detail}</li>}</ol>
-  </nav>;
-}
+const pageVisuals: Partial<Record<BusinessKey,VisualAsset>>={company:realPhotos.workbench,labs:visuals.labs,insights:realPhotos.hardware,products:productLandscape};
 
-const pageVisuals: Partial<Record<BusinessKey,VisualAsset>>={company:visuals.studio,labs:visuals.labs,insights:visuals.editorial,products:productLandscape};
-
-export function BusinessPageHead({locale,section,title,description,children,art,detail=Boolean(title)}: {
-  locale:Locale;section:BusinessKey;title?:string;description?:string;children:ReactNode;art?:VisualAsset;detail?:boolean;
+export function BusinessPageHead({locale,section,title,description,children,art}: {
+  locale:Locale;section:BusinessKey;title?:string;description?:string;children:ReactNode;art?:VisualAsset;
 }) {
   const c=businessCopy(locale);
   const visual=art??(!title?pageVisuals[section]:undefined);
   const heading=title??c.labels[section];
   return <div className="business business-inner" data-business-page={section}><div className="site-width page">
-    <Breadcrumbs locale={locale} section={section} detail={detail?title:undefined}/>
     <header className={"business-page-head"+(visual?" business-page-head-visual":"")}>
       <div><h1>{heading}</h1>{description&&description!==heading&&<p>{description}</p>}</div>
       {visual&&<VisualFigure asset={visual} locale={locale} priority className="business-page-art"/>}
@@ -138,7 +127,7 @@ export async function CompanyPage({locale,section,portfolio}:{locale:Locale;sect
     {item.summary&&<p>{item.summary}</p>}
     <Markdown disallowedElements={["img"]}>{item.body}</Markdown>
   </article>;};
-  return <BusinessPageHead locale={locale} section={section} title={company?.title} detail={false} description={company?.summary||businessDescription(locale,section)}>
+  return <BusinessPageHead locale={locale} section={section} title={company?.title} description={company?.summary||businessDescription(locale,section)}>
     {section==="company"&&<>
       <StructuredData data={{"@context":"https://schema.org","@type":"Organization",name:"P-Tenq",url:siteUrl,description:c.companyIntro}}/>
       {company?.body?<article lang={company.locale} className="prose"><Markdown disallowedElements={["img"]}>{company.body}</Markdown></article>:<>

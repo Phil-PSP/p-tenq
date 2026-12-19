@@ -57,6 +57,60 @@ export const industryVisuals: Record<string, VisualAsset> = {
   },
 };
 
+// Editorial photography represents real environments, not P-TENQ client work.
+export const realPhotos = {
+  workbench: {
+    src: "/editorial/course-workbench.webp", focal: [63,50],
+    alt: { en: "Laptop and code display at a software development workspace", fr: "Ordinateur portable et écran de code dans un espace de développement", de: "Laptop und Code-Anzeige an einem Entwicklungsarbeitsplatz" },
+    credit: { name: "Daniil Komov", editorial: true, source: "https://www.pexels.com/photo/modern-workspace-with-laptop-and-code-display-34804016/", license: "Pexels License", licenseUrl: "https://www.pexels.com/license/" },
+  },
+  serverRack: {
+    src: "/editorial/server-rack.webp", focal: [50,50],
+    alt: { en: "Blue-lit server racks in a data center", fr: "Baies de serveurs éclairées en bleu dans un centre de données", de: "Blau beleuchtete Serverracks in einem Rechenzentrum" },
+    credit: { name: "Panumas Nikhomkhai", editorial: true, source: "https://www.pexels.com/photo/close-up-of-a-blue-server-rack-in-datacenter-37730211/", license: "Pexels License", licenseUrl: "https://www.pexels.com/license/" },
+  },
+  hardware: { ...visuals.editorial, alt: { en: "Computer motherboard and electronic components", fr: "Carte mère et composants électroniques", de: "Computer-Mainboard und elektronische Komponenten" } },
+  construction: industryVisuals["construction-engineering"],
+  classroom: industryVisuals.education,
+  hospitality: industryVisuals.hospitality,
+  logistics: industryVisuals["transportation-logistics"],
+} satisfies Record<string, VisualAsset>;
+
+const servicePhotos: Record<string, VisualAsset> = {
+  "software-engineering": realPhotos.workbench,
+  "custom-software-development": realPhotos.workbench,
+  "website-design-development": realPhotos.workbench,
+  "artificial-intelligence-automation": realPhotos.workbench,
+  "ai-automation": realPhotos.workbench,
+  "it-infrastructure": realPhotos.serverRack,
+  "it-infrastructure-networking": realPhotos.serverRack,
+  "cloud-deployment": realPhotos.serverRack,
+  "cloud-computing-devops": realPhotos.serverRack,
+  "cybersecurity-data-protection": realPhotos.serverRack,
+  "database-development-data-analytics": realPhotos.serverRack,
+  "software-maintenance-technical-support": realPhotos.hardware,
+  "software-engineering-training": realPhotos.classroom,
+};
+export function servicePhoto(slug: string): VisualAsset | undefined {
+  return servicePhotos[slug];
+}
+export function solutionPhoto(slug: string, category: string): VisualAsset {
+  if (slug === "project-site-management" || slug === "field-service-management") return realPhotos.construction;
+  if (slug === "booking-reservation-systems") return realPhotos.hospitality;
+  if (category === "assets-logistics" || slug === "procurement-supply-chain") return realPhotos.logistics;
+  if (category === "infrastructure-security") return realPhotos.serverRack;
+  return realPhotos.workbench;
+}
+export function articlePhoto(slug: string, tags: string[]): VisualAsset {
+  const topic = [slug,...tags].join(" ").toLowerCase();
+  if (/fleet|logistic|transport|supply.chain/.test(topic)) return realPhotos.logistics;
+  if (/construction|site.management/.test(topic)) return realPhotos.construction;
+  if (/education|school|learning|training/.test(topic)) return realPhotos.classroom;
+  if (/server|cloud|network|security|infrastructure|database/.test(topic)) return realPhotos.serverRack;
+  if (/hardware|computer.repair|electronics/.test(topic)) return realPhotos.hardware;
+  return realPhotos.workbench;
+}
+
 const catalogVisuals:Partial<Record<CatalogKind,Record<string,VisualAsset>>>= {
   industries:industryVisuals,
   services:{
@@ -67,13 +121,13 @@ const catalogVisuals:Partial<Record<CatalogKind,Record<string,VisualAsset>>>= {
   },
   solutions:{
     "digital-business-operations":visuals.workflow,
-    "education-management":{src:"/images/solutions/education-lab.webp",focal:[54,47],caption:illustrativeScene},
-    "project-site-management":{src:"/images/solutions/site-planning.webp",focal:[51,45],caption:illustrativeScene},
-    "restaurant-operations":{src:"/images/solutions/hospitality-operations.webp",focal:[56,55],caption:illustrativeScene},
-    "fleet-logistics":{src:"/images/solutions/logistics-dock.webp",focal:[48,56],caption:illustrativeScene},
+    "education-management":realPhotos.classroom,
+    "project-site-management":realPhotos.construction,
+    "restaurant-operations":realPhotos.hospitality,
+    "fleet-logistics":realPhotos.logistics,
   },
 };
 
 export function topicVisual(kind: CatalogKind, slug: string): VisualAsset | undefined {
-  return catalogVisuals[kind]?.[slug];
+  return (kind === "services" ? servicePhoto(slug) : undefined) ?? catalogVisuals[kind]?.[slug];
 }
