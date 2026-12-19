@@ -75,8 +75,9 @@ test("production displays editorial photographs without breadcrumb navigation",a
   await page.goto("/services");
   await expect(page.locator(".services-hero-photo img")).toHaveAttribute("src",/services-hero\.webp/);
   const servicePhotos=await page.locator(".service-card-photo img").evaluateAll(images=>images.map(image=>(image as HTMLImageElement).getAttribute("src")));
-  expect(servicePhotos).toHaveLength(12);
-  expect(new Set(servicePhotos).size).toBe(12);
+  // Production intentionally displays only the approved catalogue, not draft services.
+  expect(servicePhotos).toHaveLength(6);
+  expect(new Set(servicePhotos).size).toBe(servicePhotos.length);
   await expect(page.locator(".services-hero-photo .visual-credit")).toHaveCount(0);
   await expect(page.locator(".service-card-photo .visual-credit")).toHaveCount(0);
   await page.goto("/solutions");
