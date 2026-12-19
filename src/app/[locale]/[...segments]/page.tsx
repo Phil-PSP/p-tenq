@@ -10,6 +10,7 @@ import { ProjectList } from "@/components/project-list";
 import { ContactForm } from "@/components/contact-form";
 import { Gallery } from "@/components/gallery";
 import { entryVisual, VisualFigure } from "@/components/visual-media";
+import { articlePhoto } from "@/lib/content/visual-assets";
 import { PrintButton } from "@/components/print-button";
 import { ArticleBody,Highlight } from "@/components/article-body";
 import { ExperiencePage } from "@/components/immersive/experience-page";
@@ -30,7 +31,7 @@ import { businessIntakeEnabled,contactEnabled,localDrafts,siteUrl } from "@/lib/
 import { searchSchema } from "@/lib/forms";
 import { publicClient } from "@/lib/supabase/server";
 import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
-import { businessDescription, Breadcrumbs, BusinessPageHead, CatalogPage, CompanyPage, FaqPage, isCatalogKind, StructuredData } from "@/components/business-page";
+import { businessDescription, BusinessPageHead, CatalogPage, CompanyPage, FaqPage, isCatalogKind, StructuredData } from "@/components/business-page";
 import { BusinessLink } from "@/components/business-home";
 import { catalogEntries } from "@/lib/business/public";
 import { BusinessIntake } from "@/components/business-intake";
@@ -270,7 +271,7 @@ async function SectionContent({section,locale,query}:{section:Section;locale:Loc
 async function Detail({section,slug,locale}:{section:typeof detailSections[number];slug:string;locale:Locale}) {
   const item=await findEntry(section,slug,locale);
   if(!item) notFound();
-  const cover=entryVisual(item,locale);
+  const cover=entryVisual(item,locale)??(section==="journal"?articlePhoto(item.slug,item.tags):undefined);
   const collection=await entries(section,locale);
   const related=collection.filter(entry=>entry.id!==item.id&&entry.status===item.status&&
     (entry.category===item.category&&Boolean(entry.category)||entry.tags.some(tag=>item.tags.includes(tag)))).slice(0,3);
@@ -291,7 +292,6 @@ async function Detail({section,slug,locale}:{section:typeof detailSections[numbe
     de:{minutes:"Min. Lesezeit",nav:"Artikelnavigation",newer:"Neuerer Artikel",older:"Älterer Artikel"},
   }[locale];
   return <article id={section==="projects"?"case-study":undefined} className="site-width page">
-    <Breadcrumbs locale={locale} section={section==="projects"?"work":section==="journal"?"insights":"labs"} detail={item.title}/>
     <header className="page-head">
       <p className="eyebrow">{item.category||sectionCopy(locale,section)[0]}{item.stage&&" · "+item.stage}</p>
       <h1>{item.title}</h1><p>{item.summary}</p>
@@ -372,14 +372,14 @@ export default async function Page({params,searchParams}:Props){
     if(section==="project-estimator"&&!(await experienceSettings()).flags.project_estimator) notFound();
     const key=section==="request-quote"?"quote":section==="consultation"?"consultation":"estimator";
     const copy=key==="estimator"?null:await findEntry("homepage",key+"-overview",locale);
-    return <BusinessPageHead locale={locale} section={key} title={copy?.title} detail={false} description={copy?.summary||businessDescription(locale,key)}>
+    return <BusinessPageHead locale={locale} section={key} title={copy?.title} description={copy?.summary||businessDescription(locale,key)}>
       <BusinessIntake locale={locale} mode={key}/>
     </BusinessPageHead>;
   }
   if(!slug&&section==="faq") return <FaqPage locale={locale} query={value(query,"q")}/>;
   if(!slug&&section==="contact"){
     const copy=await findEntry("homepage","contact-overview",locale);
-    return <BusinessPageHead locale={locale} section="contact" title={copy?.title} detail={false} description={copy?.summary||businessCopy(locale).finalIntro}>
+    return <BusinessPageHead locale={locale} section="contact" title={copy?.title} description={copy?.summary||businessCopy(locale).finalIntro}>
       <EnquiryChannels locale={locale}/>
       <SectionContent section="contact" locale={locale} query={query}/>
       {copy?.body&&<article className="prose section-block" lang={copy.locale}><Markdown disallowedElements={["img"]}>{copy.body}</Markdown></article>}

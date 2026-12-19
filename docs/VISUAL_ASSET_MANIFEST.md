@@ -53,3 +53,7 @@ The owner supplied the originals in `public/images/ptenq`. The site uses nine cu
 | 097–100 | 4 | Founder portrait, alternate portrait, workplace scene and verified company photo | 1600 × 2000 portrait or 1600 × 1000 landscape |
 
 For each approved CMS image, record its dimensions, purpose, alt text, creator, license, source, crop focus, and the owner’s publication decision. Keep private material in Supabase’s private media bucket until review, or in the ignored local editorial directory while sourcing.
+
+## Photography-first website refresh
+
+The homepage now has four manually controlled hero slides, with an approved CMS hero retained as the first slide if supplied. The existing licensed workbench, server rack, construction and port photographs appear on the landing page and relevant services, solutions and industry sections. Articles without approved media receive topic-based editorial examples; project and founder imagery remains subject to the existing approval rules. Original illustrations are retained where no suitable verified photo exists. All reused photo credits travel with the assets. These images illustrate environments, not P-TENQ premises or client engagements.

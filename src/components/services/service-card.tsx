@@ -4,6 +4,8 @@ import { ArrowUpRight, Brain, Cloud, Code2, Database, Globe, GraduationCap, Layo
 import { localized, type Locale } from "@/i18n/paths";
 import { MotionReveal, useMotionPreference } from "@/components/immersive/motion";
 import type { ServiceCardData } from "./service-types";
+import { servicePhoto } from "@/lib/content/visual-assets";
+import { VisualFigure } from "@/components/visual-media";
 import { ServiceIllustration } from "./service-illustration";
 
 const icons: Record<string, typeof Code2> = {
@@ -11,6 +13,7 @@ const icons: Record<string, typeof Code2> = {
 };
 
 export function ServiceCard({ entry, locale, index = 0 }: { entry: ServiceCardData; locale: Locale; index?: number }) {
+  const photo = servicePhoto(entry.slug);
   const cardRef = useRef<HTMLElement>(null);
   const Icon = icons[entry.icon ?? ""] ?? Code2;
   const { level } = useMotionPreference();
@@ -43,7 +46,7 @@ export function ServiceCard({ entry, locale, index = 0 }: { entry: ServiceCardDa
         <span className="service-icon-wrap"><Icon className="service-icon" aria-hidden="true" /></span>
         <span className="service-category">{entry.category}</span>
       </div>
-      {entry.id && <ServiceIllustration serviceId={entry.id} className="service-card-art" />}
+      {photo ? <VisualFigure asset={photo} locale={locale} className="service-card-photo"/> : entry.id && <ServiceIllustration serviceId={entry.id} className="service-card-art" />}
       {entry.id && <p className="service-number">{entry.id}</p>}
       <h3><Link href={localized(locale, `/services/${entry.slug}`)} prefetch={false} className="service-detail-link">
         {entry.title} <ArrowUpRight size={15} aria-hidden="true" />

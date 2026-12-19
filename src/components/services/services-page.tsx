@@ -7,6 +7,7 @@ import { localized, type Locale } from "@/i18n/paths";
 import { businessIntakeEnabled, localDrafts } from "@/lib/config";
 import type { Entry } from "@/lib/content/model";
 import { builtInServiceBySlug, builtInServices, servicesPageContent } from "@/lib/business/services-content";
+import { servicePhoto } from "@/lib/content/visual-assets";
 import { ServicesCatalogue } from "./services-catalogue";
 import { ServiceIllustration } from "./service-illustration";
 import type { ServiceCardData } from "./service-types";
@@ -62,7 +63,7 @@ export function ServiceDetailPage({ locale, slug }: { locale: Locale; slug: stri
   const service = builtInServiceBySlug(locale, slug);
   if (!service) notFound();
   const related = builtInServices(locale).filter((item) => item.slug !== service.slug && item.categoryKey === service.categoryKey).slice(0, 3);
-  return <BusinessPageHead locale={locale} section="services" title={service.title} description={service.summary} detail>
+  return <BusinessPageHead locale={locale} section="services" title={service.title} description={service.summary} art={servicePhoto(service.slug)}>
     <article className="service-detail" lang={locale}>
       <p className="eyebrow">{service.id} · {service.category}</p><p className="service-tagline">{service.tagline}</p>
       <ServiceIllustration serviceId={service.id} icon={service.icon} className="service-detail-art" />

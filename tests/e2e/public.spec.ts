@@ -17,7 +17,15 @@ test("homepage links, brand art, and responsive width",async({page})=>{
   expect((await page.request.get("/brand/p-tenq-bold.png")).status()).toBe(404);
   await expect.poll(()=>brand.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   const photo=page.locator(".business-hero-art img");
-  await expect(photo).toHaveAttribute("src",/digital-core\.webp/);
+  await expect(photo).toHaveAttribute("src",/course-workbench\.webp/);
+  await page.getByRole("button",{name:"Next photo"}).click();
+  await expect(photo).toHaveAttribute("src",/server-rack\.webp/);
+  await page.getByRole("button",{name:"Next photo"}).click();
+  await expect(photo).toHaveAttribute("src",/steel-frame\.webp/);
+  await page.getByRole("button",{name:"Next photo"}).click();
+  await expect(photo).toHaveAttribute("src",/container-port\.webp/);
+  await page.getByRole("button",{name:"Next photo"}).click();
+  await expect(photo).toHaveAttribute("src",/course-workbench\.webp/);
   await expect.poll(()=>photo.evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   const fits=await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth);
   expect(fits).toBe(true);
@@ -133,8 +141,7 @@ test("projects, case study and enquiry setup are accessible by keyboard",async({
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("navigation",{name:"Breadcrumb"}).getByRole("link",{name:"Home"})).toBeFocused();
-  await page.keyboard.press("Tab");
+  await expect(page.locator(".business-crumbs")).toHaveCount(0);
   await expect(page.getByRole("searchbox")).toBeFocused();
 
   const audit=async(title:RegExp)=>{
