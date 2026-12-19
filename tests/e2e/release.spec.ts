@@ -71,12 +71,13 @@ test("production displays editorial photographs without breadcrumb navigation",a
     await page.goto(path);
     await expect(page.getByRole("heading",{level:1})).toBeVisible();
     await expect(page.locator(".business-crumbs")).toHaveCount(0);
+    if(path==="/de/services") await expect(page.locator(".services-catalogue .service-card-photo img")).toHaveCount(12);
   }
   await page.goto("/services");
   await expect(page.locator(".services-hero-photo img")).toHaveAttribute("src",/services-hero\.webp/);
   const servicePhotos=await page.locator(".service-card-photo img").evaluateAll(images=>images.map(image=>(image as HTMLImageElement).getAttribute("src")));
-  // Production intentionally displays only the approved catalogue, not draft services.
-  expect(servicePhotos).toHaveLength(6);
+  await expect(page.locator(".services-catalogue .service-card")).toHaveCount(12);
+  expect(servicePhotos).toHaveLength(12);
   expect(new Set(servicePhotos).size).toBe(servicePhotos.length);
   await expect(page.locator(".services-hero-photo .visual-credit")).toHaveCount(0);
   await expect(page.locator(".service-card-photo .visual-credit")).toHaveCount(0);
@@ -88,4 +89,40 @@ test("production displays editorial photographs without breadcrumb navigation",a
   for(const asset of ["/images/editorial/photography/home-engineering.webp","/images/editorial/photography/home-infrastructure.webp","/images/editorial/photography/home-construction.webp","/images/editorial/photography/home-logistics.webp"]){
     await expect(await request.get(asset)).toBeOK();
   }
+});
+
+test("all service cards load distinct photos and support accessible motion and filters",async({page,isMobile})=>{
+  test.setTimeout(90000);
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/services");
+  const cards=page.locator(".services-catalogue .service-card");
+  await expect(cards).toHaveCount(12);
+  await expect(page.locator("html")).toHaveAttribute("data-motion","full");
+  await expect(page.locator(".services-hero-photo")).toHaveCSS("animation-name","services-photo-enter");
+  // Check every actual card, not merely the subset that happened to render <img>.
+  for(const card of await cards.all()){
+    const image=card.locator(".service-card-photo img");
+    await expect(image).toHaveCount(1);
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(()=>image.evaluate(img=>(img as HTMLImageElement).naturalWidth),{timeout:15000}).toBeGreaterThan(0);
+  }
+  if(!isMobile){
+    const first=cards.first();
+    await first.hover();
+    await expect.poll(()=>first.locator("img").evaluate(img=>getComputedStyle(img).transform)).not.toBe("none");
+    await expect(first.locator("img")).toHaveCSS("transition-duration","0.65s, 0.4s");
+  }
+  const category=page.locator("#services-catalogue select");
+  await category.selectOption("software-applications");
+  await expect(cards).toHaveCount(3);
+  await category.selectOption("all");
+  await expect(cards).toHaveCount(12);
+  await page.locator("#services-catalogue input[type=search]").fill("zz-no-such-service");
+  await expect(cards).toHaveCount(0);
+  await page.locator("#services-catalogue input[type=search]").clear();
+  await expect(cards).toHaveCount(12);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.locator("html")).toHaveAttribute("data-motion","reduced");
+  await expect(page.locator(".services-hero-photo")).toHaveCSS("animation-name","none");
+  await expect(page.locator(".service-card-photo img").first()).toHaveCSS("transition-property","none");
 });

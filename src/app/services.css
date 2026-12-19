@@ -219,51 +219,6 @@
   transition: inherit;
 }
 
-.service-card-motion:hover,
-.service-card-motion:focus-within {
-  border-color: var(--services-blue);
-  transform: perspective(900px) translate3d(var(--magnet-x, 0px), calc(var(--magnet-y, 0px) - 6px), 0)
-    rotateX(var(--magnet-rotate-x, 0deg)) rotateY(var(--magnet-rotate-y, 0deg));
-  box-shadow: 0 18px 38px -22px color-mix(in srgb, var(--services-blue) 55%, transparent);
-}
-
-.service-card-motion .service-card-art {
-  transition: border-color 0.28s, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.service-card-motion:hover .service-card-art,
-.service-card-motion:focus-within .service-card-art {
-  border-color: color-mix(in srgb, var(--services-blue) 55%, var(--line));
-  transform: translateY(-2px) scale(1.015);
-}
-
-.service-card-motion .service-icon-wrap {
-  transition: background-color 0.24s, border-color 0.24s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: service-card-breathe 4.8s ease-in-out infinite;
-  animation-delay: var(--service-breath-delay, 0s);
-}
-
-.service-card-motion:hover .service-icon-wrap,
-.service-card-motion:focus-within .service-icon-wrap {
-  border-color: color-mix(in srgb, var(--services-blue) 55%, var(--line));
-  background: color-mix(in srgb, var(--services-blue) 15%, var(--panel));
-  transform: rotate(-5deg) scale(1.06);
-  animation-play-state: paused;
-}
-
-.service-card-motion:hover .service-icon-wrap {
-  animation-play-state: paused;
-}
-
-.service-card-motion .service-detail-link svg {
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.service-card-motion:hover .service-detail-link svg,
-.service-card-motion:focus-within .service-detail-link svg {
-  transform: translate(2px, -2px);
-}
-
 .service-card-header {
   display: flex;
   justify-content: space-between;
@@ -1095,19 +1050,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .services * {
+  .services-wrapper *,
+  .services-wrapper *::before,
+  .services-wrapper *::after {
     animation: none !important;
     transition: none !important;
-  }
-
-  .service-card-motion:hover,
-  .service-card-motion:focus-within,
-  .service-card-motion:hover .service-card-art,
-  .service-card-motion:focus-within .service-card-art,
-  .service-card-motion:hover .service-icon-wrap,
-  .service-card-motion:focus-within .service-icon-wrap {
-    transform: none;
-    box-shadow: none;
   }
 }
 
@@ -1119,16 +1066,6 @@
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes service-card-breathe {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--services-blue) 0%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--services-blue) 11%, transparent);
   }
 }
 
@@ -1400,4 +1337,77 @@ html[data-motion="minimal"] .industry-card-cta:hover svg {
   .services-industry-showcase .services-industries {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Services motion: purposeful movement, never required for access to content. */
+.services-catalogue { position: relative; }
+.services-catalogue-item { min-width: 0; height: 100%; }
+.service-card { min-width: 0; }
+.service-card:focus-within { border-color: var(--services-blue); }
+.services-filter :is(input, select):focus-visible {
+  border-color: var(--services-blue);
+  outline-offset: 3px;
+}
+@keyframes services-rise {
+  from { opacity: .25; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes services-photo-enter {
+  from { opacity: .35; transform: translate3d(0, 18px, 0) scale(.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+html[data-motion="full"] .services-hero-content > * {
+  animation: services-rise 760ms cubic-bezier(.16,1,.3,1) both;
+}
+html[data-motion="full"] .services-hero-content > h1 { animation-delay: 70ms; }
+html[data-motion="full"] .services-hero-content > .services-hero-intro { animation-delay: 140ms; }
+html[data-motion="full"] .services-hero-content > .services-actions { animation-delay: 210ms; }
+html[data-motion="full"] .services-hero-photo {
+  animation: services-photo-enter 1000ms cubic-bezier(.16,1,.3,1) 100ms both;
+}
+html[data-motion="full"] .services-hero-photo img,
+html[data-motion="full"] .service-card-photo img {
+  transition: transform 650ms cubic-bezier(.22,1,.36,1), filter 400ms ease;
+}
+html[data-motion="full"] .service-card .service-icon-wrap,
+html[data-motion="full"] .service-card .service-detail-link svg {
+  transition: transform 300ms cubic-bezier(.22,1,.36,1), background-color 300ms ease, border-color 300ms ease;
+}
+html[data-motion="full"] .services-filter :is(input, select),
+html[data-motion="full"] .services-actions .business-button {
+  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+html[data-motion="full"] .services-wrapper :is(.principle-card,.challenge-card,.tech-group,.services-why article,.services-featured-list li) {
+  transition: border-color 260ms ease, box-shadow 300ms ease, transform 320ms cubic-bezier(.22,1,.36,1);
+}
+html[data-motion="full"] .services-process details[open] > :is(p,ul),
+html[data-motion="full"] .services-faq details[open] > p {
+  animation: services-rise 320ms cubic-bezier(.16,1,.3,1) both;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-motion="full"] .services-hero-photo:hover img { transform: scale(1.045); }
+  html[data-motion="full"] .service-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--services-blue);
+    box-shadow: 0 20px 42px -22px color-mix(in srgb, var(--services-blue) 65%, transparent);
+  }
+  html[data-motion="full"] .service-card:hover .service-card-photo img { transform: scale(1.075); }
+  html[data-motion="full"] .service-card:hover .service-icon-wrap {
+    transform: translateY(-2px) rotate(-5deg);
+    border-color: var(--services-blue);
+    background: color-mix(in srgb, var(--blue) 15%, var(--panel));
+  }
+  html[data-motion="full"] .service-card:hover .service-detail-link svg { transform: translate(3px,-3px); }
+  html[data-motion="full"] .services-actions .business-button:hover { transform: translateY(-2px); }
+  html[data-motion="full"] .services-wrapper :is(.principle-card,.challenge-card,.tech-group,.services-why article,.services-featured-list li):hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--blue) 60%, var(--line));
+  }
+}
+html[data-motion="full"] .service-card:focus-within .service-card-photo img { transform: scale(1.05); }
+html[data-motion="full"] .service-card:focus-within .service-detail-link svg { transform: translate(3px,-3px); }
+html[data-motion="reduced"] .services-wrapper .service-card,
+html[data-motion="reduced"] .services-wrapper .service-card a { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="full"] .services-wrapper :is(.service-card,.service-card-photo img,.services-hero-photo img,.service-icon-wrap,.service-detail-link svg,.principle-card,.challenge-card,.tech-group,.services-actions .business-button) { transform:none!important; }
 }

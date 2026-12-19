@@ -5,6 +5,7 @@ import { localized } from "@/i18n/paths";
 import type { Entry } from "@/lib/content/model";
 import type { servicesPageContent } from "@/lib/business/services-content";
 import { IndustryShowcase } from "./industry-showcase";
+import { MotionReveal } from "@/components/immersive/motion";
 
 type Content = ReturnType<typeof servicesPageContent>;
 
@@ -30,7 +31,7 @@ export function ServicesSections({ locale, content, catalogue, configurator, app
 
   return <>
     <section className="services-section" aria-labelledby="services-architecture-heading">
-      <div className="services-section-head"><h2 id="services-architecture-heading">{copy.architectureHeading[locale]}</h2><p>{copy.architectureIntro[locale]}</p></div>
+      <MotionReveal className="services-section-head" distance={20} startOpacity={.35} duration={.6}><h2 id="services-architecture-heading">{copy.architectureHeading[locale]}</h2><p>{copy.architectureIntro[locale]}</p></MotionReveal>
       <div className="services-principles">{content.principles.map((item) => <article key={item.icon} className="principle-card">
         <span className="principle-icon" aria-hidden="true">{item.icon === "ShieldCheck" ? "◇" : item.icon === "Activity" ? "⌁" : item.icon === "Layers" ? "▤" : "◎"}</span>
         <h3>{item.title[locale]}</h3><p>{item.description[locale]}</p>
@@ -41,14 +42,14 @@ export function ServicesSections({ locale, content, catalogue, configurator, app
     {catalogue}
 
     <section className="services-section services-featured" aria-labelledby="services-featured-heading">
-      <div className="services-section-head"><h2 id="services-featured-heading">{({ en: "Featured capabilities", fr: "Compétences à la une", de: "Ausgewählte Kompetenzen" })[locale]}</h2><p>{content.hero.description}</p></div>
+      <MotionReveal className="services-section-head" distance={20} startOpacity={.35} duration={.6}><h2 id="services-featured-heading">{({ en: "Featured capabilities", fr: "Compétences à la une", de: "Ausgewählte Kompetenzen" })[locale]}</h2><p>{content.hero.description}</p></MotionReveal>
       <ul className="services-featured-list">{content.featured.map((service) => <li key={service.id}>
         <span>{service.id}</span>{service.capabilities[0] ?? service.summary}
       </li>)}</ul>
     </section>
 
     <section className="services-section" aria-labelledby="services-solutions-heading">
-      <div className="services-section-head"><h2 id="services-solutions-heading">{copy.solutionsHeading[locale]}</h2><p>{copy.solutionsIntro[locale]}</p></div>
+      <MotionReveal className="services-section-head" distance={20} startOpacity={.35} duration={.6}><h2 id="services-solutions-heading">{copy.solutionsHeading[locale]}</h2><p>{copy.solutionsIntro[locale]}</p></MotionReveal>
       <div className="services-challenges">{content.challenges.map((item, index) => <article className="challenge-card" key={item.challenge}>
         <span className="challenge-number">{String(index + 1).padStart(2, "0")}</span><h3>{item.challenge}</h3><p>{item.description}</p>
         <p className="challenge-solution">{item.solution}</p>
@@ -58,12 +59,12 @@ export function ServicesSections({ locale, content, catalogue, configurator, app
     <IndustryShowcase locale={locale} industries={content.industries} services={content.services} />
 
     <section className="services-section" aria-labelledby="services-why-heading">
-      <div className="services-section-head"><h2 id="services-why-heading">{({ en: "Why work with P-TENQ", fr: "Pourquoi travailler avec P-TENQ", de: "Warum mit P-TENQ arbeiten" })[locale]}</h2></div>
+      <MotionReveal className="services-section-head" distance={20} startOpacity={.35} duration={.6}><h2 id="services-why-heading">{({ en: "Why work with P-TENQ", fr: "Pourquoi travailler avec P-TENQ", de: "Warum mit P-TENQ arbeiten" })[locale]}</h2></MotionReveal>
       <div className="services-why">{content.why.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
     </section>
 
     <section className="services-section" aria-labelledby="services-process-heading">
-      <div className="services-section-head"><h2 id="services-process-heading">{copy.processHeading[locale]}</h2><p>{copy.processIntro[locale]}</p></div>
+      <MotionReveal className="services-section-head" distance={20} startOpacity={.35} duration={.6}><h2 id="services-process-heading">{copy.processHeading[locale]}</h2><p>{copy.processIntro[locale]}</p></MotionReveal>
       <ol className="services-process engineering-flow">{content.process.map((item, index) => <li key={item.title}>
         <details name="engineering-process" open={index === 0}><summary><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item.title}</summary>
           <p>{item.description}</p><ul>{item.outputs.map((output) => <li key={output}>{output}</li>)}</ul>
@@ -72,7 +73,7 @@ export function ServicesSections({ locale, content, catalogue, configurator, app
     </section>
 
     <section className="services-section" aria-labelledby="services-technologies-heading">
-      <div className="services-section-head"><h2 id="services-technologies-heading">{copy.technologiesHeading[locale]}</h2><p>{copy.technologiesIntro[locale]}</p></div>
+      <MotionReveal className="services-section-head" distance={20} startOpacity={.35} duration={.6}><h2 id="services-technologies-heading">{copy.technologiesHeading[locale]}</h2><p>{copy.technologiesIntro[locale]}</p></MotionReveal>
       <div className="services-technologies">{content.technologies.map((group) => <article className="tech-group" key={group.name}>
         <h3>{group.name}</h3><ul className="tech-items">{group.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
       </article>)}</div>
@@ -80,7 +81,7 @@ export function ServicesSections({ locale, content, catalogue, configurator, app
     </section>
 
     {portfolio.length > 0 && <section className="services-section" aria-labelledby="services-projects-heading">
-      <div className="services-section-head"><h2 id="services-projects-heading">{copy.projectsHeading[locale]}</h2><p>{copy.projectsIntro[locale]}</p></div>
+      <MotionReveal className="services-section-head" distance={20} startOpacity={.35} duration={.6}><h2 id="services-projects-heading">{copy.projectsHeading[locale]}</h2><p>{copy.projectsIntro[locale]}</p></MotionReveal>
       {showDraftProjects && <p className="services-draft-notice" role="note">{({ en: "Portfolio concepts for local review; these are not public client case studies.", fr: "Concepts de portfolio pour validation locale ; ils ne constituent pas des études de cas clients publiées.", de: "Portfolio-Konzepte zur lokalen Prüfung; dies sind keine veröffentlichten Kundenreferenzen." })[locale]}</p>}
       <div className="services-projects">{portfolio.map((project, index) => <article className="service-project-card" key={`${project.status}-${project.name}-${index}`}>
         {project.status === "draft" && <span className="service-project-status">{({ en: "Draft concept", fr: "Concept brouillon", de: "Entwurf" })[locale]}</span>}
@@ -94,7 +95,7 @@ export function ServicesSections({ locale, content, catalogue, configurator, app
     {configurator}
 
     <section className="services-section services-faq" aria-labelledby="services-faq-heading">
-      <div className="services-section-head"><h2 id="services-faq-heading">{copy.faqHeading[locale]}</h2><p>{copy.faqIntro[locale]}</p></div>
+      <MotionReveal className="services-section-head" distance={20} startOpacity={.35} duration={.6}><h2 id="services-faq-heading">{copy.faqHeading[locale]}</h2><p>{copy.faqIntro[locale]}</p></MotionReveal>
       <div className="business-faq">{content.faqs.map(({ question, answer }) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
     </section>
   </>;

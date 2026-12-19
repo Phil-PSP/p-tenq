@@ -67,7 +67,7 @@ export function MotionControl({locale="en"}:{locale?:Locale}){
   </select></div>;
 }
 
-export function MotionReveal({children,className,delay=0}:{children:ReactNode;className?:string;delay?:number}){
+export function MotionReveal({children,className,delay=0,distance=10,startOpacity=.72,duration=timing.reveal/1000}:{children:ReactNode;className?:string;delay?:number;distance?:number;startOpacity?:number;duration?:number}){
   const {level}=useMotionPreference();
   const ref=useRef<HTMLDivElement>(null);
   const revealed=useRef(false);
@@ -76,31 +76,25 @@ export function MotionReveal({children,className,delay=0}:{children:ReactNode;cl
     const element=ref.current;
     if(!element||revealed.current||level!=="full"||!window.IntersectionObserver||!element.animate) return;
 
-    let disposed=false;
-    let cancel:(()=>void)|undefined;
+    let animation:Animation|undefined;
     const observer=new IntersectionObserver(([entry])=>{
-      if(!entry?.isIntersecting||entry.intersectionRatio<.16) return;
+      if(!entry?.isIntersecting||entry.intersectionRatio<.12) return;
       observer.disconnect();
-      void import("motion/mini").then(({animate})=>{
-        if(disposed) return;
-        revealed.current=true;
-        const animation=animate(element,{
-          transform:["translate3d(0, 10px, 0)","translate3d(0, 0, 0)"],
-          opacity:[.72,1]
-        },{duration:timing.reveal/1000,delay,ease:[...easing.entrance]});
-        cancel=()=>animation.cancel();
-      }).catch(()=>{
-        // The section stays visible if the animation library fails to load.
-      });
-    },{threshold:.16});
+      revealed.current=true;
+      // Native animation starts synchronously when visible. No hidden SSR state
+      // and no deferred library download that can miss a quickly-scrolling card.
+      animation=element.animate([
+        {transform:`translate3d(0,${distance}px,0)`,opacity:startOpacity},
+        {transform:"translate3d(0,0,0)",opacity:1}
+      ],{duration:duration*1000,delay:delay*1000,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"});
+    },{threshold:.12});
     observer.observe(element);
 
     return ()=>{
-      disposed=true;
       observer.disconnect();
-      cancel?.();
+      animation?.cancel();
     };
-  },[delay,level]);
+  },[delay,level,distance,startOpacity,duration]);
 
   return <div ref={ref} className={className}>{children}</div>;
 }
