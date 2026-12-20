@@ -12,7 +12,9 @@ import { solutionIndustryPhotos, solutionPhoto } from "@/lib/content/visual-asse
 import { VisualFigure } from "@/components/visual-media";
 import type { Entry } from "@/lib/content/model";
 import { BusinessEcosystem, DigitalMaturityAssessment, OperationsCommandCentre, SolutionCategoryNav, SolutionFinder, BusinessLab } from "./solutions-widgets";
-import { SolutionsCatalogue, SolutionIllustration, SolutionPhotoCard } from "./solutions-catalogue";
+import { SolutionsCatalogue, SolutionPhotoCard } from "./solutions-catalogue";
+import { solutionExamples } from "@/lib/business/business-examples";
+import { BusinessExampleFlow, exampleHeading } from "@/components/business-example";
 
 const challengeIcons=[Workflow,Network,Compass,Radio,Workflow,Compass,Radio,Network];
 const labels={
@@ -65,36 +67,37 @@ export function SolutionDetail({locale,solution}:{locale:Locale;solution:Solutio
   const text=labels[locale];
   const category=solutionCategories.find(item=>item.id===solution.category)!;
   const related=solution.related_solutions.map(slug=>solutions.find(item=>item.slug===slug)).filter((item):item is Solution=>Boolean(item));
-  const categoryIndex=solutionCategories.findIndex(item=>item.id===solution.category);
+  const example=solutionExamples[solution.slug];
+  const demo=demoIndex(solution.slug);
   return <div className="solutions-page sol-detail-page" lang={locale}>
     <StructuredData data={{"@context":"https://schema.org","@type":"Service",name:solution.title,description:solution.summary,url:siteUrl+solutionUrl(locale,solution.slug),provider:{"@type":"Organization",name:"P-TENQ",url:siteUrl},serviceType:solution.title,inLanguage:locale}}/>
-    <section className="sol-detail-hero"><div className="site-width"><div className="sol-detail-grid"><div className="sol-detail-copy"><span className="sol-category-pill">{solutionCategoryTitle(category,locale)}</span><p className="sol-eyebrow">{solution.id} · {solution.short_title??solution.title}</p><h1>{solution.title}</h1><p className="sol-detail-tagline">{solution.tagline}</p><p>{solution.summary}</p><div className="sol-hero-actions"><Link className="sol-primary-btn" href={localized(locale,"/request-quote")}>{solution.cta}<ArrowRight size={17}/></Link><Link className="sol-secondary-btn" href={localized(locale,"/consultation")}>{text.consult}<ArrowUpRight size={16}/></Link></div><p className="sol-language-note" lang={locale}>{text.english}</p></div>{photo&&<VisualFigure asset={photo} locale={locale} priority className="sol-detail-photo"/>}</div></div></section>
+    <section className="sol-detail-hero"><div className="site-width"><div className="sol-detail-grid"><div className="sol-detail-copy"><span className="sol-category-pill">{solutionCategoryTitle(category,locale)}</span><p className="sol-eyebrow">{solution.id} · {solution.short_title??solution.title}</p><h1>{solution.title}</h1><p className="sol-detail-tagline">{solution.tagline}</p><p lang="en">{example?.outcome ?? solution.summary}</p><div className="sol-hero-actions"><Link className="sol-primary-btn" href={localized(locale,"/request-quote")}>{solution.cta}<ArrowRight size={17}/></Link><Link className="sol-secondary-btn" href={localized(locale,"/consultation")}>{text.consult}<ArrowUpRight size={16}/></Link></div>{locale!=="en"&&<p className="sol-language-note" lang={locale}>{text.english}</p>}</div>{photo&&<VisualFigure asset={photo} locale={locale} priority className="sol-detail-photo"/>}</div></div></section>
     <BusinessSection id="solution-challenge" title={text.challenge} contentLang={locale}><div className="sol-detail-challenge" lang="en"><span><CircleAlert size={21}/></span><p>{solution.challenge}</p></div><p className="sol-detail-description" lang="en">{solution.description}</p></BusinessSection>
-    <BusinessSection id="solution-proposed" title={text.proposed} contentLang={locale}><div className="sol-proposed-grid" lang="en"><SolutionIllustration slug={solution.slug} index={categoryIndex} title={solution.short_title??solution.title}/><p>{solution.description}</p></div></BusinessSection>
+    {example&&<BusinessSection id="solution-proposed" title={exampleHeading[locale]} contentLang={locale}><BusinessExampleFlow example={example} locale={locale}/></BusinessSection>}
     <BusinessSection id="solution-capabilities" title={text.capabilities}><ul className="sol-detail-list" lang="en">{solution.capabilities.map((item,index)=><li key={item}><i><span>{String(index+1).padStart(2,"0")}</span></i>{item}</li>)}</ul></BusinessSection>
-    <BusinessSection id="solution-experience" title={text.demo} contentLang={locale}><BusinessLab locale={locale} initialDemo={demoIndex(solution.slug)}/></BusinessSection>
+    {demo!==undefined&&<BusinessSection id="solution-experience" title={text.demo} contentLang={locale}><BusinessLab locale={locale} initialDemo={demo}/></BusinessSection>}
     <BusinessSection id="solution-potential" title={text.potential} intro={text.prerequisite} contentLang={locale}><div className="sol-potential-list" lang="en">{solution.real_time_features.map(item=><span key={item}><Radio size={16}/>{item}</span>)}</div></BusinessSection>
     <BusinessSection id="solution-outcomes" title={text.outcomes}><div className="sol-outcomes-grid" lang="en">{solution.outcomes.map((item,index)=><article key={item}><strong>0{index+1}</strong><h3>{item}</h3></article>)}</div></BusinessSection>
     <BusinessSection id="solution-deliverables" title={text.deliverables} contentLang={locale}><ul className="sol-deliverable-list" lang="en">{solution.deliverables.map(item=><li key={item}><i/><span>{item}</span></li>)}</ul><p className="sol-scope-note" lang={locale}>{text.scope}</p></BusinessSection>
-    <BusinessSection id="solution-architecture" title={text.architecture} contentLang={locale}><div className="sol-architecture" lang="en">{[{name:"User experience",detail:"Responsive web and mobile interfaces",icon:"01"},{name:"Business logic",detail:"Rules, roles and workflow automation",icon:"02"},{name:"Data and integration",detail:"Approved sources, APIs and managed records",icon:"03"},{name:"Access controls",detail:"Authentication, permissions and audit",icon:"04"}].map((item,index)=><article key={item.icon}><span>{item.icon}</span><i/><strong>{item.name}</strong><p>{item.detail}</p>{index<3&&<ArrowRight size={15}/>}</article>)}</div></BusinessSection>
     {!!solution.industries?.length&&<BusinessSection id="solution-industries" title={text.industries}><div className="sol-industry-tags" lang="en">{solution.industries.map(item=><span key={item}>{item}</span>)}</div></BusinessSection>}
     {solution.privacy_requirements&&<BusinessSection id="solution-privacy" title={text.privacy} contentLang={locale}><p className="sol-prerequisite-note" lang="en">{solution.privacy_requirements}</p></BusinessSection>}
-    <BusinessSection id="solution-related" title={text.related}><div className="sol-related-grid">{related.map((item,index)=><Link href={solutionUrl(locale,item.slug)} key={item.slug}><SolutionPhotoCard slug={item.slug} index={index} title={item.short_title??item.title} locale={locale}/><span>{item.title}<ArrowRight size={16}/></span></Link>)}</div></BusinessSection>
+    <BusinessSection id="solution-related" title={text.related}><div className="sol-related-grid">{related.map(item=><Link href={solutionUrl(locale,item.slug)} key={item.slug}><SolutionPhotoCard slug={item.slug} locale={locale}/><span>{item.title}<ArrowRight size={16}/></span></Link>)}</div></BusinessSection>
     <section className="sol-detail-cta"><div className="site-width"><div><p className="sol-eyebrow">{solution.id} · P-TENQ</p><h2>{solution.cta}</h2><p>Explore the right scope for your workflows, integrations and operating environment.</p></div><div><Link className="sol-primary-btn" href={localized(locale,"/request-quote")}>{text.quote}<ArrowRight size={17}/></Link><Link className="sol-secondary-btn" href={localized(locale,"/consultation")}>{text.consult}<ArrowUpRight size={16}/></Link><Link className="sol-tertiary-link" href={solutionUrl(locale)}>{text.finder}</Link></div></div></section>
   </div>;
 }
 
 const sourceFaq=source.faq.items;
 
-function demoIndex(slug:string) {
-  if(slug.includes("procurement"))return 0;
-  if(slug.includes("inventory"))return 1;
-  if(slug.includes("fleet")||slug.includes("asset-equipment"))return 2;
-  if(slug.includes("assistant")||slug.includes("document-intelligence"))return 3;
-  if(slug.includes("project")||slug.includes("field-service"))return 4;
-  if(slug.includes("analytics")||slug.includes("predictive"))return 5;
-  if(slug.includes("iot"))return 6;
-  if(slug.includes("booking"))return 7;
-  return 0;
+// Show an interactive example only when it matches the specific solution.
+function demoIndex(slug:string):number|undefined {
+  return ({
+    "procurement-supply-chain":0,
+    "smart-inventory-management":1,
+    "fleet-dispatch-management":2,
+    "ai-business-assistants":3,
+    "project-site-management":4,
+    "business-intelligence-analytics":5,
+    "iot-remote-monitoring":6,
+    "booking-reservation-systems":7,
+  } as Record<string,number>)[slug];
 }
-

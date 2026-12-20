@@ -5,7 +5,6 @@ import { MotionReveal } from "@/components/immersive/motion";
 import type { ServiceCardData } from "./service-types";
 import { servicePhoto } from "@/lib/content/visual-assets";
 import { VisualFigure } from "@/components/visual-media";
-import { ServiceIllustration } from "./service-illustration";
 
 const icons: Record<string, typeof Code2> = {
   Code2, Globe, Smartphone, Brain, Cloud, Shield, Server, Layout, LifeBuoy, Database, GraduationCap, Network,
@@ -20,7 +19,7 @@ export function ServiceCard({ entry, locale, index = 0 }: { entry: ServiceCardDa
         <span className="service-icon-wrap"><Icon className="service-icon" aria-hidden="true" /></span>
         <span className="service-category">{entry.category}</span>
       </div>
-      {photo ? <VisualFigure asset={photo} locale={locale} className="service-card-photo"/> : entry.id && <ServiceIllustration serviceId={entry.id} className="service-card-art" />}
+      {photo ? <VisualFigure asset={photo} locale={locale} className="service-card-photo"/> : null}
       {entry.id && <p className="service-number">{entry.id}</p>}
       <h3><Link href={localized(locale, `/services/${entry.slug}`)} prefetch={false} className="service-detail-link">
         {entry.title} <ArrowUpRight size={15} aria-hidden="true" />

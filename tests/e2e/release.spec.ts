@@ -234,3 +234,27 @@ test("the owner-approved founder profile and portrait work across locales withou
   await page.goto("/search?q=Philip%20Gakpetor");
   await expect(page.getByRole("main").locator("a[href='/company/founder']")).toBeVisible();
 });
+
+
+test("service and solution detail pages explain a practical workflow instead of abstract artwork", async ({page})=>{
+  for (const [path,expected] of [
+    ["/solutions/connected-it-infrastructure","Employees connect and sign in"],
+    ["/solutions/project-site-management","Site supervisor records progress"],
+    ["/services/software-engineering","Map the daily work"],
+    ["/fr/services/it-infrastructure","Employees connect and sign in"],
+  ]) {
+    await page.goto(path);
+    const example=page.locator(".business-example-flow");
+    await expect(example).toBeVisible();
+    await expect(example.getByRole("heading",{name:expected,exact:true})).toBeVisible();
+    await expect(example.locator(".example-step")).toHaveCount(3);
+    await expect(example.locator(".example-outcome")).toBeVisible();
+    await expect(page.locator(".sol-illustration,.service-detail-art")).toHaveCount(0);
+    const photo=page.locator(".sol-detail-photo img,.business-page-art img").first();
+    await expect(photo).toHaveAttribute("src",/photography/);
+    await expect.poll(()=>photo.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+    if(path.includes("connected-it-infrastructure")) await expect(page.locator("#solution-experience")).toHaveCount(0);
+    if(path.includes("project-site-management")) await expect(page.locator("#solution-experience")).toHaveCount(1);
+  }
+});
