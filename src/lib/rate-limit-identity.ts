@@ -10,7 +10,12 @@ type HostingEnvironment = {
  * the build-time NETLIFY flag is absent. An absent or invalid header
  * shares a conservative bucket, rather than trusting client input.
  */
-export function rateLimitIdentity(headers: Headers, env: HostingEnvironment = process.env): string {
+export function rateLimitIdentity(headers: Headers, env: HostingEnvironment = {
+  NETLIFY: process.env.NETLIFY,
+  SITE_ID: process.env.SITE_ID,
+  SITE_NAME: process.env.SITE_NAME,
+  VERCEL: process.env.VERCEL,
+}): string {
   const netlify = env.NETLIFY === "true" || Boolean(env.SITE_ID && env.SITE_NAME);
   const vercel = Boolean(env.VERCEL);
   if (!netlify && !vercel) return "local";
