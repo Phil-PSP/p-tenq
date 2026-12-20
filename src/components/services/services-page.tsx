@@ -9,7 +9,8 @@ import type { Entry } from "@/lib/content/model";
 import { builtInServiceBySlug, builtInServices, servicesPageContent } from "@/lib/business/services-content";
 import { servicePhoto } from "@/lib/content/visual-assets";
 import { ServicesCatalogue } from "./services-catalogue";
-import { ServiceIllustration } from "./service-illustration";
+import { serviceExamples } from "@/lib/business/business-examples";
+import { BusinessExampleFlow, exampleHeading } from "@/components/business-example";
 import type { ServiceCardData } from "./service-types";
 import { ServicesHero } from "./services-hero";
 import { ServicesSections } from "./services-sections";
@@ -62,12 +63,16 @@ export function ServicesPage({ locale, approvedProjects }: { locale: Locale; app
 export function ServiceDetailPage({ locale, slug }: { locale: Locale; slug: string }) {
   const service = builtInServiceBySlug(locale, slug);
   if (!service) notFound();
+  const example = serviceExamples[service.id];
   const related = builtInServices(locale).filter((item) => item.slug !== service.slug && item.categoryKey === service.categoryKey).slice(0, 3);
   return <BusinessPageHead locale={locale} section="services" title={service.title} description={service.summary} art={servicePhoto(service.slug)}>
     <article className="service-detail" lang={locale}>
       <p className="eyebrow">{service.id} · {service.category}</p><p className="service-tagline">{service.tagline}</p>
-      <ServiceIllustration serviceId={service.id} icon={service.icon} className="service-detail-art" />
       <p>{service.description}</p>
+      {example && <section className="service-practical-example" aria-labelledby="service-example-heading">
+        <h2 id="service-example-heading">{exampleHeading[locale]}</h2>
+        <BusinessExampleFlow example={example} locale={locale}/>
+      </section>}
       <div className="service-detail-grid">
         <section><h2>{({ en: "Capabilities", fr: "Capacités", de: "Leistungsumfang" })[locale]}</h2><ul>{service.capabilities.map((item) => <li key={item}>{item}</li>)}</ul></section>
         <section><h2>{({ en: "Business benefits", fr: "Bénéfices métier", de: "Geschäftlicher Nutzen" })[locale]}</h2><ul>{service.benefits.map((item) => <li key={item}>{item}</li>)}</ul></section>

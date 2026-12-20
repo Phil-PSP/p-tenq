@@ -196,3 +196,10 @@ A responsive, localized founder page was built and verified using the draft fixt
 Expanded the founder page into a responsive executive profile with a larger complete view of the original executive portrait, direct original-image viewing, localized section navigation, an extended background story, leadership principles, company direction, links to relevant solutions, and a collaboration guide. Existing CMS/draft gates and contact configuration are unchanged. The copy avoids unsupported qualifications, client names, invented metrics and attributed quotations. Public and preview browser regression checks cover all profile sections, the uncropped image treatment, navigation, linked solution routes, localized rendering, and draft exclusion.
 
 The owner selected the sunset full-length portrait for the expanded founder story. It is stored unchanged at `public/images/brand/founder-full-portrait.webp` (1086 × 1448; SHA-256 `cd2d3cdbdcae6416254d2a19ce1debf1bdd621c22171a50792b55aa8c1391220`; no EXIF/GPS metadata). The executive portrait stays in the hero and the full-length portrait appears once in the story. The alternative supplied photo was not published. Both images use contain framing, with original-image links on the approved page.
+
+## Customer-friendly detail visuals
+
+- Removed decorative abstract shapes from public service and solution detail pages and catalogue fallbacks. Existing distinct licensed photographs remain in the heroes and cards.
+- Added three-step practical examples with recognizable icons and potential business outcomes for all 24 solutions and 12 services. They are illustrative scenarios, not client claims. New example text is English with an explicit French/German language notice.
+- Only show interactive demos on directly matching solution routes; removed the generic repeated architecture graphic from detail pages. Existing technical capabilities and deliverables remain.
+- Added asset/coverage unit tests and desktop/mobile end-to-end checks.
