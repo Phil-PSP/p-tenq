@@ -196,13 +196,29 @@ test("the owner-approved founder profile and portrait work across locales withou
     const portrait=page.locator(".founder-hero .founder-portrait img");
     await expect(portrait).toHaveAttribute("src",/founder-portrait\.webp/);
     await expect.poll(()=>portrait.evaluate(img=>(img as HTMLImageElement).naturalWidth),{timeout:15000}).toBeGreaterThan(0);
+    await expect(portrait).toHaveCSS("object-fit","contain");
+    await expect(page.locator(".founder-hero .founder-portrait-link")).toHaveAttribute("href","/images/brand/founder-portrait.webp");
+    await expect(page.locator(".founder-section-nav a")).toHaveCount(5);
     await expect(page.locator("#founder-story h2")).toBeVisible();
+    await expect(page.locator("#founder-background h3")).toHaveCount(3);
+    await expect(page.locator("#founder-leadership h3")).toHaveCount(3);
+    await expect(page.locator("#founder-future h3")).toHaveCount(3);
+    await expect(page.locator("#founder-collaboration h3")).toHaveCount(3);
+    for(const link of await page.locator("#founder-future a").all()){
+      const href=await link.getAttribute("href");
+      expect(href).toMatch(new RegExp("^"+prefix+"/solutions/"));
+      expect((await request.get(href!)).status()).toBe(200);
+    }
     await expect(page.locator("#founder-focus h3")).toHaveCount(4);
     await expect(page.locator("#founder-vision li")).toHaveCount(3);
     await expect(page.locator(".founder-page .notice")).toHaveCount(0);
     await expect(page.locator(".founder-page a[href*='/api/resume']")).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   }
+  await page.goto("/company/founder");
+  await page.locator(".founder-section-nav a[href='#founder-leadership']").click();
+  await expect(page).toHaveURL(/#founder-leadership$/);
+  await expect(page.locator("#founder-leadership h2")).toBeVisible();
   const image=await request.get("/images/brand/founder-portrait.webp");
   await expect(image).toBeOK();
   expect(image.headers()["content-type"]).toContain("image/webp");
