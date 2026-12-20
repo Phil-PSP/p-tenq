@@ -4,3 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Public build-time origin used for production metadata and sitemap URLs.
+[context.production.environment]
+  NEXT_PUBLIC_SITE_URL = "https://p-tenq.netlify.app"

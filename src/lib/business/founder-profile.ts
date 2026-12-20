@@ -12,7 +12,42 @@ export type FounderProfile = {
 
 // Only explicitly owner-approved identity and artwork may be placed here.
 // Private CMS previews remain separate and retain their existing publication gates.
-const approved: Partial<Record<Locale, FounderProfile>> = {};
+const portrait: VisualAsset = {
+  src: "/images/brand/founder-portrait.webp",
+  alt: {
+    en: "Portrait of Philip Gakpetor, Founder and CEO of P-TENQ",
+    fr: "Portrait de Philip Gakpetor, fondateur et directeur général de P-TENQ",
+    de: "Porträt von Philip Gakpetor, Gründer und CEO von P-TENQ",
+  },
+  focal: [50, 50],
+};
+
+const approved: Partial<Record<Locale, FounderProfile>> = {
+  en: {
+    name: "Philip Gakpetor",
+    role: "Founder & CEO",
+    locale: "en",
+    summary: "Philip Gakpetor is the Founder & CEO of P-TENQ, with a background in computer science, information technology, software development and leadership.",
+    body: "Philip's background in computer science, IT, software development and leadership shapes his practical approach to technology: understand the challenge, consider the people who will use the system, and engineer a solution around their needs.\n\nThrough P-TENQ, he aims to bring technical problem-solving and responsible leadership together to help organizations improve their digital operations and build useful, maintainable systems.",
+    portrait,
+  },
+  fr: {
+    name: "Philip Gakpetor",
+    role: "Fondateur et directeur général",
+    locale: "fr",
+    summary: "Philip Gakpetor est le fondateur et directeur général de P-TENQ. Son parcours associe informatique, technologies de l'information, développement logiciel et leadership.",
+    body: "Son parcours en informatique, technologies de l'information, développement logiciel et leadership façonne son approche pratique : comprendre le défi, tenir compte des utilisateurs et concevoir une solution adaptée à leurs besoins.\n\nÀ travers P-TENQ, il souhaite associer résolution de problèmes techniques et leadership responsable pour aider les organisations à améliorer leurs opérations numériques et à créer des systèmes utiles et maintenables.",
+    portrait,
+  },
+  de: {
+    name: "Philip Gakpetor",
+    role: "Gründer & CEO",
+    locale: "de",
+    summary: "Philip Gakpetor ist Gründer und CEO von P-TENQ. Sein Hintergrund umfasst Informatik, Informationstechnologie, Softwareentwicklung und Führung.",
+    body: "Sein Hintergrund in Informatik, IT, Softwareentwicklung und Führung prägt seinen praxisorientierten Ansatz: die Herausforderung verstehen, die späteren Nutzer berücksichtigen und eine Lösung an ihren Bedürfnissen ausrichten.\n\nMit P-TENQ möchte er technische Problemlösung und verantwortungsvolle Führung verbinden, um Organisationen bei der Verbesserung ihrer digitalen Abläufe und beim Aufbau nützlicher, wartbarer Systeme zu unterstützen.",
+    portrait,
+  },
+};
 
 export function approvedFounder(locale: Locale): FounderProfile | undefined {
   return approved[locale];
