@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/paths";
 
 type FounderNarrative = {
-  tagline: string; readStory: string; viewPortrait: string; navigation: string; sections: string[];
+  tagline: string; readStory: string; viewPortrait: string; fullPortraitLink: string; navigation: string; sections: string[];
   background: string; backgroundIntro: string; foundations: [string,string][];
   leadership: string; leadershipText: string; leadershipCards: [string,string][];
   future: string; futureIntro: string; futureCards: [string,string,string][]; explore: string;
@@ -13,7 +13,8 @@ export const founderNarrative = {
   "en": {
     "tagline": "Engineering with clarity. Leading with purpose.",
     "readStory": "Discover the story",
-    "viewPortrait": "View the complete portrait (opens in a new tab)",
+    "viewPortrait": "View the executive portrait (opens in a new tab)",
+    "fullPortraitLink": "View the full-length portrait (opens in a new tab)",
     "navigation": "Explore the founder profile",
     "sections": [
       "Background",
@@ -94,7 +95,8 @@ export const founderNarrative = {
   "fr": {
     "tagline": "Une ingénierie claire. Un leadership engagé.",
     "readStory": "Découvrir le parcours",
-    "viewPortrait": "Voir le portrait complet (nouvel onglet)",
+    "viewPortrait": "Voir le portrait professionnel (nouvel onglet)",
+    "fullPortraitLink": "Voir le portrait en pied (nouvel onglet)",
     "navigation": "Explorer le profil du fondateur",
     "sections": [
       "Parcours",
@@ -175,7 +177,8 @@ export const founderNarrative = {
   "de": {
     "tagline": "Klar entwickeln. Verantwortungsvoll führen.",
     "readStory": "Die Geschichte entdecken",
-    "viewPortrait": "Vollständiges Porträt ansehen (neuer Tab)",
+    "viewPortrait": "Geschäftsporträt ansehen (neuer Tab)",
+    "fullPortraitLink": "Ganzkörperporträt ansehen (neuer Tab)",
     "navigation": "Gründerprofil erkunden",
     "sections": [
       "Hintergrund",

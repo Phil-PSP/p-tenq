@@ -200,6 +200,12 @@ test("the owner-approved founder profile and portrait work across locales withou
     await expect(page.locator(".founder-hero .founder-portrait-link")).toHaveAttribute("href","/images/brand/founder-portrait.webp");
     await expect(page.locator(".founder-section-nav a")).toHaveCount(5);
     await expect(page.locator("#founder-story h2")).toBeVisible();
+    const fullPortrait=page.locator("#founder-story .founder-full-portrait img");
+    await expect(fullPortrait).toHaveAttribute("src",/founder-full-portrait\.webp/);
+    await fullPortrait.scrollIntoViewIfNeeded();
+    await expect.poll(()=>fullPortrait.evaluate(img=>(img as HTMLImageElement).naturalWidth),{timeout:15000}).toBeGreaterThan(0);
+    await expect(fullPortrait).toHaveCSS("object-fit","contain");
+    await expect(page.locator(".founder-full-portrait-link")).toHaveAttribute("href","/images/brand/founder-full-portrait.webp");
     await expect(page.locator("#founder-background h3")).toHaveCount(3);
     await expect(page.locator("#founder-leadership h3")).toHaveCount(3);
     await expect(page.locator("#founder-future h3")).toHaveCount(3);
@@ -222,6 +228,9 @@ test("the owner-approved founder profile and portrait work across locales withou
   const image=await request.get("/images/brand/founder-portrait.webp");
   await expect(image).toBeOK();
   expect(image.headers()["content-type"]).toContain("image/webp");
+  const fullImage=await request.get("/images/brand/founder-full-portrait.webp");
+  await expect(fullImage).toBeOK();
+  expect(fullImage.headers()["content-type"]).toContain("image/webp");
   await page.goto("/search?q=Philip%20Gakpetor");
   await expect(page.getByRole("main").locator("a[href='/company/founder']")).toBeVisible();
 });

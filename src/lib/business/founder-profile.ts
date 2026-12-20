@@ -23,6 +23,17 @@ const portrait: VisualAsset = {
   focal: [50, 50],
 };
 
+// Owner-approved full-length photograph; the original has no EXIF/GPS metadata.
+const storyPortrait: VisualAsset = {
+  src: "/images/brand/founder-full-portrait.webp",
+  alt: {
+    en: "Full-length portrait of Philip Gakpetor standing outdoors at sunset",
+    fr: "Portrait en pied de Philip Gakpetor en extérieur au coucher du soleil",
+    de: "Ganzkörperporträt von Philip Gakpetor im Freien bei Sonnenuntergang",
+  },
+  focal: [50, 50],
+};
+
 const approved: Partial<Record<Locale, FounderProfile>> = {
   en: {
     name: "Philip Gakpetor",
@@ -31,6 +42,7 @@ const approved: Partial<Record<Locale, FounderProfile>> = {
     summary: "Philip Gakpetor is the Founder & CEO of P-TENQ, with a background in computer science, information technology, software development and leadership.",
     body: "Philip Gakpetor's background in computer science, information technology, software development and leadership brings together two complementary ways of looking at a challenge: how the underlying system works and how it affects the people who depend on it.\n\nP-TENQ's purpose is to turn that understanding into practical technology. A new application is only useful if it fits the way people work, supports better decisions and can be maintained after launch. That is why the company approaches software, infrastructure and automation as parts of the same wider business problem rather than isolated technical tasks.\n\nThe founder's direction for P-TENQ is to keep engineering grounded in real needs. This means starting with discovery, asking what can be simplified, identifying the essential requirements and considering the reliability and ownership of the resulting system from the beginning.\n\nAt the center of this direction is a commitment to learning, responsible problem-solving and clear collaboration. P-TENQ aims to help organizations adopt technology at a pace that makes sense for them, with solutions that can evolve as their needs change.",
     portrait,
+    storyPortrait,
   },
   fr: {
     name: "Philip Gakpetor",
@@ -39,6 +51,7 @@ const approved: Partial<Record<Locale, FounderProfile>> = {
     summary: "Philip Gakpetor est le fondateur et directeur général de P-TENQ. Son parcours associe informatique, technologies de l'information, développement logiciel et leadership.",
     body: "Le parcours de Philip Gakpetor en informatique, technologies de l'information, développement logiciel et leadership associe deux manières complémentaires d'aborder un défi : comprendre le fonctionnement du système et ses effets sur les personnes qui en dépendent.\n\nP-TENQ souhaite transformer cette compréhension en technologies concrètes. Une application est utile lorsqu'elle s'adapte aux méthodes de travail, facilite les décisions et peut être maintenue après son lancement. C'est pourquoi l'entreprise considère le logiciel, l'infrastructure et l'automatisation comme des éléments d'un même problème métier, plutôt que comme des tâches techniques isolées.\n\nL'orientation donnée par le fondateur est de maintenir l'ingénierie ancrée dans les besoins réels : commencer par la découverte, identifier ce qui peut être simplifié, hiérarchiser les exigences essentielles et prendre en compte la fiabilité et l'appropriation du système dès le départ.\n\nLe cœur de cette orientation repose sur l'apprentissage, la résolution responsable des problèmes et une collaboration claire. P-TENQ souhaite aider les organisations à adopter la technologie à leur rythme, avec des solutions qui évoluent selon leurs besoins.",
     portrait,
+    storyPortrait,
   },
   de: {
     name: "Philip Gakpetor",
@@ -47,6 +60,7 @@ const approved: Partial<Record<Locale, FounderProfile>> = {
     summary: "Philip Gakpetor ist Gründer und CEO von P-TENQ. Sein Hintergrund umfasst Informatik, Informationstechnologie, Softwareentwicklung und Führung.",
     body: "Philip Gakpetors Hintergrund in Informatik, Informationstechnologie, Softwareentwicklung und Führung vereint zwei ergänzende Sichtweisen auf eine Herausforderung: wie das zugrunde liegende System funktioniert und welche Auswirkungen es auf die Menschen hat, die davon abhängig sind.\n\nP-TENQ möchte dieses Verständnis in praktische Technologie umsetzen. Eine Anwendung ist dann nützlich, wenn sie zu Arbeitsabläufen passt, bessere Entscheidungen unterstützt und nach der Einführung gewartet werden kann. Software, Infrastruktur und Automatisierung werden daher als Teile derselben geschäftlichen Herausforderung betrachtet, nicht als isolierte technische Aufgaben.\n\nDie Richtung des Gründers für P-TENQ ist eine an realen Bedürfnissen orientierte Entwicklung: mit der Analyse beginnen, Vereinfachungen erkennen, wesentliche Anforderungen priorisieren und Zuverlässigkeit sowie Verantwortung für das System von Anfang an berücksichtigen.\n\nIm Mittelpunkt stehen Lernen, verantwortungsvolle Problemlösung und klare Zusammenarbeit. P-TENQ möchte Organisationen dabei unterstützen, Technologie in einem für sie sinnvollen Tempo und mit Lösungen einzusetzen, die sich mit ihren Bedürfnissen weiterentwickeln.",
     portrait,
+    storyPortrait,
   },
 };
 

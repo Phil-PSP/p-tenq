@@ -54,7 +54,7 @@ export function FounderPage({locale, profile, draftNotice, draftPortrait, childr
       </div>
       {profile.storyPortrait&&<div className="founder-story-photo">
         <VisualFigure asset={profile.storyPortrait} locale={locale} shape="portrait" className="founder-full-portrait"/>
-        {!draftNotice&&<a className="founder-portrait-link founder-full-portrait-link" href={profile.storyPortrait.src} target="_blank" rel="noopener noreferrer">{n.viewPortrait}<ExternalLink size={16} aria-hidden="true"/></a>}
+        {!draftNotice&&<a className="founder-portrait-link founder-full-portrait-link" href={profile.storyPortrait.src} target="_blank" rel="noopener noreferrer">{n.fullPortraitLink}<ExternalLink size={16} aria-hidden="true"/></a>}
       </div>}
     </section>
     <section className="founder-section founder-background" id="founder-background" aria-labelledby="founder-background-heading">
