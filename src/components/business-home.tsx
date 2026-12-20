@@ -6,6 +6,7 @@ import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
 import { localized, type Locale } from "@/i18n/paths";
 import { entries } from "@/lib/content/repository";
 import { businessIntakeEnabled, contactEnabled, localDrafts } from "@/lib/config";
+import { approvedFounder } from "@/lib/business/founder-profile";
 import { enterprisePreview } from "@/lib/business/editorial-preview";
 import type { CatalogEntry } from "@/lib/business/public";
 import { builtInServices } from "@/lib/business/services-content";
@@ -72,7 +73,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
   const c=businessCopy(locale);
   const t=marketingCopy[locale];
   const [projects,articles,skills,founder,homepage]=await Promise.all([
-    entries("projects",locale),entries("journal",locale),entries("skills",locale),entries("about",locale),entries("homepage",locale),
+    entries("projects",locale),entries("journal",locale),entries("skills",locale),entries("about",locale).catch(()=>[]),entries("homepage",locale),
   ]);
   // Use the same public catalogue as /services, even when the optional CMS is empty.
   const selectedIds=["SVC-001","SVC-002","SVC-003","SVC-004","SVC-005","SVC-006"];
@@ -86,10 +87,11 @@ export async function BusinessHome({locale}: {locale:Locale}) {
   const writingPhotos=articleFallbacks(writing);
   const profile=founder.find(item=>item.verified&&item.status==="published")??(localDrafts?founder[0]:undefined);
   const draftFounder=!profile&&localDrafts?(await enterprisePreview())?.founder:null;
-  const founderStory=profile?{name:profile.title,summary:profile.summary,locale:profile.locale}:
-    draftFounder?{name:draftFounder.name,summary:draftFounder.summary,locale:"en"}:null;
+  const baseline=!profile&&!draftFounder?approvedFounder(locale):undefined;
+  const founderStory=profile?{name:profile.title,summary:profile.summary,locale:profile.locale,role:undefined}:
+    draftFounder?{name:draftFounder.name,summary:draftFounder.summary,locale:"en",role:undefined}:baseline;
   const technologies=skills.filter(item=>item.verified&&item.status==="published").slice(0,12);
-  const portrait=entryVisual(profile,locale);
+  const portrait=entryVisual(profile,locale)??baseline?.portrait;
   const copy=(slug:string)=>homepage.find(item=>item.slug===slug&&item.locale===locale);
   const heroEntry=copy("enterprise-hero");
   const hero=entryVisual(heroEntry,locale);
@@ -138,7 +140,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
     {technologies.length>0&&<BusinessSection id="business-technology" title={c.technologyHeading}><ul className="tags">{technologies.map(item=><li key={item.id}>{item.title}</li>)}</ul></BusinessSection>}
     {founderStory&&<BusinessSection id="business-founder" title={copy("home-founder")?.title||c.founderHeading}>
       <div className="business-founder-story">
-        <div lang={founderStory.locale}><h3>{founderStory.name}</h3><p>{founderStory.summary||c.founderIntro}</p><div className="business-actions"><BusinessLink locale={locale} to="founder"/></div></div>
+        <div lang={founderStory.locale}><h3>{founderStory.name}</h3>{founderStory.role&&<p className="founder-teaser-role">{founderStory.role}</p>}<p>{founderStory.summary||c.founderIntro}</p><div className="business-actions"><BusinessLink locale={locale} to="founder"/></div></div>
         {portrait&&<VisualFigure asset={portrait} locale={locale} shape="portrait"/>}
         {previewPortrait&&<Image src={previewPortrait} alt={founderStory.name} width={280} height={340} unoptimized className="business-portrait"/>}
       </div>

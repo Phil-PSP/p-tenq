@@ -1,7 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import { notFound } from "next/navigation";
+import { approvedFounder } from "@/lib/business/founder-profile";
+import { FounderPage } from "./founder-page";
 import { businessCopy, type BusinessKey } from "@/i18n/business";
 import { localized, type Locale } from "@/i18n/paths";
 import { catalogEntries } from "@/lib/business/public";
@@ -52,7 +53,7 @@ export function businessDescription(locale:Locale,section:BusinessKey) {
     products:{en:"Explore software for organizing operations, connecting data and supporting everyday workflows.",
       fr:"Découvrez des logiciels pour organiser les opérations, relier les données et soutenir le travail quotidien.",
       de:"Entdecken Sie Software, die Abläufe organisiert, Daten verbindet und die tägliche Arbeit unterstützt."}[locale],
-    company:c.companyIntro, founder:c.founderIntro, insights:c.insightsHeading,
+    company:c.companyIntro, founder:approvedFounder(locale)?.summary??c.founderIntro, insights:c.insightsHeading,
     quote:c.finalIntro, consultation:c.discuss, philosophy:c.principlesHeading,
   };
   return descriptions[section]??c.labels[section];
@@ -113,10 +114,11 @@ export async function CatalogPage({locale,kind,slug}:{locale:Locale;kind:Catalog
 async function CompanyOverview({locale}:{locale:Locale}){
   const c=businessCopy(locale);
   const t=marketingCopy[locale];
-  const [company,founders,articles]=await Promise.all([findEntry("homepage","company-overview",locale),entries("about",locale),entries("journal",locale)]);
+  const [company,founders,articles]=await Promise.all([findEntry("homepage","company-overview",locale),entries("about",locale).catch(()=>[]),entries("journal",locale)]);
   const publishedFounder=founders.find(item=>item.verified&&item.status==="published");
-  const founderAvailable=Boolean(publishedFounder||(localDrafts&&(founders.length||Boolean((await enterprisePreview())?.founder))));
-  const founderPhoto=entryVisual(publishedFounder,locale);
+  const baseline=approvedFounder(locale);
+  const founderAvailable=Boolean(publishedFounder||baseline||(localDrafts&&(founders.length||Boolean((await enterprisePreview())?.founder))));
+  const founderPhoto=entryVisual(publishedFounder,locale)??(!publishedFounder?baseline?.portrait:undefined);
   const enquiryAvailable=contactEnabled||hasEnquiryChannel||localDrafts;
   const quoteAvailable=businessIntakeEnabled||localDrafts;
   return <BusinessPageHead locale={locale} section="company" title={company?.title||t.companyHero} eyebrow={c.labels.company}
@@ -134,7 +136,7 @@ async function CompanyOverview({locale}:{locale:Locale}){
     <CompanyDelivery locale={locale}/>
     {founderAvailable&&<section id="company-founder" className="company-section" aria-labelledby="company-founder-heading"><h2 id="company-founder-heading">{c.founderHeading}</h2>
       <div className="business-founder-story">
-        <div lang={publishedFounder?.locale??locale}>{publishedFounder&&<h3>{publishedFounder.title}</h3>}<p>{publishedFounder?.summary||c.founderIntro}</p><div className="business-actions"><BusinessLink locale={locale} to="founder"/></div></div>
+        <div lang={publishedFounder?.locale??locale}>{(publishedFounder||baseline)&&<h3>{publishedFounder?.title??baseline?.name}</h3>}{!publishedFounder&&baseline?.role&&<p className="founder-teaser-role">{baseline.role}</p>}<p>{publishedFounder?.summary||baseline?.summary||c.founderIntro}</p><div className="business-actions"><BusinessLink locale={locale} to="founder"/></div></div>
         {founderPhoto&&<VisualFigure asset={founderPhoto} locale={locale} shape="portrait"/>}
       </div>
     </section>}
@@ -152,34 +154,43 @@ async function CompanyOverview({locale}:{locale:Locale}){
 export async function CompanyPage({locale,section,portfolio}:{locale:Locale;section:"company"|"founder"|"philosophy";portfolio?:ReactNode}) {
   if(section==="company") return <CompanyOverview locale={locale}/>;
   const c=businessCopy(locale);
-  const collection=await entries(section==="founder"?"about":"philosophy",locale);
+  const collection=await entries(section==="founder"?"about":"philosophy",locale).catch(()=>[]);
   const published=collection.filter(item=>item.verified&&item.status==="published");
   const profile=published[0];
   const localProfile=localDrafts?collection[0]:null;
   const draftFounder=section==="founder"&&!profile&&!localProfile?(await enterprisePreview())?.founder:null;
-  const draftPortrait=section==="founder"&&(draftFounder||localProfile?.status==="draft")?draftPortraitSrc():null;
-  if(section==="founder"&&!profile&&!localProfile&&!draftFounder) notFound();
+  if(section==="founder"){
+    const record=profile??localProfile;
+    if(record||draftFounder){
+      const preview=Boolean(!profile);
+      const name=record?.title??draftFounder!.name;
+      const summary=record?.summary??draftFounder!.summary;
+      const body=record?.body??draftFounder!.body;
+      return <FounderPage locale={locale} profile={{name,summary,body,locale:record?.locale??"en",portrait:entryVisual(record??undefined,locale)}}
+        draftNotice={preview?draftNotice[locale]:undefined} draftPortrait={preview?draftPortraitSrc():null}>
+        {profile&&<StructuredData data={{"@context":"https://schema.org","@type":"Person",name:profile.title,url:siteUrl+localized(locale,"/company/founder"),description:profile.summary}}/>}
+        {portfolio}
+      </FounderPage>;
+    }
+    const baseline=approvedFounder(locale);
+    if(!baseline) notFound();
+    return <FounderPage locale={locale} profile={baseline}>
+      <StructuredData data={{"@context":"https://schema.org","@type":"Person",name:baseline.name,jobTitle:baseline.role,url:siteUrl+localized(locale,"/company/founder"),
+        description:baseline.summary,image:baseline.portrait?siteUrl+baseline.portrait.src:undefined,worksFor:{"@type":"Organization",name:"P-Tenq",url:siteUrl}}}/>
+    </FounderPage>;
+  }
   const renderProfile=(item:Entry)=>{
     const photo=entryVisual(item,locale);
     return <article lang={item.locale} className="prose">
     <h2>{item.title}</h2>{photo&&<VisualFigure asset={photo} locale={locale} shape="portrait" className="business-profile-portrait"/>}
-    {draftPortrait&&item.status==="draft"&&
-      <Image src={draftPortrait} alt={item.title} width={280} height={340} unoptimized className="business-portrait"/>}
     {item.summary&&<p>{item.summary}</p>}
     <Markdown disallowedElements={["img"]}>{item.body}</Markdown>
   </article>;};
   return <BusinessPageHead locale={locale} section={section} description={businessDescription(locale,section)}>
     {published.map(item=><div key={item.id}>{renderProfile(item)}</div>)}
     {published.length===0&&localProfile&&renderProfile(localProfile)}
-    {draftFounder&&<article lang="en" className="prose">
-      <p lang={locale} className="notice">{draftNotice[locale]}</p><h2>{draftFounder.name}</h2>
-      {draftPortrait&&<Image src={draftPortrait} alt="Founder portrait for review" width={280} height={340} unoptimized className="business-portrait"/>}
-      <p>{draftFounder.summary}</p><Markdown disallowedElements={["img"]}>{draftFounder.body}</Markdown>
-    </article>}
-    {section==="founder"&&profile&&<StructuredData data={{"@context":"https://schema.org","@type":"Person",name:profile.title,url:siteUrl+localized(locale,"/company/founder"),description:profile.summary}}/>}
-    {section==="founder"&&portfolio}
-    {section==="philosophy"&&<><ul className="business-values">{c.values.map(value=><li key={value}>{value}</li>)}</ul>
-      <section className="section-block"><h2>{c.processHeading}</h2><BusinessProcess locale={locale}/></section></>}
+    <><ul className="business-values">{c.values.map(value=><li key={value}>{value}</li>)}</ul>
+      <section className="section-block"><h2>{c.processHeading}</h2><BusinessProcess locale={locale}/></section></>
   </BusinessPageHead>;
 }
 

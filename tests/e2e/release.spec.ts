@@ -4,7 +4,9 @@ test("production uses the original P-Tenq logo and blocks draft artwork",async({
   await page.goto("/");
   await expect(page.getByRole("heading",{level:1})).toBeVisible();
   await expect(page.getByText("Local draft preview.")).toHaveCount(0);
-  await expect(page.locator("#business-founder")).toHaveCount(0);
+  await expect(page.locator("#business-founder")).toBeVisible();
+  await expect(page.locator("#business-founder h3")).toHaveText("Philip Gakpetor");
+  await expect(page.locator("#business-founder a[href='/company/founder']")).toBeVisible();
   await expect(page.locator("#business-engagement").getByRole("heading",{level:3})).toHaveCount(4);
   await expect(page.locator(".business-hero-content").getByRole("link",{name:"Services",exact:true})).toHaveAttribute("href","/services");
   await expect(page.locator("#business-engagement").getByRole("link",{name:"Request a Quote"})).toHaveCount(0);
@@ -53,7 +55,8 @@ test("production excludes draft entries from pages, search and the sitemap",asyn
   expect(await service.text()).toContain("SVC-001");
   expect((await request.get("/products/ampcor-360")).status()).toBe(404);
   expect((await request.get("/api/client/file/5924f402-22d7-41ae-a49b-a55e51653f73")).status()).toBe(404);
-  expect((await request.get("/company/founder")).status()).toBe(404);
+  expect((await request.get("/company/founder")).status()).toBe(200);
+  expect(xml).toContain("/company/founder</loc>");
   expect((await request.get("/recruiter")).status()).toBe(404);
   expect((await request.get("/client")).status()).toBe(404);
   expect((await request.post("/api/business/enquiry",{data:{kind:"quote"}})).status()).toBe(503);
@@ -165,7 +168,9 @@ test("homepage presents public catalogue previews without CMS records and compan
   await expect(page.locator("#company-focus h3")).toHaveCount(3);
   await expect(page.locator("#company-principles h3")).toHaveCount(6);
   await expect(page.locator("#company-delivery li")).toHaveCount(7);
-  await expect(page.locator("#company-founder")).toHaveCount(0);
+  await expect(page.locator("#company-founder")).toBeVisible();
+  await expect(page.locator("#company-founder h3")).toHaveText("Philip Gakpetor");
+  await expect(page.locator("#company-founder a[href='/company/founder']")).toBeVisible();
   await expect(page.locator(".company-final a[href='/services']")).toBeVisible();
   await expect(page.locator("a.marketing-resource[href='/courses']")).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
@@ -178,3 +183,29 @@ test("homepage presents public catalogue previews without CMS records and compan
   }
 });
 
+
+test("the owner-approved founder profile and portrait work across locales without exposing drafts",async({page,request})=>{
+  test.setTimeout(90000);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  for(const [prefix,role] of [["","Founder & CEO"],["/fr","Fondateur et directeur général"],["/de","Gründer & CEO"]]){
+    const path=prefix+"/company/founder";
+    expect((await request.get(path)).status(),path).toBe(200);
+    await page.goto(path);
+    await expect(page.getByRole("heading",{level:1})).toHaveText("Philip Gakpetor");
+    await expect(page.locator(".founder-role")).toHaveText(role);
+    const portrait=page.locator(".founder-hero .founder-portrait img");
+    await expect(portrait).toHaveAttribute("src",/founder-portrait\.webp/);
+    await expect.poll(()=>portrait.evaluate(img=>(img as HTMLImageElement).naturalWidth),{timeout:15000}).toBeGreaterThan(0);
+    await expect(page.locator("#founder-story h2")).toBeVisible();
+    await expect(page.locator("#founder-focus h3")).toHaveCount(4);
+    await expect(page.locator("#founder-vision li")).toHaveCount(3);
+    await expect(page.locator(".founder-page .notice")).toHaveCount(0);
+    await expect(page.locator(".founder-page a[href*='/api/resume']")).toHaveCount(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  }
+  const image=await request.get("/images/brand/founder-portrait.webp");
+  await expect(image).toBeOK();
+  expect(image.headers()["content-type"]).toContain("image/webp");
+  await page.goto("/search?q=Philip%20Gakpetor");
+  await expect(page.getByRole("main").locator("a[href='/company/founder']")).toBeVisible();
+});

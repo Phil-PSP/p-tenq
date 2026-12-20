@@ -42,6 +42,7 @@ import { experienceLinks, routeFlags } from "@/lib/immersive/model";
 import { experienceSettings } from "@/lib/immersive/settings";
 import { approvedBrand } from "@/lib/content/published-brand";
 import { emptyBusinessLinks, indexedLocales } from "@/lib/content/discovery";
+import { approvedFounder } from "@/lib/business/founder-profile";
 import { builtInServiceBySlug, servicesPageContent } from "@/lib/business/services-content";
 import { solutionBySlug } from "@/lib/business/solutions-content";
 import { SolutionsOverview, SolutionDetail } from "@/components/solutions/solutions-page";
@@ -105,6 +106,17 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
       robots:localDrafts?{index:false,follow:false}:undefined,
       openGraph:{title:builtInService.title,description:builtInService.summary,url:canonical,siteName:"P-Tenq",locale,type:"website"},
       twitter:{card:"summary",title:builtInService.title,description:builtInService.summary}};
+  }
+  if(company==="founder"&&!localDrafts){
+    const founder=approvedFounder(locale);
+    if(founder&&!(await entries("about",locale).catch(()=>[])).some(item=>item.verified&&item.status==="published")){
+      const title=[founder.name,founder.role].filter(Boolean).join(" — ");
+      const canonical=localized(locale,path);
+      const languages=await indexedLocales(path);
+      const images=founder.portrait?[{url:founder.portrait.src,alt:founder.portrait.alt?.[locale]??founder.name}]:undefined;
+      return {title,description:founder.summary,alternates:{canonical,languages:Object.fromEntries(languages.map(language=>[language,localized(language,path)]))},
+        openGraph:{title,description:founder.summary,url:canonical,siteName:"P-Tenq",locale,type:"profile",images},twitter:{card:"summary",title,description:founder.summary,images}};
+    }
   }
   if(businessKey){
     const title=catalog?.title??editorial?.title??aliased?.[0]??c.labels[businessKey];
@@ -191,7 +203,7 @@ async function SectionContent({section,locale,query}:{section:Section;locale:Loc
     const marketing=Object.keys(businessPaths) as BusinessKey[];
     const copy=businessCopy(locale);
     const navigation=[
-      ...marketing.filter(key=>key!=="estimator"&&!hidden.some(item=>item===key)).map(key=>({path:businessPaths[key],title:copy.labels[key],description:businessDescription(locale,key)})),
+      ...marketing.filter(key=>key!=="estimator"&&!hidden.some(item=>item===key)).map(key=>({path:businessPaths[key],title:key==="founder"&&approvedFounder(locale)?`${copy.labels[key]} — ${approvedFounder(locale)!.name}`:copy.labels[key],description:businessDescription(locale,key)})),
       ...(Object.keys(sections) as Section[]).filter(key=>!relocatedSections.has(key)&&!["search","privacy","terms"].includes(key)&&
         !marketing.some(marketingKey=>businessPaths[marketingKey]==="/"+key)).map(key=>{
         const [title,,description]=sectionCopy(locale,key);

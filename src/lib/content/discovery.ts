@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { approvedFounder } from "@/lib/business/founder-profile";
 import { businessIntakeEnabled, businessEmail, businessPhone, contactEnabled, localDrafts, whatsappHref } from "@/lib/config";
 import type { Locale } from "@/i18n/paths";
 import { entries, findEntry } from "./repository";
@@ -21,7 +22,7 @@ export const indexableCollection=cache(async (path:string,locale:Locale)=>{
   if(localDrafts||inherentlyPrivate.has(path)) return false;
   if(path==="/contact") return contactEnabled||directContact;
   if(path==="/consultation"||path==="/request-quote") return businessIntakeEnabled||directContact;
-  if(path==="/faq"||path==="/labs") return true;
+  if(path==="/faq"||path==="/labs"||(path==="/company/founder"&&approvedFounder(locale))) return true;
   const kind=collectionKinds[path];
   if(!kind) return true;
   const collection=await entries(kind,locale);
@@ -44,6 +45,6 @@ const optionalNavigation=[
 
 export const emptyBusinessLinks=cache(async (locale:Locale)=>{
   if(localDrafts) return [];
-  const collections=await Promise.all(optionalNavigation.map(([,kind])=>entries(kind,locale)));
-  return optionalNavigation.flatMap(([page],index)=>collections[index].length?[]:[page]);
+  const collections=await Promise.all(optionalNavigation.map(([,kind])=>entries(kind,locale).catch(()=>[])));
+  return optionalNavigation.flatMap(([page],index)=>collections[index].length||(page==="founder"&&approvedFounder(locale))?[]:[page]);
 });

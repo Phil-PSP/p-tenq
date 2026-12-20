@@ -38,6 +38,10 @@ test("homepage links, brand art, and responsive width",async({page})=>{
   await founder.click();
   await expect(page).toHaveURL(/\/company\/founder$/);
   await expect(page.getByRole("heading",{level:1})).toBeVisible();
+  await expect(page.locator("#founder-story")).toBeVisible();
+  await expect(page.locator("#founder-focus h3")).toHaveCount(4);
+  await expect(page.locator("#founder-vision li")).toHaveCount(3);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
   await page.goto("/company");
   await expect(page.getByRole("main").getByRole("link",{name:"Meet the Founder",exact:true})).toHaveAttribute("href","/company/founder");
   await page.goto("/");
