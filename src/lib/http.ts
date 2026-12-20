@@ -4,6 +4,7 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { redisConfig,siteUrl } from "@/lib/config";
 import type { z } from "zod";
+import { rateLimitIdentity } from "@/lib/rate-limit-identity";
 
 export const apiError=(message:string,status:number)=>Response.json({error:message},{status,headers:{"Cache-Control":"no-store"}});
 export function sameOrigin(request:Request) {
@@ -20,8 +21,8 @@ export function secretEqual(value:string|null,expected:string|undefined) {
 const redis=redisConfig?new Redis(redisConfig):null;
 export async function takeLimit(request:Request,group:string,count:number) {
   if (!redis) return false;
-  const ip=process.env.VERCEL?request.headers.get("x-vercel-forwarded-for")?.split(",")[0]:"local";
-  const id=createHash("sha256").update((redisConfig?.token??"")+":"+(ip??"unknown")).digest("hex").slice(0,32);
+  const ip=rateLimitIdentity(request.headers);
+  const id=createHash("sha256").update((redisConfig?.token??"")+":"+ip).digest("hex").slice(0,32);
   try {
     const limiter=new Ratelimit({redis,limiter:Ratelimit.slidingWindow(count,"1 m"),prefix:"ptenq:"+group,analytics:false});
     const result=await limiter.limit(id);
