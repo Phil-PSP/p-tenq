@@ -1,17 +1,20 @@
 import Link from "next/link";
 import Image from "next/image";
 import Markdown from "react-markdown";
-import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, Building2, Cloud, Code2, Network, PanelsTopLeft, Workflow } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Boxes, Building2, Cloud, Code2, Network, PanelsTopLeft, Workflow } from "lucide-react";
 import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
 import { localized, type Locale } from "@/i18n/paths";
 import { entries } from "@/lib/content/repository";
 import { businessIntakeEnabled, contactEnabled, localDrafts } from "@/lib/config";
 import { enterprisePreview } from "@/lib/business/editorial-preview";
-import { catalogEntries, type CatalogEntry } from "@/lib/business/public";
+import type { CatalogEntry } from "@/lib/business/public";
+import { builtInServices } from "@/lib/business/services-content";
+import { marketingCopy } from "@/i18n/marketing";
+import { CompanyTeaser, HomeIndustryHighlights, HomeSolutionHighlights } from "./business-marketing";
 import { EntryCard } from "@/components/entry-card";
 import { MotionReveal } from "@/components/immersive/motion";
 import { entryVisual, ImageCredit, VisualFigure, VisualImage } from "@/components/visual-media";
-import { topicVisual, stockPhoto, articleFallbacks } from "@/lib/content/visual-assets";
+import { topicVisual, articleFallbacks } from "@/lib/content/visual-assets";
 import { BusinessHeroPhotos } from "./business-hero-photos";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
 import { EnquiryChannels, hasEnquiryChannel } from "./enquiry-channels";
@@ -67,13 +70,15 @@ export function BusinessProcess({locale}: {locale:Locale}) {
 
 export async function BusinessHome({locale}: {locale:Locale}) {
   const c=businessCopy(locale);
-  const [servicesResult,solutionsResult,industriesResult,projects,articles,skills,founder,homepage]=await Promise.all([
-    catalogEntries("services",locale),catalogEntries("solutions",locale),catalogEntries("industries",locale),
+  const t=marketingCopy[locale];
+  const [projects,articles,skills,founder,homepage]=await Promise.all([
     entries("projects",locale),entries("journal",locale),entries("skills",locale),entries("about",locale),entries("homepage",locale),
   ]);
-  const services=servicesResult.entries;
-  const solutions=solutionsResult.entries;
-  const industries=industriesResult.entries;
+  // Use the same public catalogue as /services, even when the optional CMS is empty.
+  const selectedIds=["SVC-001","SVC-002","SVC-003","SVC-004","SVC-005","SVC-006"];
+  const services:CatalogEntry[]=builtInServices(locale).filter(item=>selectedIds.includes(item.id)).map(item=>({
+    slug:item.slug,title:item.title,summary:item.summary,locale,capabilities:item.capabilities.slice(0,2),
+  }));
   const publishedProjects=projects.filter(item=>item.verified&&item.status==="published");
   const work=publishedProjects.length?publishedProjects:localDrafts?projects:[];
   const featured=work.toSorted((left,right)=>Number(right.featured)-Number(left.featured)).slice(0,4);
@@ -99,7 +104,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
           <p className="business-eyebrow"><span aria-hidden="true"/>{c.eyebrow}</p>
           <h1>{heroEntry?.title||c.headline}</h1><p className="business-hero-intro">{heroEntry?.summary||c.intro}</p>
           <div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.start:c.labels.services}</BusinessLink>
-            {featured.length>0&&<BusinessLink locale={locale} to="work">{c.explore}</BusinessLink>}</div>
+            {featured.length>0?<BusinessLink locale={locale} to="work">{c.explore}</BusinessLink>:<BusinessLink locale={locale} to="solutions">{t.solutionsLink}</BusinessLink>}</div>
         </div>
         <BusinessHeroPhotos locale={locale} approvedHero={hero}/>
       </div>
@@ -107,31 +112,29 @@ export async function BusinessHome({locale}: {locale:Locale}) {
     </section>
     <div className="business-intro"><div className="site-width"><h2>{intro?.title||c.introduction}</h2>
       {intro?.summary?<div lang={intro.locale}><Markdown disallowedElements={["img"]}>{intro.summary}</Markdown></div>:<p>{c.purpose}</p>}</div></div>
-    {services.length>0&&<BusinessSection id="business-services" title={copy("home-capabilities")?.title||c.serviceHeading} intro={copy("home-capabilities")?.summary||c.serviceIntro}>
-      <MotionReveal><TopicGrid items={services.slice(0,8)} base="services" locale={locale}/></MotionReveal>
-      <div className="business-actions"><BusinessLink locale={locale} to="services"/></div>
-    </BusinessSection>}
+    <BusinessSection id="business-services" title={copy("home-capabilities")?.title||c.serviceHeading} intro={copy("home-capabilities")?.summary||c.serviceIntro}>
+      <MotionReveal><TopicGrid items={services} base="services" locale={locale}/></MotionReveal>
+      <div className="business-actions"><BusinessLink locale={locale} to="services">{t.servicesLink}</BusinessLink></div>
+    </BusinessSection>
     {featured.length>0&&<BusinessSection id="business-work" title={copy("home-work")?.title||c.workHeading}>
       <MotionReveal><div className="entry-grid business-work">{featured.map(item=><EntryCard key={item.id} entry={item} locale={locale}/>)}</div></MotionReveal>
       <div className="business-actions"><BusinessLink locale={locale} to="work"/></div>
     </BusinessSection>}
-    <BusinessSection id="business-solutions" title={copy("home-challenges")?.title||c.challengeHeading}>
-      <div className="business-editorial-split"><VisualFigure asset={stockPhoto("home-workflow")} locale={locale} className="business-workflow-visual"/>
-      <div className="business-challenges">
-        <div className="business-challenge-head"><span>{c.challenge}</span><span>{c.approach}</span></div>
-        {c.challenges.map(([challenge,approach,slug])=>{
-          const path=solutions.some(item=>item.slug===slug)?"/solutions/"+slug:"/solutions";
-          return <Link prefetch={false} key={slug} href={localized(locale,path)}><strong>{challenge}</strong><span>{approach}</span><ArrowRight size={18} aria-hidden="true"/></Link>;
-        })}
-      </div></div>
+    <BusinessSection id="business-solutions" title={copy("home-challenges")?.title||t.solutionsTitle} intro={t.solutionsIntro}>
+      <HomeSolutionHighlights locale={locale}/>
+      <div className="business-actions"><BusinessLink locale={locale} to="solutions">{t.solutionsLink}</BusinessLink></div>
     </BusinessSection>
-    {industries.length>0&&<BusinessSection id="business-industries" title={c.industryHeading}><TopicGrid items={industries} base="industries" locale={locale}/></BusinessSection>}
+    <BusinessSection id="business-industries" title={t.industriesTitle} intro={t.industriesIntro}>
+      <HomeIndustryHighlights locale={locale}/>
+      <div className="business-actions"><Link href={localized(locale,"/solutions")+"#industry-bundles"} prefetch={false} className="business-button business-secondary">{t.industriesLink}<ArrowUpRight size={17} aria-hidden="true"/></Link></div>
+    </BusinessSection>
+    <section id="business-company" className="site-width business-section" aria-labelledby="business-company-heading"><CompanyTeaser locale={locale}/></section>
     <BusinessSection id="business-process" title={c.processHeading}><BusinessProcess locale={locale}/></BusinessSection>
     <BusinessSection id="business-engagement" title={c.engagementHeading} intro={c.engagementIntro}>
       <div className="business-grid company-purpose">{c.engagements.map(([title,description])=><article className="business-tile" key={title}><h3>{title}</h3><p>{description}</p></article>)}</div>
       {enquiryAvailable&&<div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":"contact"}>{requestEnabled?c.labels.quote:c.discuss}</BusinessLink></div>}
     </BusinessSection>
-    <BusinessSection id="business-principles" title={c.principlesHeading}><ul className="business-values">{c.values.map(value=><li key={value}>{value}</li>)}</ul></BusinessSection>
+    <BusinessSection id="business-principles" title={c.principlesHeading}><ul className="business-values marketing-value-list">{c.values.map(value=><li key={value}>{value}</li>)}</ul></BusinessSection>
     {technologies.length>0&&<BusinessSection id="business-technology" title={c.technologyHeading}><ul className="tags">{technologies.map(item=><li key={item.id}>{item.title}</li>)}</ul></BusinessSection>}
     {founderStory&&<BusinessSection id="business-founder" title={copy("home-founder")?.title||c.founderHeading}>
       <div className="business-founder-story">
@@ -144,6 +147,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
       <div className="entry-grid">{writing.map(item=><EntryCard key={item.id} entry={item} locale={locale} editorialPhoto={writingPhotos.get(item.slug)??null}/>)}</div>
       <div className="business-actions"><BusinessLink locale={locale} to="insights"/></div>
     </BusinessSection>}
+    {writing.length===0&&<section className="site-width business-section marketing-learning"><div><h2>{t.learning}</h2><p>{t.resources[2][2]}</p></div><Link className="business-button business-secondary" href={localized(locale,"/courses")} prefetch={false}>{t.resources[2][1]}<ArrowUpRight size={17} aria-hidden="true"/></Link></section>}
     <BusinessSection id="business-faq" title={c.labels.faq}><BusinessFaq locale={locale}/></BusinessSection>
     <div className="business-final"><BusinessSection id="business-contact" title={copy("home-contact")?.title||c.finalHeading} intro={copy("home-contact")?.summary||c.finalIntro}>
       <div className="business-actions"><BusinessLink locale={locale} to={enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.discuss:c.labels.services}</BusinessLink>{requestEnabled&&<BusinessLink locale={locale} to="consultation"/>}</div>
@@ -151,3 +155,4 @@ export async function BusinessHome({locale}: {locale:Locale}) {
     </BusinessSection></div>
   </div>;
 }
+

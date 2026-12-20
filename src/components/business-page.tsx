@@ -8,7 +8,11 @@ import { catalogEntries } from "@/lib/business/public";
 import { catalogKinds, industrySolutions, solutionServices, type CatalogKind } from "@/lib/business/catalog";
 import { entryHref, type Entry } from "@/lib/content/model";
 import { entries, findEntry } from "@/lib/content/repository";
-import { localDrafts, siteUrl } from "@/lib/config";
+import { businessIntakeEnabled, contactEnabled, localDrafts, siteUrl } from "@/lib/config";
+import { marketingCopy } from "@/i18n/marketing";
+import { MotionReveal } from "./immersive/motion";
+import { CompanyDelivery, CompanyFocus, CompanyPrinciples, CompanyResources, CompanyStory } from "./business-marketing";
+import { EnquiryChannels, hasEnquiryChannel } from "./enquiry-channels";
 import { BusinessFaq, BusinessLink, BusinessProcess, TopicGrid } from "./business-home";
 import { EntryCard } from "./entry-card";
 import { Gallery } from "./gallery";
@@ -26,15 +30,15 @@ const draftNotice={
 
 const pageVisuals: Partial<Record<BusinessKey,VisualAsset>>={company:visuals.studio,labs:visuals.labs,insights:visuals.editorial,products:productLandscape};
 
-export function BusinessPageHead({locale,section,title,description,children,art}: {
-  locale:Locale;section:BusinessKey;title?:string;description?:string;children:ReactNode;art?:VisualAsset;
+export function BusinessPageHead({locale,section,title,description,children,art,actions,eyebrow}: {
+  locale:Locale;section:BusinessKey;title?:string;description?:string;children:ReactNode;art?:VisualAsset;actions?:ReactNode;eyebrow?:string;
 }) {
   const c=businessCopy(locale);
   const visual=art??(!title?pageVisuals[section]:undefined);
   const heading=title??c.labels[section];
   return <div className="business business-inner" data-business-page={section}><div className="site-width page">
     <header className={"business-page-head"+(visual?" business-page-head-visual":"")}>
-      <div><h1>{heading}</h1>{description&&description!==heading&&<p>{description}</p>}</div>
+      <div>{eyebrow&&<p className="company-hero-label">{eyebrow}</p>}<h1>{heading}</h1>{description&&description!==heading&&<p>{description}</p>}{actions}</div>
       {visual&&<VisualFigure asset={visual} locale={locale} priority className="business-page-art"/>}
     </header>
     {children}
@@ -106,13 +110,50 @@ export async function CatalogPage({locale,kind,slug}:{locale:Locale;kind:Catalog
   </BusinessPageHead>;
 }
 
-export async function CompanyPage({locale,section,portfolio}:{locale:Locale;section:"company"|"founder"|"philosophy";portfolio?:ReactNode}) {
+async function CompanyOverview({locale}:{locale:Locale}){
   const c=businessCopy(locale);
-  const collection=section==="company"?[]:await entries(section==="founder"?"about":"philosophy",locale);
+  const t=marketingCopy[locale];
+  const [company,founders,articles]=await Promise.all([findEntry("homepage","company-overview",locale),entries("about",locale),entries("journal",locale)]);
+  const publishedFounder=founders.find(item=>item.verified&&item.status==="published");
+  const founderAvailable=Boolean(publishedFounder||(localDrafts&&(founders.length||Boolean((await enterprisePreview())?.founder))));
+  const founderPhoto=entryVisual(publishedFounder,locale);
+  const enquiryAvailable=contactEnabled||hasEnquiryChannel||localDrafts;
+  const quoteAvailable=businessIntakeEnabled||localDrafts;
+  return <BusinessPageHead locale={locale} section="company" title={company?.title||t.companyHero} eyebrow={c.labels.company}
+    description={company?.summary||t.companyHeroIntro} art={{...visuals.studio,caption:{en:marketingCopy.en.imageNote,fr:marketingCopy.fr.imageNote,de:marketingCopy.de.imageNote}}}
+    actions={<div className="business-actions"><BusinessLink locale={locale} to="services" primary>{t.servicesLink}</BusinessLink><BusinessLink locale={locale} to="solutions">{t.solutionsLink}</BusinessLink></div>}>
+    <StructuredData data={{"@context":"https://schema.org","@type":"Organization",name:"P-Tenq",url:siteUrl,description:c.companyIntro}}/>
+    {company?.body&&<article lang={company.locale} className="prose company-editorial"><Markdown disallowedElements={["img"]}>{company.body}</Markdown></article>}
+    <CompanyStory locale={locale}/>
+    <section id="company-purpose" className="company-section company-purpose-section" aria-label={{en:"Mission and vision",fr:"Mission et vision",de:"Mission und Vision"}[locale]}>
+      <MotionReveal><article className="company-purpose-card"><h2>{{en:"Our mission",fr:"Notre mission",de:"Unsere Mission"}[locale]}</h2><p>{c.mission}</p></article></MotionReveal>
+      <MotionReveal delay={.08}><article className="company-purpose-card"><h2>{{en:"Our vision",fr:"Notre vision",de:"Unsere Vision"}[locale]}</h2><p>{c.vision}</p></article></MotionReveal>
+    </section>
+    <CompanyFocus locale={locale}/>
+    <CompanyPrinciples locale={locale}/>
+    <CompanyDelivery locale={locale}/>
+    {founderAvailable&&<section id="company-founder" className="company-section" aria-labelledby="company-founder-heading"><h2 id="company-founder-heading">{c.founderHeading}</h2>
+      <div className="business-founder-story">
+        <div lang={publishedFounder?.locale??locale}>{publishedFounder&&<h3>{publishedFounder.title}</h3>}<p>{publishedFounder?.summary||c.founderIntro}</p><div className="business-actions"><BusinessLink locale={locale} to="founder"/></div></div>
+        {founderPhoto&&<VisualFigure asset={founderPhoto} locale={locale} shape="portrait"/>}
+      </div>
+    </section>}
+    <CompanyResources locale={locale}/>
+    {articles.some(item=>item.verified&&item.status==="published"||localDrafts&&item.status==="draft")&&<div className="business-actions"><BusinessLink locale={locale} to="insights"/></div>}
+    <section className="company-final company-section" aria-labelledby="company-final-heading">
+      <h2 id="company-final-heading">{t.finalTitle}</h2><p>{t.finalIntro}</p>
+      <div className="business-actions"><BusinessLink locale={locale} to={quoteAvailable?"quote":enquiryAvailable?"contact":"services"} primary>{quoteAvailable?c.labels.quote:enquiryAvailable?c.discuss:t.servicesLink}</BusinessLink>
+        <BusinessLink locale={locale} to={quoteAvailable?"consultation":"solutions"}>{quoteAvailable?c.labels.consultation:t.solutionsLink}</BusinessLink></div>
+      <EnquiryChannels locale={locale}/>
+    </section>
+  </BusinessPageHead>;
+}
+
+export async function CompanyPage({locale,section,portfolio}:{locale:Locale;section:"company"|"founder"|"philosophy";portfolio?:ReactNode}) {
+  if(section==="company") return <CompanyOverview locale={locale}/>;
+  const c=businessCopy(locale);
+  const collection=await entries(section==="founder"?"about":"philosophy",locale);
   const published=collection.filter(item=>item.verified&&item.status==="published");
-  const company=section==="company"?await findEntry("homepage","company-overview",locale):null;
-  const companyFounderAvailable=section==="company"&&((await entries("about",locale)).length>0||
-    (localDrafts&&Boolean((await enterprisePreview())?.founder)));
   const profile=published[0];
   const localProfile=localDrafts?collection[0]:null;
   const draftFounder=section==="founder"&&!profile&&!localProfile?(await enterprisePreview())?.founder:null;
@@ -127,20 +168,7 @@ export async function CompanyPage({locale,section,portfolio}:{locale:Locale;sect
     {item.summary&&<p>{item.summary}</p>}
     <Markdown disallowedElements={["img"]}>{item.body}</Markdown>
   </article>;};
-  return <BusinessPageHead locale={locale} section={section} title={company?.title} description={company?.summary||businessDescription(locale,section)}>
-    {section==="company"&&<>
-      <StructuredData data={{"@context":"https://schema.org","@type":"Organization",name:"P-Tenq",url:siteUrl,description:c.companyIntro}}/>
-      {company?.body?<article lang={company.locale} className="prose"><Markdown disallowedElements={["img"]}>{company.body}</Markdown></article>:<>
-      <div className="business-grid company-purpose">
-        <section className="business-tile"><h2>{{en:"Mission",fr:"Mission",de:"Mission"}[locale]}</h2><p>{c.mission}</p></section>
-        <section className="business-tile"><h2>{{en:"Vision",fr:"Vision",de:"Vision"}[locale]}</h2><p>{c.vision}</p></section>
-      </div>
-      <section className="section-block"><h2>{c.introduction}</h2><p className="prose">{c.purpose}</p></section>
-      <section className="section-block"><h2>{c.principlesHeading}</h2><ul className="business-values">{c.values.map(value=><li key={value}>{value}</li>)}</ul></section>
-      </>}
-      <div className="business-actions">{companyFounderAvailable&&<BusinessLink locale={locale} to="founder"/>}<BusinessLink locale={locale} to="philosophy"/><BusinessLink locale={locale} to="labs"/>
-        {(await entries("journal",locale)).length>0&&<BusinessLink locale={locale} to="insights"/>}</div>
-    </>}
+  return <BusinessPageHead locale={locale} section={section} description={businessDescription(locale,section)}>
     {published.map(item=><div key={item.id}>{renderProfile(item)}</div>)}
     {published.length===0&&localProfile&&renderProfile(localProfile)}
     {draftFounder&&<article lang="en" className="prose">
@@ -172,3 +200,4 @@ export async function FaqPage({locale,query}:{locale:Locale;query:string}) {
 export function isCatalogKind(value:string):value is CatalogKind {
   return catalogKinds.some(kind=>kind===value);
 }
+

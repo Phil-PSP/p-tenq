@@ -126,3 +126,55 @@ test("all service cards load distinct photos and support accessible motion and f
   await expect(page.locator(".services-hero-photo")).toHaveCSS("animation-name","none");
   await expect(page.locator(".service-card-photo img").first()).toHaveCSS("transition-property","none");
 });
+
+
+test("homepage presents public catalogue previews without CMS records and company explains its approach",async({page,request})=>{
+  test.setTimeout(90000);
+  await page.goto("/");
+  await expect(page.locator("#business-services .business-topic")).toHaveCount(6);
+  await expect(page.locator("#business-solutions .marketing-card")).toHaveCount(6);
+  await expect(page.locator("#business-industries .marketing-card")).toHaveCount(6);
+  const gallery=page.locator(".hero-photo-pagination");
+  await expect(gallery.getByRole("button")).toHaveCount(4);
+  await gallery.getByRole("button",{name:"Transportation and logistics"}).click();
+  await expect(page.locator(".business-hero-photos img")).toHaveAttribute("src",/home-logistics\.webp/);
+  await expect(gallery.getByRole("button",{name:"Transportation and logistics"})).toHaveAttribute("aria-pressed","true");
+
+  const cardImages=page.locator("#business-services .business-tile-media img, #business-solutions .marketing-card-photo img, #business-industries .marketing-card-photo img");
+  await expect(cardImages).toHaveCount(18);
+  const sources=await cardImages.evaluateAll(images=>images.map(img=>img.getAttribute("src")));
+  expect(new Set(sources).size).toBe(18);
+  for (const image of await cardImages.all()){
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(()=>image.evaluate(img=>(img as HTMLImageElement).naturalWidth),{timeout:15000}).toBeGreaterThan(0);
+  }
+  for (const selector of ["#business-services a.business-tile","#business-solutions a.marketing-card","#business-industries a.marketing-card"]){
+    const links=await page.locator(selector).evaluateAll(nodes=>nodes.map(node=>node.getAttribute("href")));
+    for (const href of links){
+      expect(href).toMatch(/^\/(services|solutions)\/[^/]+$/);
+    }
+    const response=await request.get(links[0]!);
+    expect(response.status()).toBe(200);
+  }
+  await expect(page.locator("#business-company a")).toHaveAttribute("href","/company");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  await page.locator("#business-company a").click();
+  await expect(page).toHaveURL(/\/company$/);
+  await expect(page.getByRole("heading",{level:1})).toHaveText("We engineer solutions around real business needs.");
+  await expect(page.locator("#company-purpose h2")).toHaveCount(2);
+  await expect(page.locator("#company-focus h3")).toHaveCount(3);
+  await expect(page.locator("#company-principles h3")).toHaveCount(6);
+  await expect(page.locator("#company-delivery li")).toHaveCount(7);
+  await expect(page.locator("#company-founder")).toHaveCount(0);
+  await expect(page.locator(".company-final a[href='/services']")).toBeVisible();
+  await expect(page.locator("a.marketing-resource[href='/courses']")).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+
+  for (const locale of ["fr","de"]){
+    await page.goto("/"+locale+"/company");
+    await expect(page.locator("html")).toHaveAttribute("lang",locale);
+    await expect(page.locator("#company-principles h3")).toHaveCount(6);
+    await expect(page.locator(".company-final a[href='/"+locale+"/services']")).toBeVisible();
+  }
+});
+

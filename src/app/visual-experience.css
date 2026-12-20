@@ -173,3 +173,86 @@ html[data-motion=full] .business-tile:is(:hover,:focus-visible) .business-tile-m
 .sol-catalogue-photo {aspect-ratio:16/9;border-radius:0;overflow:hidden}
 .sol-related-grid .sol-catalogue-photo {aspect-ratio:16/9;border-radius:.65rem .65rem 0 0}
 @media(max-width:760px){.sol-related-grid .sol-catalogue-photo {height:100%;min-height:88px;aspect-ratio:auto;border-radius:.65rem 0 0 .65rem}}
+
+
+/* Homepage / Company: catalogue-led editorial design, shared theme and motion. */
+#business-services .business-grid {gap:clamp(.85rem,2vw,1.4rem)}
+#business-services .business-topic .business-tile {height:100%}
+#business-services .business-tile-media {aspect-ratio:16/10}
+#business-services .business-tile-copy h3 {font-size:clamp(1.15rem,1.6vw,1.48rem)}
+#business-services .business-tile-copy p {max-width:none}
+#business-services .business-tile-icons {margin-bottom:.8rem}
+.marketing-card-grid,.marketing-principle-grid,.marketing-resource-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.4rem)}
+.marketing-card-reveal,.marketing-principle-grid>div {display:flex;min-width:0}
+.marketing-card {display:flex;flex-direction:column;min-width:0;width:100%;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--panel);color:var(--text)}
+.marketing-card:hover,.marketing-card:focus-visible {border-color:var(--business-blue);color:var(--text)}
+.marketing-card-photo {aspect-ratio:16/10;border-radius:0;border-bottom:1px solid var(--line)}
+.marketing-card-body {position:relative;flex:1;padding:clamp(1rem,2.3vw,1.55rem);padding-inline-end:3rem}
+.marketing-card-body h3,.marketing-resource h3,.marketing-principle h3 {font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.25;letter-spacing:-.025em;overflow-wrap:anywhere}
+.marketing-card-body p,.marketing-principle p,.marketing-resource p {margin-top:.6rem;color:var(--muted);font-size:.95rem;line-height:1.6;overflow-wrap:anywhere}
+.marketing-card-body>svg,.marketing-resource>svg {position:absolute;right:1.1rem;top:1.3rem;color:var(--business-blue)}
+.marketing-industry-grid .marketing-card-photo {aspect-ratio:1.9}
+.marketing-company-teaser,.marketing-story {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:clamp(1.3rem,5vw,5rem)}
+.marketing-company-teaser h2,.marketing-learning h2 {font-size:clamp(1.9rem,4vw,3.5rem);letter-spacing:-.055em;line-height:1.08;text-wrap:balance}
+.marketing-company-teaser p,.marketing-learning p {color:var(--muted);font-size:clamp(1rem,1.65vw,1.18rem);line-height:1.65;margin-block:1rem 1.35rem}
+.marketing-editorial-photo {margin:0;border-radius:1rem;overflow:hidden}
+.marketing-editorial-photo .visual-frame {aspect-ratio:1.35;border:1px solid var(--line)}
+.marketing-value-list li {border-left:3px solid var(--business-blue);font-weight:550}
+.marketing-learning {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.marketing-learning p {max-width:44ch;margin-bottom:0}
+.marketing-learning .business-button {flex:none}
+.hero-photo-pagination {display:flex;justify-content:center;align-items:center;gap:.4rem}
+.hero-photo-pagination button {min-height:44px;min-width:44px;background:none;border:0;padding:.8rem .35rem;cursor:pointer;display:grid;place-items:center;color:var(--hero-copy);border-radius:.45rem}
+.hero-photo-pagination button span {height:4px;width:100%;border-radius:20px;background:currentColor;opacity:.65}
+.hero-photo-pagination button[aria-pressed=true] {color:var(--hero-blue)}
+.hero-photo-pagination button[aria-pressed=true] span {height:6px;opacity:1}
+.business[data-business-page=company] .page {padding-bottom:clamp(3rem,6vw,5rem)}
+.business[data-business-page=company] .business-page-head {position:relative;padding:clamp(1.2rem,3.5vw,3.5rem);border:1px solid var(--line);border-radius:1.35rem;background:radial-gradient(ellipse at 90% 14%,color-mix(in srgb,var(--business-blue) 17%,var(--panel)),transparent 66%),var(--panel)}
+.business[data-business-page=company] .business-page-head .company-hero-label {font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:700;margin:0 0 1rem}
+.business[data-business-page=company] .business-page-head h1 {font-size:clamp(2.2rem,4.3vw,4.25rem);max-width:17ch}
+.business[data-business-page=company] .business-page-art .visual-frame {aspect-ratio:1.12}
+.company-section {border-top:1px solid var(--line);padding-block:clamp(2.4rem,5vw,4.75rem);scroll-margin-top:5rem}
+.company-section>h2,.marketing-story h2,.company-final>h2 {font-size:clamp(1.8rem,3.7vw,3.25rem);letter-spacing:-.055em;line-height:1.1;max-width:27ch;text-wrap:balance}
+.company-section>p,.marketing-story p {color:var(--muted);font-size:clamp(1rem,1.5vw,1.12rem);line-height:1.7;max-width:68ch;margin-top:.9rem}
+.company-editorial {margin-block:2rem}
+.company-purpose-section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.85rem,2vw,1.5rem)}
+.company-purpose-section>div {display:flex}
+.company-purpose-card {width:100%;min-width:0;padding:clamp(1.4rem,4vw,2.6rem);border-radius:1rem;border:1px solid var(--line);background:linear-gradient(130deg,color-mix(in srgb,var(--business-blue) 14%,var(--panel)),var(--panel))}
+.company-purpose-card h2 {font-size:clamp(1.6rem,3vw,2.6rem);letter-spacing:-.045em}
+.company-purpose-card p {color:var(--muted);margin-top:.85rem;font-size:clamp(1.03rem,1.65vw,1.16rem);line-height:1.65}
+.marketing-principle-grid,.marketing-resource-grid {margin-top:clamp(1.25rem,3vw,2rem)}
+.marketing-principle,.marketing-resource {min-width:0;width:100%;padding:clamp(1.1rem,2.7vw,1.75rem);border-radius:.9rem;border:1px solid var(--line);background:var(--panel)}
+.marketing-principle>svg {color:var(--business-blue);margin-bottom:1rem}
+.marketing-resource {position:relative;padding-inline-end:3rem;display:block;color:var(--text)}
+.marketing-resource:is(:hover,:focus-visible) {border-color:var(--business-blue);color:var(--text)}
+.marketing-delivery {list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.75rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.marketing-delivery li {display:flex;align-items:flex-start;gap:1rem;padding:1.2rem;border:1px solid var(--line);border-radius:.8rem;background:var(--panel)}
+.marketing-delivery li>span {flex:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border:1px solid color-mix(in srgb,var(--business-blue) 55%,var(--line));border-radius:.65rem;color:var(--business-blue);font-weight:650;font-variant-numeric:tabular-nums}
+.marketing-delivery li>div {min-width:0}
+.marketing-delivery h3 {font-size:1.15rem;line-height:1.3;overflow-wrap:anywhere}
+.marketing-delivery p {margin-top:.35rem;color:var(--muted);overflow-wrap:anywhere}
+.company-section.company-final {margin-top:1rem;border-radius:1.15rem;border:1px solid var(--line);padding:clamp(1.5rem,4vw,3.75rem);background:radial-gradient(ellipse at 85% 15%,color-mix(in srgb,var(--business-blue) 20%,var(--panel)),transparent 65%),var(--panel)}
+html[data-motion=full] .hero-photo-caption button span {transition:color .2s,height .2s,opacity .2s}
+html[data-motion=full] .business-hero-photos .visual-frame {animation:marketing-photo-in .48s cubic-bezier(.2,.85,.3,1) both}
+html[data-motion=full] :is(.marketing-card,.marketing-resource,#business-services .business-tile) {transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .3s}
+html[data-motion=full] .marketing-card-photo img {transition:transform .55s cubic-bezier(.22,1,.36,1)}
+html[data-motion=full] :is(.marketing-card,.marketing-resource,#business-services .business-tile):is(:hover,:focus-visible) {transform:translateY(-4px);box-shadow:0 16px 32px -22px color-mix(in srgb,var(--business-blue) 65%,transparent)}
+html[data-motion=full] .marketing-card:is(:hover,:focus-visible) img {transform:scale(1.045)}
+@keyframes marketing-photo-in {from {opacity:.5;transform:translateY(4px)} to {opacity:1;transform:translateY(0)}}
+@media (max-width:1000px) {
+  .marketing-card-grid,.marketing-principle-grid,.marketing-resource-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px) {
+  .marketing-company-teaser,.marketing-story {grid-template-columns:minmax(0,1fr)}
+  .business[data-business-page=company] .business-page-art .visual-frame {aspect-ratio:1.6}
+}
+@media (max-width:600px) {
+  .marketing-card-grid,.marketing-principle-grid,.marketing-resource-grid,.company-purpose-section,.marketing-delivery {grid-template-columns:minmax(0,1fr)}
+  #business-services .business-grid {grid-template-columns:minmax(0,1fr)}
+  .marketing-company-teaser .marketing-editorial-photo .visual-frame {aspect-ratio:1.6}
+}
+@media (prefers-reduced-motion:reduce) {
+  html[data-motion=full] .business-hero-photos .visual-frame {animation:none}
+  html[data-motion=full] :is(.marketing-card,.marketing-resource,#business-services .business-tile):is(:hover,:focus-visible),html[data-motion=full] .marketing-card:is(:hover,:focus-visible) img {transform:none}
+}
+
