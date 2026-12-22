@@ -20,7 +20,7 @@ export function BusinessHeroPhotos({ locale, approvedHero }: { locale: Locale; a
   const title = index === 0 && approvedHero ? t.approved : t.topics[index];
   const move = (direction: number) => setIndex(current => (current + direction + photos.length) % photos.length);
   return <figure className="business-hero-art business-hero-photos" aria-label={t.gallery}>
-    <VisualImage key={asset.src} asset={asset} locale={locale} shape="square" priority={index === 0} sizes="(max-width: 760px) 94vw, (max-width: 1200px) 47vw, 650px"/>
+    <VisualImage key={asset.src} asset={asset} locale={locale} shape="square" priority={index === 0} sizes="(max-width: 760px) 100vw, 52vw"/>
     <figcaption className="hero-photo-caption">
       <div className="hero-photo-controls">
         <p aria-live="polite" aria-atomic="true"><strong>{title}</strong><span>{index+1} / {photos.length}</span></p>
