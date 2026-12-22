@@ -779,3 +779,18 @@ html[data-motion=full] :is(.business #business-services .business-tile,.business
   html[data-motion=full] :is(.business .business-hero-photos .visual-frame,.services-wrapper .services-hero-photo) {animation:none!important}
   .solutions-page :is(.sol-industry-image img,.sol-solution-card-link,.sol-challenge-card,.sol-related-grid>a) {transition:none!important;transform:none!important}
 }
+
+/* Review refinements: let catalogues breathe and balance the feature spreads. */
+.services-wrapper {--services-space:clamp(2.8rem,5.5vw,5.5rem)}
+.services-wrapper .service-detail-link {display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+.services-wrapper .service-detail-link svg {flex:none;align-self:flex-start;margin-top:.25em}
+.services-wrapper .service-card:not(:has(.service-card-photo))>:not(.service-card-photo) {grid-column:1}
+.business[data-business-page=company] .business-page-head {margin-block-start:0}
+@media(min-width:761px) {
+  .business .business-hero h1 {font-size:clamp(2.8rem,4.85vw,5.95rem);max-width:16ch;text-wrap:balance}
+  .marketing-solution-grid .marketing-card-reveal:last-child:nth-child(even) {grid-column:1/-1}
+  .marketing-solution-grid .marketing-card-reveal:last-child:nth-child(even) .marketing-card {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(1.25rem,4vw,4rem);padding-block:2rem 0}
+  .marketing-solution-grid .marketing-card-reveal:last-child:nth-child(even) .marketing-card-photo {grid-column:2;grid-row:1;aspect-ratio:16/9}
+  .marketing-solution-grid .marketing-card-reveal:last-child:nth-child(even) .marketing-card-body {grid-column:1;grid-row:1}
+  .marketing-solution-grid .marketing-card-reveal:last-child:nth-child(even) h3 {font-size:clamp(1.6rem,3.5vw,3.2rem);max-width:18ch}
+}
