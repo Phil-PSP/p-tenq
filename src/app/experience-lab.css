@@ -70,3 +70,11 @@
 @media(prefers-reduced-motion:reduce){.experience-film-play{transition:none}}
 
 .business .business-hero-bottom{display:flex;flex-wrap:wrap;gap:.35rem 1.6rem;align-items:center}.business .business-hero-bottom a{min-height:44px;display:inline-flex;align-items:center;gap:.4rem}
+
+/* One keyed hero slide drives both the editorial copy and the photograph. */
+.business-hero-slide-copy{min-width:0;width:100%}
+html[data-motion=full] .business .business-hero-slide-frame{animation:editorial-photo-in .55s ease-out both}
+html[data-motion=full] .business .business-hero-slide-copy :is(.business-eyebrow,h1,.business-hero-intro){animation:none}
+.business .hero-photo-controls{gap:.65rem;flex-wrap:wrap}
+.business .hero-photo-buttons button{flex:none;min-width:44px;min-height:44px}
+@media(prefers-reduced-motion:reduce){html[data-motion=full] .business .business-hero-slide-copy{animation:none}}
