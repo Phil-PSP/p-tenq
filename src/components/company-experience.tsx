@@ -68,7 +68,7 @@ export const companyExperience={
 export function CompanySectionNav({locale}:{locale:Locale}){
   const t=marketingCopy[locale], c=businessCopy(locale), x=companyExperience[locale];
   return <nav className="company-section-nav" aria-label={c.labels.company}>
-    <a href="#company-purpose">{t.storyHeading}</a><a href="#company-principles">{t.principlesTitle}</a><a href="#company-delivery">{c.processHeading}</a>
+    <a href="#company-story">{{en:"Our story",fr:"Notre histoire",de:"Unsere Geschichte"}[locale]}</a><a href="#company-principles">{t.principlesTitle}</a><a href="#company-delivery">{c.processHeading}</a>
     <Link href={localized(locale,"/company/philosophy")}>{x.philosophy}</Link><Link href={localized(locale,"/labs")}>{x.labs}</Link><Link href={localized(locale,"/courses")}>{x.learn}</Link>
   </nav>;
 }

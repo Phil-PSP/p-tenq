@@ -111,3 +111,5 @@
 .learning-project{margin-top:1.5rem;border-inline-start:3px solid var(--blue);padding-inline-start:1rem}
 .course-practice{border:0;border-radius:0;padding:clamp(1.25rem,3vw,2.5rem);background:var(--panel)}
 @media(max-width:760px){.course-paths,.course-card,.learning-planner{grid-template-columns:1fr}.course-card .text-link{justify-self:start}.course-card{gap:.6rem}.course-hero-actions .button{margin-top:12px}}
+
+.learning-planner progress{appearance:none;border:0;border-radius:999px;background:var(--line);overflow:hidden}.learning-planner progress::-webkit-progress-bar{background:var(--line);border-radius:999px}.learning-planner progress::-webkit-progress-value{background:var(--blue);border-radius:999px}.learning-planner progress::-moz-progress-bar{background:var(--blue);border-radius:999px}

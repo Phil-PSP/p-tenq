@@ -26,6 +26,7 @@ const projects:Record<Locale,Record<CourseTopic,string>>={
 
 export function LearningPathExplorer({locale,initialTopic}:{locale:Locale;initialTopic:CourseTopic}){
   const t=copy[locale];const [topic,setTopic]=useState(initialTopic);
+  const ready=useSyncExternalStore(subscribe,()=>true,()=>false);
   const raw=useSyncExternalStore(subscribe,snapshot,()=>"[]");
   const completed=parse(raw);
   const list=courses.filter(course=>course.topic===topic);
@@ -34,12 +35,12 @@ export function LearningPathExplorer({locale,initialTopic}:{locale:Locale;initia
   const count=track.filter(course=>completed.includes(course.url)).length;
   return <section className="learning-planner" aria-labelledby="learning-plan-heading">
     <div className="learning-planner-intro"><h2 id="learning-plan-heading">{t.heading}</h2><p>{t.note}</p>
-      <label>{t.select}<select value={topic} onChange={e=>setTopic(e.target.value as CourseTopic)}>{courseTopics.map(value=><option key={value} value={value}>{learning[locale].topics[value][0]}</option>)}</select></label>
+      <label>{t.select}<select disabled={!ready} value={topic} onChange={e=>setTopic(e.target.value as CourseTopic)}>{courseTopics.map(value=><option key={value} value={value}>{learning[locale].topics[value][0]}</option>)}</select></label>
       <p aria-live="polite"><strong>{count} / {track.length}</strong> {t.progress}</p>
       <progress aria-label={t.progress} max={track.length} value={count}/>
-      <button className="button button-secondary" type="button" onClick={()=>save(completed.filter(url=>!track.some(course=>course.url===url)))}>{t.reset}</button>
+      <button className="button button-secondary" type="button" disabled={!ready} onClick={()=>save(completed.filter(url=>!track.some(course=>course.url===url)))}>{t.reset}</button>
     </div><div><ol className="learning-milestones">{track.map(course=><li key={course.url}>
-      <label><input type="checkbox" checked={completed.includes(course.url)} onChange={e=>save(e.target.checked?[...new Set([...completed,course.url])]:completed.filter(url=>url!==course.url))}/><span>{t.complete}<span className="sr-only">: {course.title}</span></span></label>
+      <label><input type="checkbox" disabled={!ready} aria-label={t.complete+": "+course.title} checked={completed.includes(course.url)} onChange={e=>save(e.target.checked?[...new Set([...completed,course.url])]:completed.filter(url=>url!==course.url))}/><span>{t.complete}<span className="sr-only">: {course.title}</span></span></label>
       <div lang="en"><h3>{course.title}</h3><p>{course.provider} · {course.summary}</p></div>
       <a className="text-link" href={course.url} target="_blank" rel="noreferrer">{t.open}<span className="sr-only">: {course.title}</span></a>
     </li>)}</ol><div className="learning-project"><h3>{t.project}</h3><p>{projects[locale][topic]}</p></div></div>

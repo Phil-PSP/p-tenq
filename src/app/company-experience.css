@@ -2,7 +2,7 @@
 .company-section-nav{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;border-block:1px solid var(--line);padding:1rem 0;margin:0 0 clamp(2rem,5vw,4rem)}
 .company-section-nav a{font-weight:650;font-size:.94rem;color:var(--text);text-decoration:none;padding:.4rem 0}
 .company-section-nav a:hover,.company-section-nav a:focus-visible{color:var(--blue);text-decoration:underline;text-underline-offset:.24em}
-#company-purpose,#company-principles,#company-delivery,#company-resources,#engineering-principles,#engineering-workbench{scroll-margin-top:100px}
+#company-story,#company-purpose,#company-principles,#company-delivery,#company-resources,#engineering-principles,#engineering-workbench{scroll-margin-top:100px}
 .company-resource-spreads{display:grid;gap:1px;margin-top:1.5rem;border-block:1px solid var(--line);background:var(--line)}
 .company-resource-spreads .company-resource-spread{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(1.2rem,4vw,4rem);align-items:center;text-decoration:none;background:var(--panel);border:0;border-radius:0;padding:clamp(1rem,2.2vw,2rem);min-width:0;position:relative}
 .company-resource-spread:nth-child(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr)}

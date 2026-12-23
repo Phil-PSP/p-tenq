@@ -83,7 +83,7 @@ export function CompanyPrinciples({locale}:{locale:Locale}){
 
 export function CompanyStory({locale}:{locale:Locale}){
   const t=marketingCopy[locale];
-  return <section className="company-section marketing-story" aria-labelledby="company-story-heading">
+  return <section id="company-story" className="company-section marketing-story" aria-labelledby="company-story-heading">
     <div><h2 id="company-story-heading">{t.storyHeading}</h2><p>{t.story}</p></div>
     <MotionReveal><VisualFigure asset={stockPhoto("home-workflow")} locale={locale} className="marketing-editorial-photo"/></MotionReveal>
   </section>;
