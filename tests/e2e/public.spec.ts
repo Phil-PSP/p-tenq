@@ -177,3 +177,29 @@ test("required public routes resolve",async({request})=>{
   }
   expect((await request.get("/projects/no-such-portfolio-project")).status()).toBe(404);
 });
+
+
+test("editorial banners and open catalogues remain responsive",async({page})=>{
+  test.setTimeout(90000);
+  await page.goto("/");
+  await expect(page.locator(".business-hero-grid")).toBeVisible();
+  const hero=await page.locator(".business-hero-grid").boundingBox();
+  expect(hero?.width).toBeGreaterThan((page.viewportSize()?.width??320)-25);
+  await expect(page.locator(".business-intro")).toBeVisible();
+  await expect(page.getByRole("button",{name:"Next photo"})).toBeEnabled();
+  await expect(page.locator(".business-final")).toBeVisible();
+  for(const [path,selector,banner] of [
+    ["/services",".service-card",".services-cta"],
+    ["/solutions",".sol-solution-card-link",".sol-final-cta"],
+    ["/company",".marketing-principle",".company-final"],
+    ["/company/founder",".founder-focus-card",".founder-leadership-intro"],
+  ]){
+    await page.goto(path);
+    const item=page.locator(selector).first();
+    await expect(item).toBeVisible();
+    await expect(item).toHaveCSS("border-radius","0px");
+    await expect(item).toHaveCSS("border-top-width","1px");
+    await expect(page.locator(banner).first()).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),path).toBe(true);
+  }
+});
