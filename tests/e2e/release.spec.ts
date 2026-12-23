@@ -258,3 +258,42 @@ test("service and solution detail pages explain a practical workflow instead of 
     if(path.includes("project-site-management")) await expect(page.locator("#solution-experience")).toHaveCount(1);
   }
 });
+
+test("homepage motion film and hands-on demonstrations are public and functional",async({page,request})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/");
+  const film=page.locator(".experience-film");
+  await expect(film.getByRole("heading",{name:"Technology in motion."})).toBeVisible();
+  await expect(film.locator("video")).toHaveCount(0);
+  const asset=await request.get("/media/ptenq-motion.mp4");
+  await expect(asset).toBeOK();
+  expect((await asset.body()).byteLength).toBeGreaterThan(10000);
+  await film.getByRole("button",{name:"Play the film"}).click();
+  await expect(film.locator("video")).toBeVisible();
+  await expect(film.locator("video source")).toHaveAttribute("src","/media/ptenq-motion.mp4");
+  await film.getByRole("button",{name:"Close film"}).click();
+  await expect(film.locator("video")).toHaveCount(0);
+  const lab=page.locator("#product-lab");
+  const checkout=lab.getByTestId("checkout-demo");
+  await checkout.getByRole("button",{name:"Add USB-C cable"}).click();
+  await checkout.getByRole("button",{name:"Add USB-C cable"}).click();
+  await expect(checkout.getByTestId("basket-total")).toContainText("90.00");
+  await checkout.getByRole("button",{name:"Complete sample sale"}).click();
+  await expect(checkout.getByTestId("stock-0")).toHaveText("10");
+  await expect(checkout.getByTestId("sample-sales-total")).toContainText("90.00");
+  await expect(checkout.getByRole("status")).toContainText("Inventory has been updated");
+  await checkout.getByRole("button",{name:"Reset checkout"}).click();
+  await expect(checkout.getByTestId("stock-0")).toHaveText("12");
+  await lab.getByRole("button",{name:"IT service desk",exact:true}).click();
+  const desk=lab.getByTestId("service-desk-demo");
+  await desk.getByRole("button",{name:"Start work"}).click();
+  await desk.getByRole("button",{name:"Resolve request"}).click();
+  await expect(desk.getByTestId("resolved-count")).toHaveText("1 / 3");
+  await desk.getByRole("button",{name:"Reset tickets"}).click();
+  await expect(desk.getByTestId("resolved-count")).toHaveText("0 / 3");
+  const evidence=page.locator("#project-evidence");
+  await expect(evidence.getByRole("heading",{name:"UniSmartAssist",exact:true})).toBeVisible();
+  await expect(evidence.getByRole("link",{name:"View UniSmartAssist source"})).toHaveAttribute("href","https://github.com/Phil-PSP/unismartassist");
+  await expect(evidence.getByRole("link",{name:"View P-TENQ source"})).toHaveAttribute("href","https://github.com/Phil-PSP/p-tenq");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+});
