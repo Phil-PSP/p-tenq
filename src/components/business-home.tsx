@@ -17,6 +17,8 @@ import { MotionReveal } from "@/components/immersive/motion";
 import { entryVisual, ImageCredit, VisualFigure, VisualImage } from "@/components/visual-media";
 import { topicVisual, articleFallbacks } from "@/lib/content/visual-assets";
 import { BusinessHeroPhotos } from "./business-hero-photos";
+import { CinematicBanner, ProductExperience } from "./experience-lab";
+import { ProjectEvidence } from "./project-evidence";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
 import { EnquiryChannels, hasEnquiryChannel } from "./enquiry-channels";
 import type { ReactNode } from "react";
@@ -72,6 +74,7 @@ export function BusinessProcess({locale}: {locale:Locale}) {
 export async function BusinessHome({locale}: {locale:Locale}) {
   const c=businessCopy(locale);
   const t=marketingCopy[locale];
+  const experienceLinks={"en":["Try the demos","See public projects"],"fr":["Essayer les démos","Voir les projets publics"],"de":["Demos ausprobieren","Öffentliche Projekte"]}[locale];
   const [projects,articles,skills,founder,homepage]=await Promise.all([
     entries("projects",locale),entries("journal",locale),entries("skills",locale),entries("about",locale).catch(()=>[]),entries("homepage",locale),
   ]);
@@ -110,7 +113,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
         </div>
         <BusinessHeroPhotos locale={locale} approvedHero={hero}/>
       </div>
-      <div className="site-width business-hero-bottom"><a href={services.length?"#business-services":"#business-solutions"}><ArrowDown size={17} aria-hidden="true"/>{services.length?c.labels.services:c.labels.solutions}</a></div>
+      <div className="site-width business-hero-bottom"><a href={services.length?"#business-services":"#business-solutions"}><ArrowDown size={17} aria-hidden="true"/>{services.length?c.labels.services:c.labels.solutions}</a><a href="#product-lab">{experienceLinks[0]}<ArrowDown size={17} aria-hidden="true"/></a><a href="#project-evidence">{experienceLinks[1]}<ArrowDown size={17} aria-hidden="true"/></a></div>
     </section>
     <div className="business-intro"><div className="site-width"><h2>{intro?.title||c.introduction}</h2>
       {intro?.summary?<div lang={intro.locale}><Markdown disallowedElements={["img"]}>{intro.summary}</Markdown></div>:<p>{c.purpose}</p>}</div></div>
@@ -118,6 +121,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
       <MotionReveal><TopicGrid items={services} base="services" locale={locale}/></MotionReveal>
       <div className="business-actions"><BusinessLink locale={locale} to="services">{t.servicesLink}</BusinessLink></div>
     </BusinessSection>
+    <CinematicBanner locale={locale}/>
     {featured.length>0&&<BusinessSection id="business-work" title={copy("home-work")?.title||c.workHeading}>
       <MotionReveal><div className="entry-grid business-work">{featured.map(item=><EntryCard key={item.id} entry={item} locale={locale}/>)}</div></MotionReveal>
       <div className="business-actions"><BusinessLink locale={locale} to="work"/></div>
@@ -126,6 +130,8 @@ export async function BusinessHome({locale}: {locale:Locale}) {
       <HomeSolutionHighlights locale={locale}/>
       <div className="business-actions"><BusinessLink locale={locale} to="solutions">{t.solutionsLink}</BusinessLink></div>
     </BusinessSection>
+    <ProductExperience locale={locale}/>
+    <ProjectEvidence locale={locale}/>
     <BusinessSection id="business-industries" title={t.industriesTitle} intro={t.industriesIntro}>
       <HomeIndustryHighlights locale={locale}/>
       <div className="business-actions"><Link href={localized(locale,"/solutions")+"#industry-bundles"} prefetch={false} className="business-button business-secondary">{t.industriesLink}<ArrowUpRight size={17} aria-hidden="true"/></Link></div>
