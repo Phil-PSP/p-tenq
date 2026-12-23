@@ -16,7 +16,7 @@ import { EntryCard } from "@/components/entry-card";
 import { MotionReveal } from "@/components/immersive/motion";
 import { entryVisual, ImageCredit, VisualFigure, VisualImage } from "@/components/visual-media";
 import { topicVisual, articleFallbacks } from "@/lib/content/visual-assets";
-import { BusinessHeroPhotos } from "./business-hero-photos";
+import { BusinessHeroCarousel } from "./business-hero-photos";
 import { CinematicBanner, ProductExperience } from "./experience-lab";
 import { ProjectEvidence } from "./project-evidence";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
@@ -104,15 +104,10 @@ export async function BusinessHome({locale}: {locale:Locale}) {
   const previewPortrait=profile?.status==="draft"||draftFounder?draftPortraitSrc():null;
   return <div className="business">
     <section className="business-hero">
-      <div className="site-width business-hero-grid">
-        <div className="business-hero-content">
-          <p className="business-eyebrow"><span aria-hidden="true"/>{c.eyebrow}</p>
-          <h1>{heroEntry?.title||c.headline}</h1><p className="business-hero-intro">{heroEntry?.summary||c.intro}</p>
-          <div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.start:c.labels.services}</BusinessLink>
-            {featured.length>0?<BusinessLink locale={locale} to="work">{c.explore}</BusinessLink>:<BusinessLink locale={locale} to="solutions">{t.solutionsLink}</BusinessLink>}</div>
-        </div>
-        <BusinessHeroPhotos locale={locale} approvedHero={hero}/>
-      </div>
+      <BusinessHeroCarousel locale={locale} approvedHero={hero} eyebrow={c.eyebrow} headline={heroEntry?.title||c.headline} intro={heroEntry?.summary||c.intro}>
+        <div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.start:c.labels.services}</BusinessLink>
+          {featured.length>0?<BusinessLink locale={locale} to="work">{c.explore}</BusinessLink>:<BusinessLink locale={locale} to="solutions">{t.solutionsLink}</BusinessLink>}</div>
+      </BusinessHeroCarousel>
       <div className="site-width business-hero-bottom"><a href={services.length?"#business-services":"#business-solutions"}><ArrowDown size={17} aria-hidden="true"/>{services.length?c.labels.services:c.labels.solutions}</a><a href="#product-lab">{experienceLinks[0]}<ArrowDown size={17} aria-hidden="true"/></a><a href="#project-evidence">{experienceLinks[1]}<ArrowDown size={17} aria-hidden="true"/></a></div>
     </section>
     <div className="business-intro"><div className="site-width"><h2>{intro?.title||c.introduction}</h2>

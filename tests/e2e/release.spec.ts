@@ -297,3 +297,61 @@ test("homepage motion film and hands-on demonstrations are public and functional
   await expect(evidence.getByRole("link",{name:"View P-TENQ source"})).toHaveAttribute("href","https://github.com/Phil-PSP/p-tenq");
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
+
+test("homepage carousel synchronizes text and imagery and respects motion preferences",async({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.clock.install();
+  await page.goto("/");
+  const hero=page.locator(".business-hero-grid");
+  const photo=hero.locator(".business-hero-photos img");
+  const headline=hero.locator("h1");
+  const summary=hero.locator(".business-hero-intro");
+  const firstHeadline=await headline.innerText();
+  const firstSummary=await summary.innerText();
+  await expect(page.locator("html")).toHaveAttribute("data-motion-ready","true");
+  await expect(hero.getByRole("button",{name:"Pause carousel"})).toBeVisible();
+  await page.clock.fastForward(8500);
+  await expect(photo).toHaveAttribute("src",/home-infrastructure\.webp/);
+  await expect(headline).toHaveText("Keep your business connected.");
+  await expect(summary).toContainText("dependable networks");
+  await hero.getByRole("button",{name:"Pause carousel"}).click();
+  await expect(hero.getByRole("button",{name:"Play carousel"})).toBeVisible();
+  await hero.getByRole("button",{name:"Play carousel"}).click();
+  await expect(hero.getByRole("button",{name:"Pause carousel"})).toBeVisible();
+  await hero.getByRole("button",{name:"Next photo"}).click();
+  await expect(photo).toHaveAttribute("src",/home-construction\.webp/);
+  await expect(headline).toHaveText("Connect the office to the worksite.");
+  await expect(summary).toContainText("site activity");
+  await expect(hero.getByRole("button",{name:"Play carousel"})).toBeVisible();
+  await page.clock.fastForward(8500);
+  await expect(headline).toHaveText("Connect the office to the worksite.");
+  await hero.getByRole("button",{name:"Transportation and logistics"}).click();
+  await expect(photo).toHaveAttribute("src",/home-logistics\.webp/);
+  await expect(headline).toHaveText("Keep your operations moving.");
+  await expect(summary).toContainText("fleet coordination");
+  await hero.getByRole("button",{name:"Next photo"}).click();
+  await expect(photo).toHaveAttribute("src",/home-engineering\.webp/);
+  await expect(headline).toHaveText(firstHeadline);
+  await expect(summary).toHaveText(firstSummary);
+  await hero.getByRole("button",{name:"Previous photo"}).click();
+  await expect(headline).toHaveText("Keep your operations moving.");
+  await expect(photo).toHaveAttribute("src",/home-logistics\.webp/);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.locator("html")).toHaveAttribute("data-motion","reduced");
+  await expect(hero.getByRole("button",{name:"Play carousel"})).toHaveCount(0);
+  await expect(hero.getByRole("button",{name:"Pause carousel"})).toHaveCount(0);
+  await hero.getByRole("button",{name:"Next photo"}).click();
+  await expect(headline).toHaveText(firstHeadline);
+  await expect(photo).toHaveAttribute("src",/home-engineering\.webp/);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+});
+
+test("localized hero slides keep topic imagery and localized headlines in sync",async({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  for(const [locale,next,heading] of [["fr","Photo suivante","Gardez votre entreprise connectée."],["de","Nächstes Foto","Halten Sie Ihr Unternehmen vernetzt."]]){
+    await page.goto("/"+locale);
+    await page.getByRole("button",{name:next,exact:true}).click();
+    await expect(page.locator(".business-hero-content h1")).toHaveText(heading);
+    await expect(page.locator(".business-hero-photos img")).toHaveAttribute("src",/home-infrastructure\.webp/);
+  }
+});
