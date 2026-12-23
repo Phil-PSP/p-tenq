@@ -83,7 +83,7 @@ export function CompanyPrinciples({locale}:{locale:Locale}){
 
 export function CompanyStory({locale}:{locale:Locale}){
   const t=marketingCopy[locale];
-  return <section className="company-section marketing-story" aria-labelledby="company-story-heading">
+  return <section id="company-story" className="company-section marketing-story" aria-labelledby="company-story-heading">
     <div><h2 id="company-story-heading">{t.storyHeading}</h2><p>{t.story}</p></div>
     <MotionReveal><VisualFigure asset={stockPhoto("home-workflow")} locale={locale} className="marketing-editorial-photo"/></MotionReveal>
   </section>;
@@ -102,10 +102,11 @@ export function CompanyDelivery({locale}:{locale:Locale}){
 
 export function CompanyResources({locale}:{locale:Locale}){
   const t=marketingCopy[locale];
-  return <section className="company-section" aria-labelledby="company-resources-heading">
+  return <section id="company-resources" className="company-section" aria-labelledby="company-resources-heading">
     <h2 id="company-resources-heading">{t.resourcesTitle}</h2><p>{t.resourcesIntro}</p>
-    <div className="marketing-resource-grid">{t.resources.map(([path,title,description])=><Link key={path} href={localized(locale,path)} prefetch={false} className="marketing-resource">
-      <h3>{title}</h3><p>{description}</p><ArrowUpRight size={20} aria-hidden="true"/>
+    <div className="company-resource-spreads">{t.resources.map(([path,title,description],index)=><Link key={path} href={localized(locale,path)} prefetch={false} className="marketing-resource company-resource-spread">
+      <VisualImage locale={locale} asset={{...stockPhoto((["service-design","labs-workbench","industry-education"] as const)[index]),alt:undefined}} sizes="(max-width: 700px) 95vw, 40vw" className="company-resource-photo"/>
+      <div><h3>{title}</h3><p>{description}</p><ArrowUpRight size={24} aria-hidden="true"/></div>
     </Link>)}</div>
   </section>;
 }

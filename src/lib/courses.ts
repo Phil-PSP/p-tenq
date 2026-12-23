@@ -1,4 +1,4 @@
-export const courseTopics = ["web", "programming", "data-ai", "tools"] as const;
+export const courseTopics = ["web", "programming", "data-ai", "tools", "network-security", "cloud-devops"] as const;
 export type CourseTopic = typeof courseTopics[number];
 
 type Course = {
@@ -80,4 +80,10 @@ export const courses: readonly Course[] = [
     summary: "Run a container, persist its data and start a multi-container app with Docker Compose.",
     url: "https://docs.docker.com/learn/paths/get-started-with-docker-containers/",
   },
+  {"title":"Full Stack Open","provider":"University of Helsinki","topic":"web","summary":"Build React applications and Node.js APIs after learning programming, Git and web fundamentals.","url":"https://fullstackopen.com/en/about/"},
+  {"title":"Fundamentals of Computer Networking","provider":"Microsoft Learn","topic":"network-security","summary":"Understand network types, devices, addressing, TCP/IP, DNS and ports.","url":"https://learn.microsoft.com/en-us/training/modules/network-fundamentals/"},
+  {"title":"Introduction to Cybersecurity","provider":"Cisco Networking Academy","topic":"network-security","summary":"Study digital safety, threats, and ways to protect people and organizations.","url":"https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US"},
+  {"title":"Describe the Concepts of Cybersecurity","provider":"Microsoft Learn","topic":"network-security","summary":"Explore authentication, authorization, cryptography, and defensive controls.","url":"https://learn.microsoft.com/en-us/training/paths/describe-basic-concepts-of-cybersecurity/"},
+  {"title":"Describe Cloud Concepts","provider":"Microsoft Learn","topic":"cloud-devops","summary":"Understand cloud deployment models, shared responsibility and service types.","url":"https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/"},
+  {"title":"Learn Kubernetes Basics","provider":"Kubernetes","topic":"cloud-devops","summary":"Once comfortable with containers, use the official tutorials to deploy, scale and update a sample application in a practice cluster.","url":"https://kubernetes.io/docs/tutorials/kubernetes-basics/index.html"},
 ];
