@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { getImageProps } from "next/image";
 import type { Locale } from "@/i18n/paths";
 import { homePhotos, type VisualAsset } from "@/lib/content/visual-assets";
 import { useMotionPreference } from "./immersive/motion";
@@ -38,6 +39,7 @@ const copy = {
 } as const;
 
 const slideInterval=8000;
+const imageSizes="(max-width: 760px) 100vw, 52vw";
 
 export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro,children}:{
   locale:Locale;approvedHero?:VisualAsset;eyebrow:string;headline:string;intro:string;children:ReactNode;
@@ -48,6 +50,7 @@ export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro
   const [focused,setFocused]=useState(false);
   const {level}=useMotionPreference();
   const grid=useRef<HTMLDivElement>(null);
+  const warmedImages=useRef<HTMLImageElement[]>([]);
   const t=copy[locale];
   const photos:VisualAsset[]=[approvedHero??homePhotos[0],...homePhotos.slice(1)];
   const slides=[{title:headline,description:intro},...t.slides.map(([title,description])=>({title,description}))];
@@ -56,6 +59,20 @@ export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro
   const topic=index===0&&approvedHero?t.approved:t.topics[index];
   const auto=level==="full"&&playing;
   const rotating=auto&&!hovered&&!focused;
+
+  // Warm responsive image variants without adding hidden slides or competing with the first hero image.
+  useEffect(()=>{
+    warmedImages.current=homePhotos.slice(1).map(asset=>{
+      const {props}=getImageProps({src:asset.src,alt:"",fill:true,sizes:imageSizes});
+      const image=new window.Image();
+      image.fetchPriority="low";
+      image.sizes=props.sizes??imageSizes;
+      if(props.srcSet)image.srcset=props.srcSet;
+      image.src=props.src;
+      return image;
+    });
+    return ()=>{warmedImages.current=[];};
+  },[]);
 
   useEffect(()=>{
     if(!rotating)return;
@@ -88,7 +105,7 @@ export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro
       {children}
     </div>
     <figure className="business-hero-art business-hero-photos" aria-label={t.gallery}>
-      <VisualImage key={asset.src} asset={asset} locale={locale} shape="square" priority={index===0} sizes="(max-width: 760px) 100vw, 52vw"/>
+      <VisualImage key={asset.src} asset={asset} locale={locale} shape="square" priority={index===0} sizes={imageSizes}/>
       <figcaption className="hero-photo-caption">
         <div className="hero-photo-controls">
           <p><strong>{topic}</strong><span>{index+1} / {photos.length}</span></p>
