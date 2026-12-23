@@ -4,7 +4,7 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
-import { ArrowDown, ArrowRight, ArrowUpRight, Code2, Database, FlaskConical, Globe, Terminal } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Cloud, Code2, Database, FlaskConical, Globe, ShieldCheck, Terminal } from "lucide-react";
 import { learning, learningTitle } from "@/i18n/learning";
 import { locales, localized } from "@/i18n/paths";
 import { localDrafts } from "@/lib/config";
@@ -12,6 +12,7 @@ import { learningArt } from "@/lib/content/learning-art";
 import { findEntry } from "@/lib/content/repository";
 import { courses, courseTopics } from "@/lib/courses";
 import { experienceSettings } from "@/lib/immersive/settings";
+import { LearningPathExplorer } from "@/components/learning-path-explorer";
 import "./courses.css";
 
 type Props = {
@@ -19,7 +20,7 @@ type Props = {
   searchParams: Promise<{ q?: string | string[]; topic?: string | string[] }>;
 };
 
-const topicIcons = { web: Globe, programming: Code2, "data-ai": Database, tools: Terminal };
+const topicIcons = { web: Globe, programming: Code2, "data-ai": Database, tools: Terminal, "network-security": ShieldCheck, "cloud-devops": Cloud };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -59,9 +60,10 @@ export default async function CoursesPage({ params, searchParams }: Props) {
           <p className="eyebrow">{learningTitle[locale]}</p>
           <h1 id="course-title">{t.headline}</h1>
           <p>{overview?.locale===locale&&overview.summary||t.intro}</p>
-          <a href="#course-catalog" className="button button-primary">{t.browse}<ArrowDown aria-hidden="true" size={17} /></a>
+          <div className="course-hero-actions"><a href="#learning-paths" className="button button-primary">{t.paths}<ArrowDown aria-hidden="true" size={17}/></a><a href="#course-catalog" className="button button-secondary">{t.browse}</a></div>
+          <p className="course-hero-stat">{courses.length} {locale==="en"?"learning resources":locale==="fr"?"ressources":"Lernressourcen"} · {courseTopics.length} {t.paths.toLocaleLowerCase(locale)}</p>
         </div>
-        <small className="course-credit">{t.photo} <a href={learningArt.workbench.source}>{learningArt.workbench.author}</a></small>
+ 
       </div>
     </section>
 
@@ -84,8 +86,10 @@ export default async function CoursesPage({ params, searchParams }: Props) {
         </div>
       </section>
 
+      <LearningPathExplorer key={topic||"web"} locale={locale} initialTopic={topic||"web"}/>
       <section id="course-catalog" aria-labelledby="course-catalog-title">
         <h2 id="course-catalog-title">{t.catalog}</h2>
+        <p className="course-disclaimer">{{en:"These are third-party learning materials selected by P-TENQ, not accredited P-TENQ courses. The listed learning content is free to access; some providers require an account and may charge for optional exams, certificates or cloud usage. Check their terms before signing up.",fr:"Ces ressources sont proposées par des tiers et sélectionnées par P-TENQ, sans accréditation P-TENQ. Le contenu pédagogique est gratuit ; certains fournisseurs exigent un compte ou facturent les examens, certificats et services cloud facultatifs.",de:"Diese Lernmaterialien stammen von Drittanbietern und wurden von P-TENQ ausgewählt; sie sind keine akkreditierten P-TENQ-Kurse. Die Lerninhalte sind kostenlos; optionale Prüfungen, Zertifikate und Cloud-Dienste können kostenpflichtig sein oder ein Konto erfordern."}[locale]}</p>
         <form key={topic + ":" + query} className="course-filters" method="get" action={path + "#course-catalog"}>
           <label>{t.search}<input type="search" name="q" maxLength={100} defaultValue={query} placeholder={t.placeholder} /></label>
           <label>{t.topic}<select name="topic" defaultValue={topic}>
@@ -112,13 +116,13 @@ export default async function CoursesPage({ params, searchParams }: Props) {
           </li>)}
         </ul> : <p className="empty">{t.empty}</p>}
       </section>
-      {flags.playground && <aside className="course-practice">
+      <aside className="course-practice">
         <FlaskConical aria-hidden="true" size={27} />
         <h2>{t.practice}</h2>
-        <Link href={localized(locale, "/playground")} className="button button-secondary" prefetch={false}>
+        <Link href={localized(locale, flags.playground?"/playground":"/labs")} className="button button-secondary" prefetch={false}>
           {t.experiment}<ArrowUpRight aria-hidden="true" size={16} />
         </Link>
-      </aside>}
+      </aside>
     </div>
   </div>;
 }

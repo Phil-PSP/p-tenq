@@ -3,6 +3,7 @@ import Markdown from "react-markdown";
 import { notFound } from "next/navigation";
 import { approvedFounder } from "@/lib/business/founder-profile";
 import { FounderPage } from "./founder-page";
+import { CompanySectionNav, EngineeringPhilosophy, companyExperience } from "./company-experience";
 import { businessCopy, type BusinessKey } from "@/i18n/business";
 import { localized, type Locale } from "@/i18n/paths";
 import { catalogEntries } from "@/lib/business/public";
@@ -20,7 +21,7 @@ import { Gallery } from "./gallery";
 import { enterprisePreview } from "@/lib/business/editorial-preview";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
 import { entryVisual, VisualFigure } from "./visual-media";
-import { productLandscape, topicVisual, visuals, type VisualAsset } from "@/lib/content/visual-assets";
+import { productLandscape, stockPhoto, topicVisual, visuals, type VisualAsset } from "@/lib/content/visual-assets";
 import type { ReactNode } from "react";
 
 const draftNotice={
@@ -126,6 +127,7 @@ async function CompanyOverview({locale}:{locale:Locale}){
     actions={<div className="business-actions"><BusinessLink locale={locale} to="services" primary>{t.servicesLink}</BusinessLink><BusinessLink locale={locale} to="solutions">{t.solutionsLink}</BusinessLink></div>}>
     <StructuredData data={{"@context":"https://schema.org","@type":"Organization",name:"P-Tenq",url:siteUrl,description:c.companyIntro}}/>
     {company?.body&&<article lang={company.locale} className="prose company-editorial"><Markdown disallowedElements={["img"]}>{company.body}</Markdown></article>}
+    <CompanySectionNav locale={locale}/>
     <CompanyStory locale={locale}/>
     <section id="company-purpose" className="company-section company-purpose-section" aria-label={{en:"Mission and vision",fr:"Mission et vision",de:"Mission und Vision"}[locale]}>
       <MotionReveal><article className="company-purpose-card"><h2>{{en:"Our mission",fr:"Notre mission",de:"Unsere Mission"}[locale]}</h2><p>{c.mission}</p></article></MotionReveal>
@@ -153,7 +155,6 @@ async function CompanyOverview({locale}:{locale:Locale}){
 
 export async function CompanyPage({locale,section,portfolio}:{locale:Locale;section:"company"|"founder"|"philosophy";portfolio?:ReactNode}) {
   if(section==="company") return <CompanyOverview locale={locale}/>;
-  const c=businessCopy(locale);
   const collection=await entries(section==="founder"?"about":"philosophy",locale).catch(()=>[]);
   const published=collection.filter(item=>item.verified&&item.status==="published");
   const profile=published[0];
@@ -186,11 +187,12 @@ export async function CompanyPage({locale,section,portfolio}:{locale:Locale;sect
     {item.summary&&<p>{item.summary}</p>}
     <Markdown disallowedElements={["img"]}>{item.body}</Markdown>
   </article>;};
-  return <BusinessPageHead locale={locale} section={section} description={businessDescription(locale,section)}>
+  return <BusinessPageHead locale={locale} section={section} title={companyExperience[locale].philosophy}
+    description={companyExperience[locale].philosophyIntro} art={stockPhoto("service-design")}
+    actions={<div className="business-actions"><a className="business-button business-primary" href="#engineering-principles">{companyExperience[locale].principleHeading}</a></div>}>
     {published.map(item=><div key={item.id}>{renderProfile(item)}</div>)}
     {published.length===0&&localProfile&&renderProfile(localProfile)}
-    <><ul className="business-values">{c.values.map(value=><li key={value}>{value}</li>)}</ul>
-      <section className="section-block"><h2>{c.processHeading}</h2><BusinessProcess locale={locale}/></section></>
+    <EngineeringPhilosophy locale={locale}/>
   </BusinessPageHead>;
 }
 

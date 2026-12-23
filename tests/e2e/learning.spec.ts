@@ -7,7 +7,7 @@ test("course paths and search share a filtered catalog without requiring JavaScr
     const page = await context.newPage();
     await page.goto("/courses");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Build skills");
-    await expect(page.getByRole("status")).toHaveText("10 courses");
+    await expect(page.getByRole("status")).toHaveText("16 courses");
     await page.getByRole("link", { name: /Data and AI.*SQL/ }).click();
     await expect(page).toHaveURL(/topic=data-ai#course-catalog$/);
     await expect(page.getByRole("status")).toHaveText("3 courses");
@@ -19,7 +19,7 @@ test("course paths and search share a filtered catalog without requiring JavaScr
     await page.getByRole("button", { name: "Apply filters" }).click();
     await expect(page.getByText("No courses match these filters.")).toBeVisible();
     await page.getByRole("link", { name: "Clear filters" }).click();
-    await expect(page.getByRole("status")).toHaveText("10 courses");
+    await expect(page.getByRole("status")).toHaveText("16 courses");
   } finally {
     await context.close();
   }
@@ -48,4 +48,20 @@ test("course catalog fits and passes automated accessibility checks", async ({ p
   expect(results.violations.map(issue => [issue.id, issue.nodes.map(node => node.target)])).toEqual([]);
   await page.goto("/fr/courses");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Développez vos compétences");
+});
+
+test("learning paths track progress locally and include new networking and cloud resources", async ({page})=>{
+  await page.goto("/courses");
+  const planner=page.getByRole("region",{name:"Your learning plan"});
+  await planner.getByLabel("Choose a learning path").selectOption("network-security");
+  await expect(planner.getByRole("heading",{name:"Fundamentals of Computer Networking"})).toBeVisible();
+  await planner.getByRole("checkbox",{name:"Mark complete: Fundamentals of Computer Networking"}).check();
+  await expect(planner.getByText("1 / 3")).toBeVisible();
+  await page.reload();
+  await planner.getByLabel("Choose a learning path").selectOption("network-security");
+  await expect(planner.getByRole("checkbox",{name:"Mark complete: Fundamentals of Computer Networking"})).toBeChecked();
+  await planner.getByRole("button",{name:"Reset this path"}).click();
+  await expect(planner.getByText("0 / 3")).toBeVisible();
+  await planner.getByLabel("Choose a learning path").selectOption("cloud-devops");
+  await expect(planner.getByRole("heading",{name:"Learn Kubernetes Basics"})).toBeVisible();
 });
