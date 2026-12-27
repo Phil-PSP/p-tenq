@@ -7,6 +7,7 @@ import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { messages } from "@/i18n/messages";
+import { initialAppearanceScript } from "@/lib/adaptive-appearance";
 import { Providers } from "@/components/providers";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
@@ -33,6 +34,8 @@ import "../solutions.css";
 import "../visual-experience.css";
 import "../experience-lab.css";
 import "../company-experience.css";
+import "../adaptive.css";
+import "../profile-experience.css";
 
 export const revalidate=120;
 const baseMetadata:Metadata={
@@ -67,11 +70,12 @@ export default async function LocaleLayout({children,params}:{children:ReactNode
   const showAssistant=assistantEnabled||localDrafts;
   const ambient=flags.ambient_audio&&/^\/editorial\/[a-z0-9-]+\.(mp3|ogg|m4a)$/i.test(process.env.P_TENQ_AMBIENT_AUDIO_PATH??"")?process.env.P_TENQ_AMBIENT_AUDIO_PATH:undefined;
   return <html lang={locale} data-seasonal={flags.seasonal_effects} data-scroll-behavior="smooth" suppressHydrationWarning><body>
+    <Script id="initial-appearance" strategy="beforeInteractive">{initialAppearanceScript}</Script>
     <Script id="initial-motion" strategy="beforeInteractive">{initialMotionScript(appearance.motion)}</Script>
-    <Providers motion={appearance.motion}>
+    <Providers motion={appearance.motion} adaptive>
     <a className="skip" href="#main-content">{t.skip}</a>
     <Navigation locale={locale} custom={nav} immersive={experienceLinks(flags)} hidden={hidden} draftArtwork={localDrafts} approvedArtwork={brand.mark}
-      solutions={solutions}/>
+      solutions={solutions} assistantAvailable={showAssistant}/>
     {localDrafts&&<div className="preview-note">{t.preview}</div>}
     <main id="main-content" tabIndex={-1}>{children}</main>
     <Footer locale={locale} hidden={hidden} draftArtwork={localDrafts} approvedArtwork={brand.mark}/>

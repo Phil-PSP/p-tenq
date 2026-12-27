@@ -41,8 +41,8 @@ const copy = {
 const slideInterval=8000;
 const imageSizes="(max-width: 760px) 100vw, 52vw";
 
-export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro,children}:{
-  locale:Locale;approvedHero?:VisualAsset;eyebrow:string;headline:string;intro:string;children:ReactNode;
+export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro,children,launchpad}:{
+  locale:Locale;approvedHero?:VisualAsset;eyebrow:string;headline:string;intro:string;children:ReactNode;launchpad?:ReactNode;
 }){
   const [index,setIndex]=useState(0);
   const [playing,setPlaying]=useState(true);
@@ -50,6 +50,7 @@ export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro
   const [focused,setFocused]=useState(false);
   const {level}=useMotionPreference();
   const grid=useRef<HTMLDivElement>(null);
+  const touchStart=useRef<{x:number;y:number}|null>(null);
   const warmedImages=useRef<HTMLImageElement[]>([]);
   const t=copy[locale];
   const photos:VisualAsset[]=[approvedHero??homePhotos[0],...homePhotos.slice(1)];
@@ -104,7 +105,7 @@ export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro
       </div></div>
       {children}
     </div>
-    <figure className="business-hero-art business-hero-photos" aria-label={t.gallery}>
+    <figure className="business-hero-art business-hero-photos" aria-label={t.gallery} onTouchStart={event=>{const touch=event.touches[0];touchStart.current={x:touch.clientX,y:touch.clientY};}} onTouchCancel={()=>{touchStart.current=null;}} onTouchEnd={event=>{const start=touchStart.current;touchStart.current=null;if(!start)return;const touch=event.changedTouches[0];if(!touch)return;const dx=touch.clientX-start.x,dy=touch.clientY-start.y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);}}>
       <VisualImage key={asset.src} asset={asset} locale={locale} shape="square" priority={index===0} sizes={imageSizes}/>
       <figcaption className="hero-photo-caption">
         <div className="hero-photo-controls">
@@ -122,5 +123,6 @@ export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro
         {asset.caption&&<p className="visual-credit">{asset.caption[locale]}</p>}
       </figcaption>
     </figure>
+    {launchpad}
   </div>;
 }

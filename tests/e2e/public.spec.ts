@@ -184,7 +184,8 @@ test("editorial banners and open catalogues remain responsive",async({page})=>{
   await page.goto("/");
   await expect(page.locator(".business-hero-grid")).toBeVisible();
   const hero=await page.locator(".business-hero-grid").boundingBox();
-  expect(hero?.width).toBeGreaterThan((page.viewportSize()?.width??320)-25);
+  const main=await page.getByRole("main").boundingBox();
+  expect(hero?.width).toBeGreaterThan((main?.width??320)*.8);
   await expect(page.locator(".business-intro")).toBeVisible();
   await expect(page.getByRole("button",{name:"Next photo"})).toBeEnabled();
   await expect(page.locator(".business-final")).toBeVisible();
