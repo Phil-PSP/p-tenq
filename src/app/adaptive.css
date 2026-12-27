@@ -1,0 +1,103 @@
+/* Public experience only; no rules are applied to the Command Centre. */
+html:has(.business-header){
+ --pt-radius:9px;--pt-nav-height:72px;--pt-density:1;--pt-font:"Geist Variable",Arial,sans-serif;
+ --pt-heading:"Space Grotesk Variable",Arial,sans-serif;
+ --pt-solid:#e7e8ea;--pt-solid-ink:#17191c;
+}
+html:not(.light):has(.business-header){
+ --base:#101113;--panel:#181a1d;--raised:#212327;--text:#f4f4f5;--muted:#b5b7bc;--quiet:#9b9da5;
+ --line:#393b40;--blue:#a8bdd6;--action:#506b8b;--light-text:#fff;--bg-grid:#ffffff09;--hero-blue:#a8bdd6;
+ --visual-obsidian:#101113;--visual-navy:#1a1c1f;
+ --editorial-navy:#17191c;--editorial-white:#f7f7f7;--editorial-copy:#d2d4d8;--editorial-accent:#b8c9dc;
+ --pt-band:#24262a;--pt-band-deep:#191b1e;--pt-band-rule:#53565b;
+}
+html.light:has(.business-header){
+ --base:#f7f7f8;--panel:#fff;--raised:#eeeff1;--text:#17191d;--muted:#4b5159;--quiet:#626971;
+ --line:#d3d5da;--blue:#355d8a;--action:#325b85;
+ --pt-solid:#24282e;--pt-solid-ink:#fff;
+}
+html:not(.light):has(.business-header) :is(.button-primary,.business-primary){background:var(--pt-solid);color:var(--pt-solid-ink);border-color:transparent}
+html:not(.light):has(.business-header) :is(.button-primary,.business-primary):hover{background:#c9cdd2;color:#141518}
+html:not(.light):has(.business-header) .brand-mark{background:#181a1d;border-color:#45474c}
+html:not(.light):has(.business-header) .business .business-hero{--hero-edge:#55585d;--hero-copy:#d2d4d8;--hero-blue:#b8c9dc;background:var(--editorial-navy)}
+html:not(.light):has(.business-header) .business .business-hero-bottom{background:var(--pt-band-deep);border-color:var(--pt-band-rule)}
+html:not(.light):has(.business-header) .business .hero-photo-caption{background:var(--pt-band);border-color:var(--pt-band-rule)}
+html:not(.light):has(.business-header) .business .hero-photo-buttons button{background:var(--raised);border-color:var(--pt-band-rule)}
+html:not(.light):has(.business-header) .business-intro,
+html:not(.light):has(.business-header) .business #business-company,
+html:not(.light):has(.business-header) .business .marketing-company-teaser .visual-caption,
+html:not(.light):has(.business-header) .business[data-business-page=company] .business-page-head,
+html:not(.light):has(.business-header) .business[data-business-page=company] .business-page-art .visual-caption,
+html:not(.light):has(.business-header) :is(.company-purpose-section,.founder-leadership-intro,.company-learning-band,.company-standard-banner,.company-lab-output,.experience-demo-summary,.experience-film),
+html:not(.light):has(.business-header) .business .company-section.company-final,
+html:not(.light):has(.business-header) .services-wrapper :is(.services-hero,.services-consultation,.services-hero-photo .visual-caption){
+ background:var(--pt-band);color:var(--text);
+}
+html:not(.light):has(.business-header) :is(.company-purpose-section>div+div,.company-standard-banner dl>div,.company-lab-output dl,.services-wrapper .services-hero-bottom){border-color:var(--pt-band-rule)}
+html:not(.light):has(.business-header) :is(.company-standard-banner p,.company-standard-banner dd,.company-lab-output p,.company-lab-output dl,.company-purpose-section p,.business .business-intro p,.founder-leadership-intro p){color:#d2d4d8}
+html:not(.light):has(.business-header) :is(.business .marketing-learning,.services-wrapper .services-featured){background:var(--raised);color:var(--text)}
+html:not(.light):has(.business-header) :is(.services-wrapper .services-featured-list li,.business .marketing-learning p){color:var(--muted);border-color:var(--line)}
+html:not(.light):has(.business-header) :is(.business .business-hero,.business .marketing-company-teaser,.business .company-section.company-final,.business .business-final,.services-wrapper .services-hero,.services-wrapper .services-cta,.solutions-page .sol-hero-copy,.solutions-page .sol-final-cta,.solutions-page .sol-detail-cta,[data-business-page=labs] .business-page-head-visual) :is(.business-secondary,.sol-secondary-btn){background:#292c30;color:#f4f4f5;border-color:#777b81}
+html:not(.light):has(.business-header) .business-final{background:linear-gradient(125deg,#25272b,#141517)}
+html:not(.light):has(.business-header) .services-wrapper .services-cta{background:linear-gradient(90deg,#161719f5,#161719d9),url("/images/editorial/photography/home-workflow.webp") center/cover}
+html:not(.light):has(.business-header) .solutions-page{--sol-panel:#181a1d;--sol-raised:#24262a;--sol-line:#42444a;--sol-grid:#42444a99;--sol-accent:#9bcebc;--sol-violet:#c6b6e2}
+html:not(.light):has(.business-header) .solutions-page .sol-hero{background:linear-gradient(90deg,#161719f7,#161719eb 49%,#161719a8),url("/images/editorial/photography/home-workflow.webp") center/cover}
+html:not(.light):has(.business-header) .solutions-page .sol-detail-hero{background:linear-gradient(145deg,#24262a,#101113)}
+html:not(.light):has(.business-header) .solutions-page .sol-command{background:linear-gradient(160deg,#24262a,#151719);border-color:#56595f}
+html:not(.light):has(.business-header) .solutions-page .sol-hero h1 span{background:none;color:#dbe3e7}
+html:not(.light):has(.business-header) .solutions-page :is(.sol-final-cta,.sol-detail-cta){background:linear-gradient(100deg,#181a1df5,#181a1de8),url("/images/editorial/photography/service-consulting.webp") center/cover}
+html:not(.light):has(.business-header) .business :is(.business-page-head-visual):after{pointer-events:none}
+html:not(.light):has(.business-header) :is([data-business-page=philosophy],[data-business-page=labs]) .business-page-head-visual::after{background:linear-gradient(90deg,#141517f5 0%,#141517e3 28%,#14151778 68%,#1415171c 100%),linear-gradient(0deg,#14151780,transparent 55%)}
+html:not(.light):has(.business-header) .lab-bar-track{background:#373a3f}
+html:not(.light):has(.business-header) .lab-bar-fill{background:#a9b9ca}
+html:not(.light):has(.business-header) .experience-demo-switch>button[aria-pressed=true]{background:#33383e;border-bottom-color:#b7c4d2;color:#fff}
+html:not(.light):has(.business-header) .sol-fleet-map{background:linear-gradient(135deg,#292d30,#1a1d20)}
+/* Profile tokens vary within the P-TENQ brand. No proprietary OS artwork or chrome. */
+html[data-ptenq-ui=fluent]{--pt-radius:6px;--pt-font:"Segoe UI","Geist Variable",Arial,sans-serif;--pt-heading:"Segoe UI","Space Grotesk Variable",sans-serif}
+html[data-ptenq-ui=glass]{--pt-radius:18px;--pt-nav-height:78px;--pt-font:-apple-system,BlinkMacSystemFont,"Geist Variable",Arial,sans-serif;--pt-heading:-apple-system,BlinkMacSystemFont,"Space Grotesk Variable",sans-serif}
+html[data-ptenq-ui=fluid]{--pt-radius:20px;--pt-nav-height:72px;--pt-font:-apple-system,BlinkMacSystemFont,"Geist Variable",Arial,sans-serif;--pt-heading:-apple-system,BlinkMacSystemFont,"Space Grotesk Variable",sans-serif}
+html[data-ptenq-ui=material]{--pt-radius:22px;--pt-nav-height:72px;--pt-font:Roboto,"Geist Variable",Arial,sans-serif;--pt-heading:Roboto,"Space Grotesk Variable",Arial,sans-serif}
+html[data-ptenq-ui=engineering]{--pt-radius:4px;--pt-heading:"Space Grotesk Variable",Arial,sans-serif}
+html[data-ptenq-ui] body:has(.business-header){font-family:var(--pt-font)}
+html[data-ptenq-ui] body:has(.business-header) :is(h1,h2,h3){font-family:var(--pt-heading)}
+html[data-ptenq-ui] :is(.business-header .button,.business-header .icon-button,.business-header .dropdown,.business-header .menu-toggle,.business-header .search-dialog,.business-header select,.business-header input:not([type=checkbox]),.business-primary,.business-secondary,.services-actions .button,.sol-primary-btn,.sol-secondary-btn){border-radius:var(--pt-radius)}
+html[data-ptenq-ui] .business-header .nav-row{min-height:var(--pt-nav-height)}
+html[data-ptenq-ui=glass] .business-header{backdrop-filter:blur(22px) saturate(1.1)}
+html[data-ptenq-ui=fluent] .business-header{background:color-mix(in srgb,var(--panel) 95%,transparent);box-shadow:0 2px 12px #0001}
+html[data-ptenq-ui=engineering] .business-header .desktop-nav{font-family:"JetBrains Mono Variable",monospace;font-size:clamp(11px,1vw,13px)}
+html[data-ptenq-ui=engineering] .business-header .nav-active::after{height:3px;border-radius:0}
+html[data-ptenq-ui=material] .business-header .nav-active::after{height:3px}
+html[data-ptenq-ui=glass] .business-header .nav-active::after{height:3px;left:25%;right:25%}
+html[data-ptenq-glass=off] .business-header{background:var(--panel);backdrop-filter:none}
+html[data-ptenq-density=compact] .business-header .nav-row{min-height:64px}
+html[data-ptenq-density=compact] .business{--business-space:clamp(2.25rem,4.5vw,4.5rem)}
+html[data-ptenq-density=compact] .services-wrapper{--services-space:clamp(2rem,4vw,4rem)}
+html[data-ptenq-density=spacious] .business-header .nav-row{min-height:84px}
+html[data-ptenq-density=spacious] .business{--business-space:clamp(4rem,8vw,8rem)}
+html[data-ptenq-density=spacious] .services-wrapper{--services-space:clamp(4rem,8vw,8rem)}
+.appearance-dropdown{width:min(300px,calc(100vw - 40px));max-height:min(70dvh,620px);overflow:auto}
+.adaptive-controls{display:grid;gap:8px;padding:12px 7px 6px;border-top:1px solid var(--line);margin-top:8px;color:var(--text)}
+.adaptive-controls>label{font-size:.83rem;font-weight:650}
+.adaptive-controls select{max-width:100%;min-width:0;font-size:.85rem}
+.adaptive-controls .adaptive-checkbox{display:flex;align-items:center;gap:.6rem;min-height:44px}
+.adaptive-checkbox input{width:19px;height:19px;accent-color:var(--action)}
+.adaptive-controls p{font-size:.76rem;color:var(--muted);line-height:1.45}
+.adaptive-controls>button{border:1px solid var(--line);min-height:42px;text-align:center}
+.business-header .search-dialog{width:min(620px,94vw);max-height:82dvh;overflow:auto}
+.business-header .command-results{padding-top:.5rem}
+.business-header .command-results :is(a,button){min-height:44px;border-radius:var(--pt-radius)}
+.adaptive-mobile-bar{display:none}
+@media(max-width:900px){
+ html[data-ptenq-ui] .business-header .nav-row{min-height:64px}
+ html[data-ptenq-ui] .business-header .appearance-dropdown{width:100%;max-height:none}
+ html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material]) .adaptive-mobile-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:var(--pt-radius);box-shadow:0 8px 28px #0003;z-index:19}
+ html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material])[data-ptenq-glass=on] .adaptive-mobile-bar{background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(16px)}
+ .adaptive-mobile-bar a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:3px;color:var(--muted);font-size:clamp(10px,2.6vw,12px);line-height:1.2;text-align:center;border-radius:calc(var(--pt-radius) - 4px);overflow-wrap:anywhere}
+ .adaptive-mobile-bar a[aria-current=page]{color:var(--text);background:var(--raised);font-weight:700}
+ html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material]) body:has(.business-header){padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material]) .contact-launchers{bottom:calc(84px + env(safe-area-inset-bottom))}
+ html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material]) .chat-dialog{margin-bottom:calc(145px + env(safe-area-inset-bottom))}
+ html:not(.light):has(.business-header) :is([data-business-page=philosophy],[data-business-page=labs]) .business-page-head-visual::after{background:linear-gradient(0deg,#141517fa,#141517d9 48%,#14151755)}
+}
+@media(prefers-reduced-motion:reduce){.adaptive-mobile-bar,.adaptive-controls{scroll-behavior:auto}}
+@media print{.adaptive-mobile-bar{display:none!important}}

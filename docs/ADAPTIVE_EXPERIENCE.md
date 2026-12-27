@@ -1,0 +1,8 @@
+# P-TENQ 5.0 — design foundation
+This release introduces a neutral graphite public dark theme, including the previously fixed-blue Company, home, services, Solutions, and Labs surfaces. Light mode remains readable and brand-consistent. Photography is unchanged. Status and data-visualization colors are retained for meaning.
+
+The public appearance provider selects structured (Windows), editorial (macOS), fluid (iOS/iPadOS), expressive (Android), engineering (Linux), or classic fallback from browser-provided platform hints. Automatic is best-effort and not a device identity guarantee. Manual overrides, density, transparency, the existing theme and motion settings persist on the visitor's device. No OS or appearance information is sent to a server or analytics endpoint by this feature. Fluid and expressive mobile profiles add a bottom navigation rail with safe-area spacing. The admin and client portal layouts do not receive this provider.
+
+The existing global search and keyboard-operated palette are extended with localized, currently available business navigation and interface-style commands. The API continues to serve only content eligible under its existing publication rules. No database migrations, credential changes, external models or paid resources are included.
+
+Release gate: lint, types, unit and integration, production and draft-preview browser suites, audit, credential scan and Netlify preview. The next phase is business conversion: review the existing quote, proposal and CRM workflows before adding new features. Do not present estimated commercial prices, unverified project claims, subscriptions or client portal access without the applicable owner approvals and end-to-end provider/tenant checks.

@@ -2,13 +2,14 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowRight, ArrowUpRight, Building2, BrainCircuit, ChevronDown, Globe2, Moon, Search, ShieldCheck, ShoppingCart, Truck, Users, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, BrainCircuit, ChevronDown, Globe2, Home, Layers, BriefcaseBusiness, PanelTop, Moon, Search, ShieldCheck, ShoppingCart, Truck, Users, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { messages } from "@/i18n/messages";
 import { learningTitle } from "@/i18n/learning";
 import { localized, locales, type Locale } from "@/i18n/paths";
 import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
+import {AdaptiveControls} from "@/components/adaptive-appearance";
 import {MotionControl} from "@/components/immersive/motion";
 import {ScrollProgress} from "@/components/immersive/scroll-progress";
 import {BrandLockup} from "@/components/brand-lockup";
@@ -23,7 +24,7 @@ type SolutionCategoryLink = {title:string;id:string;icon:string;items:CustomLink
 const solutionIcons:Record<string,typeof Building2>={Building2,BrainCircuit,ShoppingCart,Users,Truck,ShieldCheck};
 const solutionsMenuCopy={en:{heading:"Explore Business Solutions",description:"Technology engineered around the challenges modern organizations face.",all:"View All Solutions",footer:"Not sure where to start?",finder:"Find My Solution"},fr:{heading:"Découvrir les solutions métier",description:"Des technologies conçues pour les défis des organisations modernes.",all:"Voir toutes les solutions",footer:"Vous ne savez pas par où commencer ?",finder:"Trouver ma solution"},de:{heading:"Businesslösungen entdecken",description:"Technologie für die Herausforderungen moderner Organisationen.",all:"Alle Lösungen ansehen",footer:"Sie wissen nicht, wo Sie anfangen sollen?",finder:"Lösung finden"}} as const;
 
-export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArtwork=false,approvedArtwork}:{locale:Locale;custom:CustomLink[];immersive:CustomLink[];solutions:SolutionCategoryLink[];hidden?:BusinessKey[];draftArtwork?:boolean;approvedArtwork?:string}) {
+export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArtwork=false,approvedArtwork,assistantAvailable=false}:{locale:Locale;custom:CustomLink[];immersive:CustomLink[];solutions:SolutionCategoryLink[];hidden?:BusinessKey[];draftArtwork?:boolean;approvedArtwork?:string;assistantAvailable?:boolean}) {
   const t=messages[locale];
   const c=businessCopy(locale);
   const pathname=usePathname();
@@ -37,9 +38,10 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
   const searchTrigger=useRef<HTMLButtonElement>(null);
   const toggle=useRef<HTMLButtonElement>(null);
   const {setTheme}=useTheme();
+  const publicPages=[{title:c.home,href:"/"},...Object.entries(businessPaths).filter(([key])=>!hidden.includes(key as BusinessKey)&&key!=="estimator").map(([key,href])=>({title:c.labels[key as BusinessKey],href})),{title:learningTitle[locale],href:"/courses"},...solutions.flatMap(category=>category.items),...custom,...immersive];
   const active = (path:string) => path==="/" ? current==="/" : current===path || current.startsWith(path+"/");
   const dismiss = () => {dialog.current?.close();setDrawer(false);};
-  const openSearch=()=>{searchDialog.current?.showModal();setPalette(true);};
+  const openSearch=()=>{searchDialog.current?.showModal();setPalette(true);searchDialog.current?.querySelector<HTMLInputElement>("input")?.focus();};
   useEffect(()=>{
     function keyboard(event:KeyboardEvent){
       if(event.key==="Escape"){
@@ -118,13 +120,13 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
         <summary className={summaryClass} aria-label={t.theme}>
           <Moon aria-hidden="true" size={17}/>{inDrawer&&<>{t.theme}<ChevronDown aria-hidden="true" size={14}/></>}
         </summary>
-        <div className="dropdown">{[["dark",t.dark],["light",t.light],["system",t.system]].map(([value,label])=>
+        <div className="dropdown appearance-dropdown">{[["dark",t.dark],["light",t.light],["system",t.system]].map(([value,label])=>
           <button key={value} type="button" onClick={event=>{
             setTheme(value);
             const preference=event.currentTarget.closest("details");
             preference?.removeAttribute("open");
             if(inDrawer)preference?.querySelector("summary")?.focus();
-          }}>{label}</button>)}<MotionControl locale={locale}/></div>
+          }}>{label}</button>)}<MotionControl locale={locale}/><AdaptiveControls locale={locale}/></div>
       </details>
       <details className="nav-dropdown utility-menu">
         <summary className={summaryClass} aria-label={t.language}>
@@ -182,8 +184,14 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
           onKeyDown={event=>{if(event.key==="ArrowDown"){event.preventDefault();searchDialog.current?.querySelector<HTMLElement>(".command-results a,.command-results button")?.focus();}}}/>
         <button className="button button-primary" type="submit">{t.search}</button>
       </form>
-      {palette&&<CommandResults locale={locale} query={query} links={immersive} ready={palette} close={()=>searchDialog.current?.close()}/>}
+      {palette&&<CommandResults locale={locale} query={query} links={publicPages} assistantAvailable={assistantAvailable} ready={palette} close={()=>searchDialog.current?.close()}/>}
     </dialog>
+    <nav className="adaptive-mobile-bar" aria-label={t.explore}>
+      <Link href={localized(locale,"/")} aria-current={current==="/"?"page":undefined}><Home size={19}/><span>{c.home}</span></Link>
+      <Link href={localized(locale,"/services")} aria-current={active("/services")?"page":undefined}><Layers size={19}/><span>{c.labels.services}</span></Link>
+      <Link href={localized(locale,"/solutions")} aria-current={active("/solutions")?"page":undefined}><BriefcaseBusiness size={19}/><span>{c.labels.solutions}</span></Link>
+      <Link href={localized(locale,"/company")} aria-current={active("/company")?"page":undefined}><PanelTop size={19}/><span>{c.labels.company}</span></Link>
+    </nav>
     <ScrollProgress/>
   </header>;
 }
