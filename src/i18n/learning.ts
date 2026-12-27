@@ -31,7 +31,7 @@ type LearningCopy = {
 export const learning: Record<Locale, LearningCopy> = {
   en: {
     headline: "Build skills one course at a time.",
-    intro: "Free learning materials from universities and developer communities. Pick a path through web development, programming, data, AI or developer tools.",
+    intro: "Start with the fundamentals, follow a practical learning pathway and build your own projects. Explore web development, programming, data and AI, developer tools, networking, security and cloud engineering.",
     browse: "Browse courses",
     paths: "Learning paths",
     catalog: "Course catalog",
@@ -52,11 +52,13 @@ export const learning: Record<Locale, LearningCopy> = {
       programming: ["Programming", "Python → problem solving → programs and tests"],
       "data-ai": ["Data and AI", "SQL → data analysis → AI fundamentals"],
       tools: ["Developer tools", "GitHub → containers → Docker Compose"],
+      "network-security": ["Networking and cybersecurity", "Networks → digital safety → access control"],
+      "cloud-devops": ["Cloud and DevOps", "Cloud concepts → containers → orchestration"],
     },
   },
   fr: {
     headline: "Développez vos compétences, un cours à la fois.",
-    intro: "Des ressources gratuites proposées par des universités et des communautés de développeurs. Explorez le web, la programmation, les données, l’IA et les outils de développement.",
+    intro: "Commencez par les bases, suivez un parcours pratique et réalisez vos projets. Explorez le web, la programmation, les données, l’IA, les réseaux, la sécurité et le cloud.",
     browse: "Parcourir les cours",
     paths: "Parcours d’apprentissage",
     catalog: "Catalogue de cours",
@@ -77,11 +79,13 @@ export const learning: Record<Locale, LearningCopy> = {
       programming: ["Programmation", "Python → résolution de problèmes → programmes et tests"],
       "data-ai": ["Données et IA", "SQL → analyse de données → bases de l’IA"],
       tools: ["Outils de développement", "GitHub → conteneurs → Docker Compose"],
+      "network-security": ["Réseaux et cybersécurité", "Réseaux → sécurité numérique → contrôle d’accès"],
+      "cloud-devops": ["Cloud et DevOps", "Cloud → conteneurs → orchestration"],
     },
   },
   de: {
     headline: "Erweitere deine Fähigkeiten, Kurs für Kurs.",
-    intro: "Kostenlose Lernmaterialien von Universitäten und Entwickler-Communitys. Entdecke Webentwicklung, Programmierung, Daten, KI und Entwicklerwerkzeuge.",
+    intro: "Beginne mit den Grundlagen, folge einem praktischen Lernpfad und entwickle eigene Projekte. Entdecke Webentwicklung, Programmierung, Daten, KI, Netzwerke, Sicherheit und Cloud.",
     browse: "Kurse ansehen",
     paths: "Lernpfade",
     catalog: "Kursübersicht",
@@ -102,6 +106,8 @@ export const learning: Record<Locale, LearningCopy> = {
       programming: ["Programmierung", "Python → Problemlösung → Programme und Tests"],
       "data-ai": ["Daten und KI", "SQL → Datenanalyse → KI-Grundlagen"],
       tools: ["Entwicklerwerkzeuge", "GitHub → Container → Docker Compose"],
+      "network-security": ["Netzwerke und Cybersicherheit", "Netzwerke → digitale Sicherheit → Zugriffssteuerung"],
+      "cloud-devops": ["Cloud und DevOps", "Cloud-Konzepte → Container → Orchestrierung"],
     },
   },
 };

@@ -32,6 +32,7 @@ import "../services.css";
 import "../solutions.css";
 import "../visual-experience.css";
 import "../experience-lab.css";
+import "../company-experience.css";
 
 export const revalidate=120;
 const baseMetadata:Metadata={

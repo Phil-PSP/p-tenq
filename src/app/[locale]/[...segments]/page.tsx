@@ -10,7 +10,8 @@ import { ProjectList } from "@/components/project-list";
 import { ContactForm } from "@/components/contact-form";
 import { Gallery } from "@/components/gallery";
 import { entryVisual, VisualFigure } from "@/components/visual-media";
-import { articlePhoto, articleFallbacks } from "@/lib/content/visual-assets";
+import { LabsExperience, companyExperience } from "@/components/company-experience";
+import { articlePhoto, articleFallbacks, stockPhoto } from "@/lib/content/visual-assets";
 import { PrintButton } from "@/components/print-button";
 import { ArticleBody,Highlight } from "@/components/article-body";
 import { ExperiencePage } from "@/components/immersive/experience-page";
@@ -404,11 +405,14 @@ export default async function Page({params,searchParams}:Props){
     const {flags}=await experienceSettings();
     const links=experienceLinks(flags).filter(item=>(item.href.startsWith("/labs/")||Object.hasOwn(routeFlags,item.href.slice(1)))&&
       !["/newsletter","/guestbook","/book-meeting"].includes(item.href));
-    return <BusinessPageHead locale={locale} section="labs" description={sectionCopy(locale,"labs")[2]}>
-      {links.length>0&&<div className="business-grid">{links.map(item=><Link key={item.href} href={localized(locale,item.href)} className="business-tile">{item.title}</Link>)}</div>}
-      <div className="business-actions"><Link className="button button-secondary" href={localized(locale,"/courses")}>{learningTitle[locale]}</Link>
-        {localDrafts&&<Link className="button button-secondary" href={localized(locale,"/labs/portfolio")}>{sectionCopy(locale,"about")[0]}</Link>}</div>
-      <SectionContent section="labs" locale={locale} query={query}/>
+    const items=await entries("labs",locale);
+    const copy=companyExperience[locale];
+    return <BusinessPageHead locale={locale} section="labs" title={copy.labs} description={copy.labsIntro} art={stockPhoto("labs-workbench")}
+      actions={<div className="business-actions"><a className="business-button business-primary" href="#engineering-workbench">{copy.workbench}</a><Link className="business-button business-secondary" href={localized(locale,"/courses")}>{learningTitle[locale]}</Link></div>}>
+      <LabsExperience locale={locale}/>
+      {links.length>0&&<ul className="company-lab-links">{links.map(item=><li key={item.href}><Link href={localized(locale,item.href)} className="text-link">{item.title}<ArrowUpRight size={16} aria-hidden="true"/></Link></li>)}</ul>}
+      {localDrafts&&<Link className="button button-secondary" href={localized(locale,"/labs/portfolio")}>{sectionCopy(locale,"about")[0]}</Link>}
+      {items.length>0&&<section className="section-block"><Fallback locale={locale} items={items}/><EntryList items={items} locale={locale}/></section>}
     </BusinessPageHead>;
   }
   if(Object.hasOwn(experienceRoutes,section)){
