@@ -271,3 +271,9 @@ html.light[data-ptenq-ui=glass] .profile-home .business-hero .business-secondary
 /* Hero text must follow the profile palette rather than the original dark hero palette. */
 html:is([data-ptenq-ui=fluent],[data-ptenq-ui=fluid]) .profile-home .business-hero .business-eyebrow{color:var(--profile-accent)}
 html.light[data-ptenq-ui=engineering] .profile-command-line button{color:#fff}
+
+@media (min-width:1180px){
+ html[data-ptenq-ui=fluent] .desktop-nav .dropdown{background:var(--panel)}
+ html[data-ptenq-ui=fluent] .desktop-nav .solutions-mega-panel :is(.solutions-mega-head,.solutions-mega-footer)>div{flex:1 1 0;min-width:0}
+ html[data-ptenq-ui=fluent] .desktop-nav .solutions-mega-panel :is(.solutions-mega-head,.solutions-mega-footer)>a{width:auto;flex:0 0 auto}
+}

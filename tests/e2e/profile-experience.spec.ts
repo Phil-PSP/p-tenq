@@ -21,6 +21,13 @@ test("five profiles have distinct compositions and functional navigation",async(
   await expect(page.locator("body")).toHaveCSS("padding-left","224px");
   const homeLink=await page.locator(".desktop-nav").getByRole("link",{name:"Home",exact:true}).boundingBox();
   expect(homeLink&&homeLink.height>=44&&homeLink.height<=70).toBe(true);
+  await page.locator(".desktop-nav summary").first().click();
+  const panel=page.locator(".desktop-nav .solutions-mega-panel");
+  await expect(panel).toBeVisible();
+  const headerWidth=await panel.locator(".solutions-mega-head>div").boundingBox();
+  expect(headerWidth&&headerWidth.width>=240).toBe(true);
+  expect(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await page.locator(".desktop-nav summary").first().click();
  }else await expect(page.getByRole("button",{name:"Menu",exact:true})).toBeVisible();
  await select("glass");
  const glassPhoto=await photo.boundingBox(),glassCopy=await copy.boundingBox();
