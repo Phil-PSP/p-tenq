@@ -17,6 +17,7 @@ import { MotionReveal } from "@/components/immersive/motion";
 import { entryVisual, ImageCredit, VisualFigure, VisualImage } from "@/components/visual-media";
 import { topicVisual, articleFallbacks } from "@/lib/content/visual-assets";
 import { BusinessHeroCarousel } from "./business-hero-photos";
+import { InterfacePicker, ExperienceLaunchpad } from "./profile-experience";
 import { CinematicBanner, ProductExperience } from "./experience-lab";
 import { ProjectEvidence } from "./project-evidence";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
@@ -102,9 +103,10 @@ export async function BusinessHome({locale}: {locale:Locale}) {
   const requestEnabled=businessIntakeEnabled||localDrafts;
   const enquiryAvailable=requestEnabled||contactEnabled||hasEnquiryChannel;
   const previewPortrait=profile?.status==="draft"||draftFounder?draftPortraitSrc():null;
-  return <div className="business">
+  return <div className="business profile-home">
+    <InterfacePicker locale={locale}/>
     <section className="business-hero">
-      <BusinessHeroCarousel locale={locale} approvedHero={hero} eyebrow={c.eyebrow} headline={heroEntry?.title||c.headline} intro={heroEntry?.summary||c.intro}>
+      <BusinessHeroCarousel locale={locale} approvedHero={hero} eyebrow={c.eyebrow} headline={heroEntry?.title||c.headline} intro={heroEntry?.summary||c.intro} launchpad={<ExperienceLaunchpad locale={locale}/>}>
         <div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.start:c.labels.services}</BusinessLink>
           {featured.length>0?<BusinessLink locale={locale} to="work">{c.explore}</BusinessLink>:<BusinessLink locale={locale} to="solutions">{t.solutionsLink}</BusinessLink>}</div>
       </BusinessHeroCarousel>

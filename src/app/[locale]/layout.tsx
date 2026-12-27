@@ -35,6 +35,7 @@ import "../visual-experience.css";
 import "../experience-lab.css";
 import "../company-experience.css";
 import "../adaptive.css";
+import "../profile-experience.css";
 
 export const revalidate=120;
 const baseMetadata:Metadata={
