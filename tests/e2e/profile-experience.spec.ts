@@ -19,6 +19,8 @@ test("five profiles have distinct compositions and functional navigation",async(
  if(!isMobile){
   await expect(page.locator(".desktop-nav")).toHaveCSS("position","fixed");
   await expect(page.locator("body")).toHaveCSS("padding-left","224px");
+  const homeLink=await page.locator(".desktop-nav").getByRole("link",{name:"Home",exact:true}).boundingBox();
+  expect(homeLink&&homeLink.height>=44&&homeLink.height<=70).toBe(true);
  }else await expect(page.getByRole("button",{name:"Menu",exact:true})).toBeVisible();
  await select("glass");
  const glassPhoto=await photo.boundingBox(),glassCopy=await copy.boundingBox();
@@ -48,7 +50,7 @@ test("five profiles have distinct compositions and functional navigation",async(
  const command=page.getByLabel("Quick navigation command");
  await command.fill("invalid");
  await page.getByRole("button",{name:"Open",exact:true}).click();
- await expect(page.getByRole("status")).toContainText("Unknown destination");
+ await expect(page.locator(".profile-command").getByRole("status")).toContainText("Unknown destination");
  await command.fill("labs");
  await page.getByRole("button",{name:"Open",exact:true}).click();
  await expect(page).toHaveURL(/\/labs$/);
