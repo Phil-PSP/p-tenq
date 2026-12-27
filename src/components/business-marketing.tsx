@@ -105,7 +105,7 @@ export function CompanyResources({locale}:{locale:Locale}){
   return <section id="company-resources" className="company-section" aria-labelledby="company-resources-heading">
     <h2 id="company-resources-heading">{t.resourcesTitle}</h2><p>{t.resourcesIntro}</p>
     <div className="company-resource-spreads">{t.resources.map(([path,title,description],index)=><Link key={path} href={localized(locale,path)} prefetch={false} className="marketing-resource company-resource-spread">
-      <VisualImage locale={locale} asset={{...stockPhoto((["service-design","labs-workbench","industry-education"] as const)[index]),alt:undefined}} sizes="(max-width: 700px) 95vw, 40vw" className="company-resource-photo"/>
+      <VisualImage locale={locale} asset={{...stockPhoto((["service-software","labs-workbench","industry-education"] as const)[index]),alt:undefined}} sizes="(max-width: 700px) 95vw, 40vw" className="company-resource-photo"/>
       <div><h3>{title}</h3><p>{description}</p><ArrowUpRight size={24} aria-hidden="true"/></div>
     </Link>)}</div>
   </section>;

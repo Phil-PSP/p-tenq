@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { QueueLab, DataQualityLab, InventoryLab } from "./company-lab-advanced";
 
 const values=[3,7,11,18,24,31,42,56,67,83,95,106];
-const experiments=["Search algorithms","API reliability","Access permissions"] as const;
+const experiments=["Search algorithms","API reliability","Access permissions","Capacity planning","Data quality","Inventory planning"] as const;
 const scenarios={
   valid:["200 OK","The request is valid and the service is available."],
   invalid:["400 Bad Request","The application refuses invalid input before processing it."],
@@ -36,6 +37,9 @@ export function CompanyLab(){
     <div className="company-lab-nav" role="group" aria-label="Choose an experiment">
       {experiments.map(name=><button type="button" key={name} aria-pressed={active===name} onClick={()=>setActive(name)}>{name}</button>)}
     </div>
+    {active==="Capacity planning"&&<QueueLab/>}
+    {active==="Data quality"&&<DataQualityLab/>}
+    {active==="Inventory planning"&&<InventoryLab/>}
     {active==="Search algorithms"&&<div className="company-lab-body">
       <div><h3>How many steps does a search need?</h3><p>Compare a sequential search with binary search on the same sorted list. Binary search narrows the remaining range instead of checking every value.</p>
         <label>Target value<select value={target} onChange={e=>{setTarget(Number(e.target.value));setComparison(null);}}>

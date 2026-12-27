@@ -6,6 +6,7 @@ import { businessCopy } from "@/i18n/business";
 import { stockPhoto } from "@/lib/content/visual-assets";
 import { VisualFigure } from "./visual-media";
 import { CompanyLab } from "./company-lab";
+import { PhilosophyDeepDive, LabsIntroduction, LabsMethod } from "./company-editorial";
 import { CompanyDelivery } from "./business-marketing";
 
 export const companyExperience={
@@ -23,7 +24,7 @@ export const companyExperience={
     proof:"What good delivery looks like", proofIntro:"Before recommending a release, agree on evidence that the solution works for its intended users.",
     evidence:["Requirements and acceptance criteria tied to the workflow","A demonstrable, tested implementation with documented limitations","A controlled release plan, monitoring and a recovery procedure","A clear handover with ownership and maintenance responsibilities"],
     labs:"P-TENQ Labs", labsIntro:"Explore how software works through hands-on engineering experiments. Test an idea, change an input and understand the result.",
-    workbench:"Open the engineering workbench", workbenchIntro:"Three interactive exercises use sample data only. They run entirely in your browser; they do not connect to production systems or measure real clients. Exercises are currently in English.",
+    workbench:"Open the engineering workbench", workbenchIntro:"Six interactive exercises use sample data only. They run entirely in your browser; they do not connect to production systems or measure real clients. Exercises are currently in English.",
     more:"More experiments and resources", learn:"Free courses", next:"Turn understanding into practical skills", nextIntro:"Explore a learning pathway, then return to the lab to test what you have learned.",
     seeLabs:"Explore P-TENQ Labs", seeCourses:"Explore free courses", demos:"Business workflow demonstrations", readPhilosophy:"Read the engineering philosophy", deliver:"Our delivery approach"
   },
@@ -41,7 +42,7 @@ export const companyExperience={
     proof:"Les preuves d’une bonne livraison",proofIntro:"Convenir des éléments qui démontrent que le système répond aux besoins réels.",
     evidence:["Exigences et critères d’acceptation","Implémentation testée et limites documentées","Plan de mise en service et de récupération","Responsabilités de maintenance et documentation"],
     labs:"P-TENQ Labs",labsIntro:"Découvrez le fonctionnement des logiciels à travers des expériences interactives et pratiques.",
-    workbench:"Atelier d’ingénierie",workbenchIntro:"Trois exercices utilisent uniquement des données fictives dans votre navigateur, sans accès aux systèmes de production. Les exercices sont actuellement en anglais.",
+    workbench:"Atelier d’ingénierie",workbenchIntro:"Six exercices utilisent uniquement des données fictives dans votre navigateur, sans accès aux systèmes de production. Les exercices sont actuellement en anglais.",
     more:"Autres expériences et ressources",learn:"Cours gratuits",next:"Mettre en pratique ses connaissances",nextIntro:"Choisissez un parcours d’apprentissage, puis testez vos connaissances dans le laboratoire.",
     seeLabs:"Explorer P-TENQ Labs",seeCourses:"Explorer les cours gratuits",demos:"Démonstrations de processus métier",readPhilosophy:"Lire la philosophie d’ingénierie",deliver:"Notre méthode de réalisation"
   },
@@ -59,7 +60,7 @@ export const companyExperience={
     proof:"Nachweise für eine gute Auslieferung",proofIntro:"Vor der Freigabe vereinbaren, welche Nachweise die Eignung des Systems belegen.",
     evidence:["Anforderungen und Abnahmekriterien","Getestete Umsetzung und dokumentierte Grenzen","Einführungs- und Wiederherstellungsplan","Wartungsverantwortung und Dokumentation"],
     labs:"P-TENQ Labs",labsIntro:"Erkunde anhand interaktiver Experimente, wie Software funktioniert. Ändere Eingaben und beobachte die Ergebnisse.",
-    workbench:"Engineering-Werkstatt",workbenchIntro:"Drei Übungen verwenden ausschließlich Beispieldaten im Browser, ohne Zugriff auf Produktivsysteme. Die Übungen sind derzeit auf Englisch.",
+    workbench:"Engineering-Werkstatt",workbenchIntro:"Sechs Übungen verwenden ausschließlich Beispieldaten im Browser, ohne Zugriff auf Produktivsysteme. Die Übungen sind derzeit auf Englisch.",
     more:"Weitere Experimente und Ressourcen",learn:"Kostenlose Kurse",next:"Wissen praktisch anwenden",nextIntro:"Wähle einen Lernpfad und erprobe dein Wissen anschließend im Labor.",
     seeLabs:"P-TENQ Labs erkunden",seeCourses:"Kostenlose Kurse erkunden",demos:"Geschäftsprozess-Demonstrationen",readPhilosophy:"Entwicklungsgrundsätze lesen",deliver:"Unser Vorgehen"
   }
@@ -86,6 +87,7 @@ export function EngineeringPhilosophy({locale}:{locale:Locale}){
       <VisualFigure asset={stockPhoto("home-workflow")} locale={locale}/>
       <div><h2>{t.proof}</h2><p>{t.proofIntro}</p><ul>{t.evidence.map(item=><li key={item}>{item}</li>)}</ul></div>
     </section>
+    <PhilosophyDeepDive locale={locale}/>
     <CompanyDelivery locale={locale}/>
     <section className="company-learning-band"><h2>{t.next}</h2><p>{t.nextIntro}</p>
       <div className="business-actions"><Link className="business-button business-primary" href={localized(locale,"/labs")}>{t.seeLabs}<ArrowUpRight size={18} aria-hidden="true"/></Link>
@@ -97,9 +99,11 @@ export function EngineeringPhilosophy({locale}:{locale:Locale}){
 export function LabsExperience({locale}:{locale:Locale}){
   const t=companyExperience[locale];
   return <>
+    <LabsIntroduction locale={locale}/>
     <section id="engineering-workbench" className="company-editorial-section">
       <div className="company-editorial-intro"><h2>{t.workbench}</h2><p>{t.workbenchIntro}</p></div><CompanyLab/>
     </section>
+    <LabsMethod locale={locale}/>
     <section className="company-evidence"><VisualFigure asset={stockPhoto("industry-education")} locale={locale}/>
       <div><h2>{t.next}</h2><p>{t.nextIntro}</p><div className="business-actions"><Link className="business-button business-primary" href={localized(locale,"/courses")}>{t.seeCourses}</Link>
         <Link className="business-button business-secondary" href={localized(locale,"/company/philosophy")}>{t.readPhilosophy}</Link></div></div>

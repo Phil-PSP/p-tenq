@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { approvedFounder } from "@/lib/business/founder-profile";
 import { FounderPage } from "./founder-page";
 import { CompanySectionNav, EngineeringPhilosophy, companyExperience } from "./company-experience";
+import { CompanyPerspective } from "./company-editorial";
 import { businessCopy, type BusinessKey } from "@/i18n/business";
 import { localized, type Locale } from "@/i18n/paths";
 import { catalogEntries } from "@/lib/business/public";
@@ -129,6 +130,7 @@ async function CompanyOverview({locale}:{locale:Locale}){
     {company?.body&&<article lang={company.locale} className="prose company-editorial"><Markdown disallowedElements={["img"]}>{company.body}</Markdown></article>}
     <CompanySectionNav locale={locale}/>
     <CompanyStory locale={locale}/>
+    <CompanyPerspective locale={locale}/>
     <section id="company-purpose" className="company-section company-purpose-section" aria-label={{en:"Mission and vision",fr:"Mission et vision",de:"Mission und Vision"}[locale]}>
       <MotionReveal><article className="company-purpose-card"><h2>{{en:"Our mission",fr:"Notre mission",de:"Unsere Mission"}[locale]}</h2><p>{c.mission}</p></article></MotionReveal>
       <MotionReveal delay={.08}><article className="company-purpose-card"><h2>{{en:"Our vision",fr:"Notre vision",de:"Unsere Vision"}[locale]}</h2><p>{c.vision}</p></article></MotionReveal>
@@ -188,7 +190,7 @@ export async function CompanyPage({locale,section,portfolio}:{locale:Locale;sect
     <Markdown disallowedElements={["img"]}>{item.body}</Markdown>
   </article>;};
   return <BusinessPageHead locale={locale} section={section} title={companyExperience[locale].philosophy}
-    description={companyExperience[locale].philosophyIntro} art={stockPhoto("service-design")}
+    description={companyExperience[locale].philosophyIntro} art={stockPhoto("service-software")}
     actions={<div className="business-actions"><a className="business-button business-primary" href="#engineering-principles">{companyExperience[locale].principleHeading}</a></div>}>
     {published.map(item=><div key={item.id}>{renderProfile(item)}</div>)}
     {published.length===0&&localProfile&&renderProfile(localProfile)}
