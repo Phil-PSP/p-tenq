@@ -156,7 +156,7 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
       </div>
     </div>
     <dialog ref={dialog} id="mobile-navigation" className="mobile-dialog" aria-labelledby="mobile-navigation-title" onClick={event=>{if(event.target===event.currentTarget)dismiss();}}
-      onClose={()=>{setDrawer(false);toggle.current?.focus();}}>
+      onClose={()=>{dialog.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(item=>item.open=false);setDrawer(false);toggle.current?.focus();}}>
       <div className="drawer-content">
         <div className="drawer-heading">
           <h2 id="mobile-navigation-title">{t.menuLabel}</h2>
