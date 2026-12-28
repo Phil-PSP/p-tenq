@@ -57,29 +57,6 @@ html:has(.business-header) :is(h1,h2,h3){font-family:var(--pt-heading)}
 html:has(.business-header) :is(.business-header .button,.business-header .icon-button,.business-header .dropdown,.business-header .menu-toggle,.business-header .search-dialog,.business-header select,.business-header input:not([type=checkbox]),.business-primary,.business-secondary,.services-actions .button,.sol-primary-btn,.sol-secondary-btn){border-radius:var(--pt-radius)}
 .business-header .nav-row{min-height:var(--pt-nav-height)}
 .appearance-dropdown{width:min(300px,calc(100vw - 40px));max-height:min(70dvh,620px);overflow:auto}
-.business-header .search-dialog,.business-header select,.business-header input:not([type=checkbox]),.business-primary,.business-secondary,.services-actions .button,.sol-primary-btn,.sol-secondary-btn){border-radius:var(--pt-radius)}
-.business-header .nav-row{min-height:var(--pt-nav-height)}
-html[data-ptenq-ui=glass] .business-header{backdrop-filter:blur(22px) saturate(1.1)}
-html[data-ptenq-ui=fluent] .business-header{background:color-mix(in srgb,var(--panel) 95%,transparent);box-shadow:0 2px 12px #0001}
-html[data-ptenq-ui=engineering] .business-header .desktop-nav{font-family:"JetBrains Mono Variable",monospace;font-size:clamp(11px,1vw,13px)}
-html[data-ptenq-ui=engineering] .business-header .nav-active::after{height:3px;border-radius:0}
-html[data-ptenq-ui=material] .business-header .nav-active::after{height:3px}
-html[data-ptenq-ui=glass] .business-header .nav-active::after{height:3px;left:25%;right:25%}
-html[data-ptenq-glass=off] .business-header{background:var(--panel);backdrop-filter:none}
-html[data-ptenq-density=compact] .business-header .nav-row{min-height:64px}
-html[data-ptenq-density=compact] .business{--business-space:clamp(2.25rem,4.5vw,4.5rem)}
-html[data-ptenq-density=compact] .services-wrapper{--services-space:clamp(2rem,4vw,4rem)}
-html[data-ptenq-density=spacious] .business-header .nav-row{min-height:84px}
-html[data-ptenq-density=spacious] .business{--business-space:clamp(4rem,8vw,8rem)}
-html[data-ptenq-density=spacious] .services-wrapper{--services-space:clamp(4rem,8vw,8rem)}
-.appearance-dropdown{width:min(300px,calc(100vw - 40px));max-height:min(70dvh,620px);overflow:auto}
-.adaptive-controls{display:grid;gap:8px;padding:12px 7px 6px;border-top:1px solid var(--line);margin-top:8px;color:var(--text)}
-.adaptive-controls>label{font-size:.83rem;font-weight:650}
-.adaptive-controls select{max-width:100%;min-width:0;font-size:.85rem}
-.adaptive-controls .adaptive-checkbox{display:flex;align-items:center;gap:.6rem;min-height:44px}
-.adaptive-checkbox input{width:19px;height:19px;accent-color:var(--action)}
-.adaptive-controls p{font-size:.76rem;color:var(--muted);line-height:1.45}
-.adaptive-controls>button{border:1px solid var(--line);min-height:42px;text-align:center}
 .business-header .search-dialog{width:min(620px,94vw);max-height:82dvh;overflow:auto}
 .business-header .command-results{padding-top:.5rem}
 .business-header .command-results :is(a,button){min-height:44px;border-radius:var(--pt-radius)}
