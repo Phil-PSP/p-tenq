@@ -1,23 +1,17 @@
 import {expect,test,type Page} from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-async function selectProfile(page:Page,isMobile:boolean,profile:string){
- const preferences=isMobile?page.getByRole("dialog",{name:"Menu"}):page.locator(".desktop-preferences");
- if(isMobile)await page.getByRole("button",{name:"Menu",exact:true}).click();
- const appearance=preferences.getByLabel("Appearance",{exact:true});
- await appearance.click();
- const style=preferences.getByLabel("Interface style",{exact:true});
- await expect(style).toBeEnabled();
- await style.selectOption(profile);
- if(isMobile)await page.locator(".drawer-close").click();
- else await appearance.click();
+// Seed the existing local preference directly to exercise every presentation without public switching controls.
+async function selectProfile(page:Page,profile:string){
+ await page.evaluate(style=>localStorage.setItem("ptenq.appearance.v1",JSON.stringify({style,density:"comfortable",transparency:true})),profile);
+ await page.reload();
  await expect(page.locator("html")).toHaveAttribute("data-ptenq-ui",profile);
 }
 
 async function assertSharedNavigation(page:Page,isMobile:boolean){
  const header=page.locator(".business-header");
- await expect(page.locator(".profile-picker,.profile-launchpad,.adaptive-mobile-bar,.business-hero-bottom")).toHaveCount(0);
- await expect(page.getByRole("main").getByRole("combobox",{name:"Interface",exact:true})).toHaveCount(0);
+ await expect(page.locator(".profile-picker,.profile-launchpad,.adaptive-mobile-bar,.business-hero-bottom,.adaptive-controls")).toHaveCount(0);
+ await expect(page.getByRole("combobox",{name:/Interface (style|density)/i})).toHaveCount(0);
  await expect(page.locator("body")).toHaveCSS("padding-left","0px");
  const headerBox=await header.boundingBox();
  if(isMobile){
@@ -43,7 +37,7 @@ test("five profiles retain distinct compositions with only shared top navigation
  await page.goto("/");
  const html=page.locator("html"),hero=page.locator(".business-hero-grid"),photo=page.locator(".business-hero-photos"),copy=page.locator(".business-hero-content");
  for(const profile of ["fluent","glass","fluid","material","engineering"]){
-  await selectProfile(page,isMobile,profile);
+  await selectProfile(page,profile);
   await assertSharedNavigation(page,isMobile);
   await expect(page.getByRole("heading",{level:1})).toBeVisible();
   await expect(page.getByRole("button",{name:"Next photo"})).toBeEnabled();
@@ -95,7 +89,7 @@ test("five profiles retain distinct compositions with only shared top navigation
  await expect(page.getByRole("main").getByRole("heading",{level:1})).toBeVisible();
  await page.goto("/");
  await expect(html).toHaveAttribute("data-ptenq-ui","engineering");
- await selectProfile(page,isMobile,"classic");
+ await selectProfile(page,"classic");
  await assertSharedNavigation(page,isMobile);
 });
 
@@ -104,7 +98,7 @@ test("top mobile menu and search remain accessible in light and dark modes",asyn
  test.setTimeout(90000);
  await page.goto("/");
  for(const style of ["fluid","material"]){
-  await selectProfile(page,isMobile,style);
+  await selectProfile(page,style);
   await assertSharedNavigation(page,isMobile);
   await page.getByRole("button",{name:"Menu",exact:true}).click();
   const dialog=page.getByRole("dialog",{name:"Menu"});

@@ -9,7 +9,6 @@ import { messages } from "@/i18n/messages";
 import { learningTitle } from "@/i18n/learning";
 import { localized, locales, type Locale } from "@/i18n/paths";
 import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
-import {AdaptiveControls} from "@/components/adaptive-appearance";
 import {MotionControl} from "@/components/immersive/motion";
 import {ScrollProgress} from "@/components/immersive/scroll-progress";
 import {BrandLockup} from "@/components/brand-lockup";
@@ -126,7 +125,7 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
             const preference=event.currentTarget.closest("details");
             preference?.removeAttribute("open");
             if(inDrawer)preference?.querySelector("summary")?.focus();
-          }}>{label}</button>)}<MotionControl locale={locale}/><AdaptiveControls locale={locale}/></div>
+          }}>{label}</button>)}<MotionControl locale={locale}/></div>
       </details>
       <details className="nav-dropdown utility-menu">
         <summary className={summaryClass} aria-label={t.language}>
