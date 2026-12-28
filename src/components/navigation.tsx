@@ -80,14 +80,36 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
     return ()=>{document.body.style.overflow=previous;};
   },[drawer]);
 
-  function solutionsPanel(mobile:boolean,children:readonly BusinessKey[]) {
+  function solutionsPanel(children:readonly BusinessKey[]) {
     return <div className="dropdown solutions-mega-panel">
-      {!mobile&&<div className="solutions-mega-head"><div><strong>{solutionsMenuCopy[locale].heading}</strong><p>{solutionsMenuCopy[locale].description}</p></div><Link href={localized(locale,"/solutions")} onClick={event=>event.currentTarget.closest(".nav-item-mega")?.querySelector("details")?.removeAttribute("open")}>{solutionsMenuCopy[locale].all}<ArrowRight size={15}/></Link></div>}
+      <div className="solutions-mega-head"><div><strong>{solutionsMenuCopy[locale].heading}</strong><p>{solutionsMenuCopy[locale].description}</p></div><Link href={localized(locale,"/solutions")} onClick={event=>event.currentTarget.closest(".nav-item-mega")?.querySelector("details")?.removeAttribute("open")}>{solutionsMenuCopy[locale].all}<ArrowRight size={15}/></Link></div>
       <div className="solutions-mega-grid">{solutions.map(category=>{const CategoryIcon=solutionIcons[category.icon]??Building2;return <section key={category.id} className="solutions-mega-category">
-        {mobile?<details><summary><span><CategoryIcon size={16}/>{category.title}</span><ChevronDown aria-hidden="true" size={14}/></summary><div>{category.items.map(item=><Link key={item.href} href={localized(locale,item.href)} prefetch={false} aria-current={current===item.href?"page":undefined} onClick={dismiss}>{item.title}</Link>)}</div></details>:
-          <><Link className="solutions-mega-title" href={localized(locale,"/solutions#category-"+category.id)} onClick={event=>event.currentTarget.closest(".nav-item-mega")?.querySelector("details")?.removeAttribute("open")}><CategoryIcon size={16}/>{category.title}<ChevronDown size={12}/></Link><div>{category.items.map(item=><Link key={item.href} href={localized(locale,item.href)} prefetch={false} aria-current={current===item.href?"page":undefined} onClick={event=>event.currentTarget.closest(".nav-item-mega")?.querySelector("details")?.removeAttribute("open")}><strong>{item.title}</strong>{item.description&&<small>{item.description}</small>}</Link>)}</div></>}
+        <Link className="solutions-mega-title" href={localized(locale,"/solutions#category-"+category.id)} onClick={event=>event.currentTarget.closest(".nav-item-mega")?.querySelector("details")?.removeAttribute("open")}><CategoryIcon size={16}/>{category.title}<ChevronDown size={12}/></Link><div>{category.items.map(item=><Link key={item.href} href={localized(locale,item.href)} prefetch={false} aria-current={current===item.href?"page":undefined} onClick={event=>event.currentTarget.closest(".nav-item-mega")?.querySelector("details")?.removeAttribute("open")}><strong>{item.title}</strong>{item.description&&<small>{item.description}</small>}</Link>)}</div>
       </section>;})}</div>
-      <div className="solutions-mega-footer"><div><strong>{solutionsMenuCopy[locale].footer}</strong><span>{solutionsMenuCopy[locale].description}</span></div><Link className="solutions-mega-find" href={localized(locale,"/solutions#solution-finder")} onClick={mobile?dismiss:undefined}>{solutionsMenuCopy[locale].finder}<ArrowRight size={15}/></Link><Link href={localized(locale,"/solutions#all-solutions")} onClick={mobile?dismiss:undefined}>{solutionsMenuCopy[locale].all}<ArrowUpRight size={15}/></Link>{children.map(child=><Link prefetch={false} onClick={mobile?dismiss:undefined} key={child} href={localized(locale,businessPaths[child])}>{c.labels[child]}</Link>)}</div>
+      <div className="solutions-mega-footer"><div><strong>{solutionsMenuCopy[locale].footer}</strong><span>{solutionsMenuCopy[locale].description}</span></div><Link className="solutions-mega-find" href={localized(locale,"/solutions#solution-finder")}>{solutionsMenuCopy[locale].finder}<ArrowRight size={15}/></Link><Link href={localized(locale,"/solutions#all-solutions")}>{solutionsMenuCopy[locale].all}<ArrowUpRight size={15}/></Link>{children.map(child=><Link prefetch={false} key={child} href={localized(locale,businessPaths[child])}>{c.labels[child]}</Link>)}</div>
+    </div>;
+  }
+
+  // The mobile catalogue is an in-flow disclosure, never a desktop mega-menu.
+  function mobileSolutions(children:readonly BusinessKey[]) {
+    const copy=solutionsMenuCopy[locale];
+    return <div className="nav-item mobile-solutions" key="solutions">
+      <details className="mobile-solutions-menu">
+        <summary className={active("/solutions")||children.some(child=>active(businessPaths[child]))?"mobile-solutions-trigger nav-active":"mobile-solutions-trigger"}>
+          <span>{c.labels.solutions}</span><ChevronDown aria-hidden="true" size={21}/>
+        </summary>
+        <div className="mobile-solutions-panel">
+          <div className="mobile-solutions-actions">
+            <Link href={localized(locale,"/solutions")} prefetch={false} aria-current={current==="/solutions"?"page":undefined} onClick={dismiss}>{copy.all}<ArrowUpRight size={17} aria-hidden="true"/></Link>
+            <Link href={localized(locale,"/solutions#solution-finder")} prefetch={false} onClick={dismiss}>{copy.finder}<ArrowRight size={17} aria-hidden="true"/></Link>
+          </div>
+          {solutions.map(category=>{const CategoryIcon=solutionIcons[category.icon]??Building2;return <details key={category.id} name="mobile-solution-category" className="mobile-solution-category">
+            <summary><CategoryIcon size={19} aria-hidden="true"/><span>{category.title}</span><ChevronDown size={17} aria-hidden="true" className="mobile-solutions-chevron"/></summary>
+            <ul>{category.items.map(item=><li key={item.href}><Link href={localized(locale,item.href)} prefetch={false} aria-current={current===item.href?"page":undefined} onClick={dismiss}><span>{item.title}</span><ArrowUpRight size={16} aria-hidden="true"/></Link></li>)}</ul>
+          </details>;})}
+          {children.length>0&&<div className="mobile-solutions-related">{children.map(child=><Link prefetch={false} key={child} href={localized(locale,businessPaths[child])} aria-current={current===businessPaths[child]?"page":undefined} onClick={dismiss}>{c.labels[child]}<ArrowUpRight size={16} aria-hidden="true"/></Link>)}</div>}
+        </div>
+      </details>
     </div>;
   }
 
@@ -95,11 +117,11 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
     return <><Link prefetch={false} href={localized(locale,"/")} onClick={mobile?dismiss:undefined} aria-current={current==="/"?"page":undefined}>{c.home}</Link>
       {navigation.filter(([key])=>!hidden.includes(key)).map(([key,items])=>{
         const children=items.filter(child=>!hidden.includes(child));
+        if(key==="solutions"&&mobile)return mobileSolutions(children);
         return <div className={key==="solutions"?"nav-item nav-item-mega":"nav-item"} key={key}>
       <Link prefetch={false} onClick={mobile?dismiss:undefined} className={active(businessPaths[key])||children.some(child=>active(businessPaths[child]))?"nav-active":""}
         aria-current={current===businessPaths[key]?"page":undefined} href={localized(locale,businessPaths[key])}>{c.labels[key]}{mobile&&children.length===0&&<ArrowUpRight aria-hidden="true" size={17}/>}</Link>
-      {key==="solutions"&&mobile&&<details className="nav-dropdown solutions-menu"><summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={17}/></summary>{solutionsPanel(true,children)}</details>}
-      {key==="solutions"&&!mobile&&<><details className="nav-dropdown solutions-menu"><summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={13}/></summary></details>{solutionsPanel(false,children)}</>}
+      {key==="solutions"&&!mobile&&<><details className="nav-dropdown solutions-menu"><summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={13}/></summary></details>{solutionsPanel(children)}</>}
       {children.length>0&&key!=="solutions"&&<details className="nav-dropdown">
         <summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={mobile?17:13}/></summary>
         <div className="dropdown">
