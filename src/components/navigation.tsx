@@ -2,20 +2,18 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowRight, ArrowUpRight, Building2, BrainCircuit, ChevronDown, Globe2, Home, Layers, BriefcaseBusiness, PanelTop, Boxes, Moon, Search, ShieldCheck, ShoppingCart, Truck, Users, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, BrainCircuit, ChevronDown, Globe2, Moon, Search, ShieldCheck, ShoppingCart, Truck, Users, X } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { messages } from "@/i18n/messages";
 import { learningTitle } from "@/i18n/learning";
 import { localized, locales, type Locale } from "@/i18n/paths";
 import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
-import {AdaptiveControls} from "@/components/adaptive-appearance";
 import {MotionControl} from "@/components/immersive/motion";
 import {ScrollProgress} from "@/components/immersive/scroll-progress";
 import {BrandLockup} from "@/components/brand-lockup";
 const CommandResults=dynamic(()=>import("@/components/immersive/command-results").then(module=>module.CommandResults),{ssr:false});
 
-const sidebarIcons:Partial<Record<BusinessKey,typeof Home>>={services:Layers,solutions:Building2,products:Boxes,work:BriefcaseBusiness,company:PanelTop};
 const navigation = [
   ["services",[]],["solutions",["industries","consultation","faq"]],["products",[]],["work",[]],
   ["company",["founder","philosophy","labs","insights"]],
@@ -94,13 +92,12 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
   }
 
   function links(mobile=false) {
-    return <><Link prefetch={false} href={localized(locale,"/")} onClick={mobile?dismiss:undefined} aria-current={current==="/"?"page":undefined}><Home className="profile-nav-icon" aria-hidden="true" size={19}/>{c.home}</Link>
+    return <><Link prefetch={false} href={localized(locale,"/")} onClick={mobile?dismiss:undefined} aria-current={current==="/"?"page":undefined}>{c.home}</Link>
       {navigation.filter(([key])=>!hidden.includes(key)).map(([key,items])=>{
         const children=items.filter(child=>!hidden.includes(child));
-        const Icon=sidebarIcons[key]??Layers;
         return <div className={key==="solutions"?"nav-item nav-item-mega":"nav-item"} key={key}>
       <Link prefetch={false} onClick={mobile?dismiss:undefined} className={active(businessPaths[key])||children.some(child=>active(businessPaths[child]))?"nav-active":""}
-        aria-current={current===businessPaths[key]?"page":undefined} href={localized(locale,businessPaths[key])}><Icon className="profile-nav-icon" aria-hidden="true" size={19}/>{c.labels[key]}{mobile&&children.length===0&&<ArrowUpRight aria-hidden="true" size={17}/>}</Link>
+        aria-current={current===businessPaths[key]?"page":undefined} href={localized(locale,businessPaths[key])}>{c.labels[key]}{mobile&&children.length===0&&<ArrowUpRight aria-hidden="true" size={17}/>}</Link>
       {key==="solutions"&&mobile&&<details className="nav-dropdown solutions-menu"><summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={17}/></summary>{solutionsPanel(true,children)}</details>}
       {key==="solutions"&&!mobile&&<><details className="nav-dropdown solutions-menu"><summary aria-label={c.labels[key]}><ChevronDown aria-hidden="true" size={13}/></summary></details>{solutionsPanel(false,children)}</>}
       {children.length>0&&key!=="solutions"&&<details className="nav-dropdown">
@@ -128,7 +125,7 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
             const preference=event.currentTarget.closest("details");
             preference?.removeAttribute("open");
             if(inDrawer)preference?.querySelector("summary")?.focus();
-          }}>{label}</button>)}<MotionControl locale={locale}/><AdaptiveControls locale={locale}/></div>
+          }}>{label}</button>)}<MotionControl locale={locale}/></div>
       </details>
       <details className="nav-dropdown utility-menu">
         <summary className={summaryClass} aria-label={t.language}>
@@ -146,7 +143,7 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
   return <><header className="site-header business-header" id="top" ref={header}>
     <div className="site-width nav-row">
       <Link prefetch={false} href={localized(locale,"/")} aria-label="P-Tenq"><BrandLockup draftArtwork={draftArtwork} approvedArtwork={approvedArtwork}/></Link>
-      <nav aria-label={t.menu} className="desktop-nav"><span className="profile-nav-caption">{t.explore}</span>{links()}{custom.map(item=><Link prefetch={false} key={item.href} href={localized(locale,item.href)}>{item.title}</Link>)}</nav>
+      <nav aria-label={t.menu} className="desktop-nav">{links()}{custom.map(item=><Link prefetch={false} key={item.href} href={localized(locale,item.href)}>{item.title}</Link>)}</nav>
       <div className="utility">
         <button ref={searchTrigger} type="button" className="icon-button" aria-label={t.search} aria-keyshortcuts="Control+K Meta+K"
           onClick={openSearch}><Search size={18}/></button>
@@ -158,7 +155,7 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
       </div>
     </div>
     <dialog ref={dialog} id="mobile-navigation" className="mobile-dialog" aria-labelledby="mobile-navigation-title" onClick={event=>{if(event.target===event.currentTarget)dismiss();}}
-      onClose={()=>{setDrawer(false);toggle.current?.focus();}}>
+      onClose={()=>{dialog.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(item=>item.open=false);setDrawer(false);toggle.current?.focus();}}>
       <div className="drawer-content">
         <div className="drawer-heading">
           <h2 id="mobile-navigation-title">{t.menuLabel}</h2>
@@ -190,11 +187,5 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
     </dialog>
     <ScrollProgress/>
   </header>
-    <nav className="adaptive-mobile-bar" aria-label={t.explore}>
-      <Link href={localized(locale,"/")} aria-current={current==="/"?"page":undefined}><Home size={19}/><span>{c.home}</span></Link>
-      <Link href={localized(locale,"/services")} aria-current={active("/services")?"page":undefined}><Layers size={19}/><span>{c.labels.services}</span></Link>
-      <Link href={localized(locale,"/solutions")} aria-current={active("/solutions")?"page":undefined}><BriefcaseBusiness size={19}/><span>{c.labels.solutions}</span></Link>
-      <Link href={localized(locale,"/company")} aria-current={active("/company")?"page":undefined}><PanelTop size={19}/><span>{c.labels.company}</span></Link>
-    </nav>
   </>;
 }

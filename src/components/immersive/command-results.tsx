@@ -6,8 +6,6 @@ import {useTheme} from "next-themes";
 import { localized } from "@/i18n/paths";
 import type {Locale} from "@/lib/content/model";
 import {type PublicLink,type MotionLevel} from "@/lib/immersive/model";
-import {appearanceCopy,useAdaptiveAppearance} from "@/components/adaptive-appearance";
-import {interfaceStyles} from "@/lib/adaptive-appearance";
 import {useMotionPreference} from "./motion";
 
 const motions:MotionLevel[]=["full","reduced","minimal"];
@@ -17,7 +15,6 @@ export function CommandResults({locale,query,links,close,ready,assistantAvailabl
   const list=useRef<HTMLDivElement>(null);
   const {setTheme}=useTheme();
   const {setPreference}=useMotionPreference();
-  const {update}=useAdaptiveAppearance();
   const term=query.trim().toLowerCase();
   const labels={en:{pages:"Pages",published:"Published content",actions:"Actions",empty:"No quick matches. Search all public content above.",theme:["Light theme","Dark theme","System theme"],motion:["Full motion","Reduced motion","Minimal motion"]},fr:{pages:"Pages",published:"Contenu publié",actions:"Actions",empty:"Aucun résultat rapide. Recherchez dans le contenu public.",theme:["Thème clair","Thème sombre","Thème système"],motion:["Animations complètes","Animations réduites","Animations minimales"]},de:{pages:"Seiten",published:"Veröffentlichte Inhalte",actions:"Aktionen",empty:"Keine schnellen Treffer. Suchen Sie in öffentlichen Inhalten.",theme:["Helles Design","Dunkles Design","Systemdesign"],motion:["Volle Bewegung","Weniger Bewegung","Minimale Bewegung"]}}[locale];
   const navigation=Array.from(new Map(links.filter(item=>item.href.startsWith("/")&&!item.href.startsWith("//")).map(item=>[item.href,item])).values()).filter(item=>(item.title+" "+item.href).toLowerCase().includes(term)).slice(0,term?10:6);
@@ -25,8 +22,7 @@ export function CommandResults({locale,query,links,close,ready,assistantAvailabl
   const actions=[
     ...(assistantAvailable?[{title:"P-Tenq AI",run:()=>document.dispatchEvent(new Event("ptenq:assistant"))}]:[]),
     ...["light","dark","system"].map((theme,i)=>({title:labels.theme[i],run:()=>setTheme(theme)})),
-    ...motions.map((level,i)=>({title:labels.motion[i],run:()=>setPreference(level)})),
-    ...interfaceStyles.map((style,i)=>({title:appearanceCopy[locale].style+": "+appearanceCopy[locale].styles[i],run:()=>update({style})}))
+    ...motions.map((level,i)=>({title:labels.motion[i],run:()=>setPreference(level)}))
   ].filter(item=>item.title.toLowerCase().includes(term)).slice(0,7);
 
   useEffect(()=>{

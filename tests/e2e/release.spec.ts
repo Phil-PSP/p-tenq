@@ -4,6 +4,7 @@ test("production uses the original P-Tenq logo and blocks draft artwork",async({
   await page.goto("/");
   await expect(page.getByRole("heading",{level:1})).toBeVisible();
   await expect(page.getByText("Local draft preview.")).toHaveCount(0);
+  await expect(page.locator("html[data-ptenq-ui],html[data-ptenq-density],html[data-ptenq-glass],#initial-appearance,.adaptive-controls,.adaptive-mobile-bar,.profile-picker,.profile-launchpad,.business-hero-bottom")).toHaveCount(0);
   await expect(page.locator("#business-founder")).toBeVisible();
   await expect(page.locator("#business-founder h3")).toHaveText("Philip Gakpetor");
   await expect(page.locator("#business-founder a[href='/company/founder']")).toBeVisible();
