@@ -1,10 +1,13 @@
 import {expect,test} from "@playwright/test";
 
-test("automatic profile and graphite palette without public interface controls",async({page,isMobile})=>{
- await page.addInitScript(()=>{localStorage.setItem("theme","dark");});
+test("one graphite public design ignores old interface settings and retains theme and motion",async({page,isMobile})=>{
+ await page.addInitScript(()=>{
+  localStorage.setItem("theme","dark");
+  localStorage.setItem("ptenq.appearance.v1",JSON.stringify({style:"glass",density:"compact",transparency:false}));
+ });
  await page.goto("/company");
- const html=page.locator("html");
- await expect(html).toHaveAttribute("data-ptenq-ui",/^(classic|fluent|glass|fluid|material|engineering)$/);
+ await expect(page.locator("html[data-ptenq-ui],html[data-ptenq-density],html[data-ptenq-glass]")).toHaveCount(0);
+ await expect(page.locator("#initial-appearance,.adaptive-controls,.profile-picker")).toHaveCount(0);
  await expect(page.locator("body")).toHaveCSS("background-color","rgb(16, 17, 19)");
  await expect(page.locator(".business-page-head")).toHaveCSS("background-color","rgb(36, 38, 42)");
  const preferences=isMobile?page.getByRole("dialog",{name:"Menu"}):page.locator(".desktop-preferences");
@@ -13,15 +16,8 @@ test("automatic profile and graphite palette without public interface controls",
  await expect(preferences.getByRole("button",{name:"Dark",exact:true})).toBeVisible();
  await expect(preferences.getByLabel("Motion",{exact:true})).toBeVisible();
  await expect(preferences.locator(".adaptive-controls")).toHaveCount(0);
- // Previously stored preferences remain compatible, without presenting new switching controls.
- await page.evaluate(()=>localStorage.setItem("ptenq.appearance.v1",JSON.stringify({style:"glass",density:"compact",transparency:false})));
  await page.reload();
- await expect(html).toHaveAttribute("data-ptenq-ui","glass");
- await expect(html).toHaveAttribute("data-ptenq-density","compact");
- await expect(html).toHaveAttribute("data-ptenq-glass","off");
- await page.evaluate(()=>localStorage.removeItem("ptenq.appearance.v1"));
- await page.reload();
- await expect(html).toHaveAttribute("data-ptenq-density","comfortable");
+ await expect(page.locator("html[data-ptenq-ui],html[data-ptenq-density],html[data-ptenq-glass]")).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
 

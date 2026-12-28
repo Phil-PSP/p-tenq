@@ -101,7 +101,7 @@ export async function BusinessHome({locale}: {locale:Locale}) {
   const requestEnabled=businessIntakeEnabled||localDrafts;
   const enquiryAvailable=requestEnabled||contactEnabled||hasEnquiryChannel;
   const previewPortrait=profile?.status==="draft"||draftFounder?draftPortraitSrc():null;
-  return <div className="business profile-home">
+  return <div className="business public-home">
     <section className="business-hero">
       <BusinessHeroCarousel locale={locale} approvedHero={hero} eyebrow={c.eyebrow} headline={heroEntry?.title||c.headline} intro={heroEntry?.summary||c.intro}>
         <div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.start:c.labels.services}</BusinessLink>

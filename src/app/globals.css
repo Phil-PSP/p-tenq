@@ -238,14 +238,18 @@ form .check {display:flex;align-items:start;gap:8px;margin-block:10px}
 .admin-form .actions {margin-top:6px}
 .admin-form img {max-width:200px}
 .contact-launchers {position:fixed;bottom:22px;right:22px;z-index:18;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+/* Reserve the lowest viewport area for Netlify's feedback/hosting badge.
+   Keep any enabled assistant above WhatsApp in the same stack. */
+.contact-launchers:has(.whatsapp-launch) {bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 .chat-launch {box-shadow:0 4px 15px #0006;border-radius:25px}
 .whatsapp-launch {
-  display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 15px 0 12px;border-radius:100px;
-  background:#25d366;color:#062c19;font-size:14px;font-weight:700;box-shadow:0 6px 20px #05181055;
+  display:grid;place-items:center;flex:none;width:56px;height:56px;min-width:56px;min-height:56px;padding:0;border-radius:50%;
+  background:#25d366;color:#062c19;box-shadow:0 6px 20px #05181055;transition:background-color .2s ease,box-shadow .2s ease;
 }
+.whatsapp-launch:focus-visible {outline:3px solid var(--text);outline-offset:4px}
 .whatsapp-launch:hover {background:#48e480}
 .whatsapp-launch-icon {position:relative;display:grid;place-items:center;flex:none}
-.whatsapp-launch-icon svg+svg {position:absolute;top:6px;left:6px}
+.whatsapp-launch-icon svg+svg {position:absolute;top:9px;left:9px}
 [data-motion=full] .whatsapp-launch {animation:whatsapp-enter var(--timing-page) var(--ease-entrance) backwards}
 @keyframes whatsapp-enter {from {opacity:0;transform:translateY(8px) scale(.92)} to {opacity:1;transform:none}}
 .chat-dialog {background:var(--panel);border:1px solid var(--line);color:var(--text);padding:17px;border-radius:13px;width:min(92vw,430px);max-height:85dvh;margin:auto 18px 75px auto}
@@ -278,7 +282,7 @@ form .check {display:flex;align-items:start;gap:8px;margin-block:10px}
   .hero-figure:has(.art-note) .hero-art {aspect-ratio:1.9}
   .hero-figure .art-note {position:static;max-width:none;margin-top:10px;padding:0;color:var(--quiet);background:none;letter-spacing:.055em}
   .hero-figure .art-note a {white-space:nowrap}
-  body:has(.whatsapp-launch) .hero-figure .art-note {margin-inline-end:calc(124px + max(14px,env(safe-area-inset-right)))}
+  body:has(.whatsapp-launch) .hero-figure .art-note {margin-inline-end:calc(56px + max(14px,env(safe-area-inset-right)))}
   .section-block,.page {padding-block:38px}
   .section-top {align-items:start;flex-direction:column;gap:12px}
   .entry-grid,.feature-grid,.toolbar,.form-row {grid-template-columns:1fr}

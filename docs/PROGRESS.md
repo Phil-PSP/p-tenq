@@ -1,5 +1,9 @@
 # Implementation progress
 
+## Unified public presentation — 28 December 2026
+
+Retired the platform/interface selector and OS-dependent styles rather than leaving hidden or stored variants; retained the public graphite palette, responsive editorial hero, language, theme and motion preferences. The global WhatsApp launcher is now an icon-only circle positioned above the Netlify feedback badge, with a localized accessible name and the existing approved contact configuration. The feature branch includes regression coverage for navigation, slide synchronization, retired interface preferences and launcher clearance. Production remains gated on successful verification and owner approval.
+
 ## P-Tenq 4.0 recovery — 15 December 2026
 
 The existing site reads 91 proposed English records in localhost. Review begins with AMPCOR 360 and UniSmartAssist. The owner-approved WhatsApp channel is available on the local enquiry pages. The recovery also keeps private content out of public search and indexing, removes empty public profile sections and reduces service-card spacing. See [the recovery audit](audits/PRODUCTION_RECOVERY_AUDIT.md), [content inventory](content/CONTENT_INVENTORY.md) and [test results](testing/TEST_RESULTS.md).
