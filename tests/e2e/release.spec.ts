@@ -356,3 +356,54 @@ test("localized hero slides keep topic imagery and localized headlines in sync",
     await expect(page.locator(".business-hero-photos img")).toHaveAttribute("src",/home-infrastructure\.webp/);
   }
 });
+
+test("mobile Solutions accordion stays readable and navigable at phone and tablet widths",async({page})=>{
+  test.setTimeout(120000);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  for(const viewport of [{width:320,height:568},{width:390,height:844},{width:1024,height:768}]){
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await page.getByRole("button",{name:"Menu",exact:true}).click();
+    const drawer=page.getByRole("dialog",{name:"Menu",exact:true});
+    const menu=drawer.locator(".mobile-solutions-menu");
+    const trigger=menu.locator(":scope > summary");
+    const panel=menu.locator(".mobile-solutions-panel");
+    await expect(panel).not.toBeVisible();
+    await trigger.click();
+    await expect(menu).toHaveAttribute("open","");
+    await expect(panel.getByRole("link",{name:"View All Solutions",exact:true})).toHaveAttribute("href","/solutions");
+    await expect(panel.getByRole("link",{name:"Find My Solution",exact:true})).toHaveAttribute("href","/solutions#solution-finder");
+    const categories=panel.locator(".mobile-solution-category");
+    await expect(categories).toHaveCount(6);
+    for(let i=0;i<6;i++){
+      const category=categories.nth(i);
+      const summary=category.locator(":scope > summary");
+      await summary.click();
+      await expect(category).toHaveAttribute("open","");
+      await expect(panel.locator(".mobile-solution-category[open]")).toHaveCount(1);
+      const dimensions=await summary.evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,parent:el.parentElement!.clientWidth,scroll:el.scrollWidth,client:el.clientWidth}));
+      expect(dimensions.width).toBeGreaterThanOrEqual(dimensions.parent-2);
+      expect(dimensions.height).toBeGreaterThanOrEqual(44);
+      expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client+1);
+      const first=category.getByRole("link").first();
+      await expect(first).toBeVisible();
+      const linkWidth=await first.evaluate(el=>({height:el.getBoundingClientRect().height,scroll:el.scrollWidth,client:el.clientWidth}));
+      expect(linkWidth.height).toBeGreaterThanOrEqual(44);
+      expect(linkWidth.scroll).toBeLessThanOrEqual(linkWidth.client+1);
+      expect(await drawer.locator(".drawer-scroll").evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+    }
+    const last=categories.last().getByRole("link").last();
+    const href=await last.getAttribute("href");
+    expect(href).toMatch(/^\/solutions\//);
+    await last.click();
+    await expect(drawer).not.toBeVisible();
+    await expect(page).toHaveURL(new RegExp(href!+"$"));
+    await page.getByRole("button",{name:"Menu",exact:true}).click();
+    await expect(drawer.locator(".mobile-solutions-menu")).not.toHaveAttribute("open","");
+    await drawer.locator(".mobile-solutions-trigger").click();
+    await expect(drawer.locator(".mobile-solution-category[open]")).toHaveCount(0);
+    await page.keyboard.press("Escape");
+    await expect(drawer).not.toBeVisible();
+    await expect(page.getByRole("button",{name:"Menu",exact:true})).toBeFocused();
+  }
+});

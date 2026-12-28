@@ -207,3 +207,8 @@ The owner selected the sunset full-length portrait for the expanded founder stor
 - Added three-step practical examples with recognizable icons and potential business outcomes for all 24 solutions and 12 services. They are illustrative scenarios, not client claims. New example text is English with an explicit French/German language notice.
 - Only show interactive demos on directly matching solution routes; removed the generic repeated architecture graphic from detail pages. Existing technical capabilities and deliverables remain.
 - Added asset/coverage unit tests and desktop/mobile end-to-end checks.
+
+### Mobile Solutions navigation hotfix
+- Separated the mobile catalogue from desktop mega-menu layout, using full-width native disclosure rows, one open category at a time, and the drawer's single scroll surface.
+- Kept the all-solutions and solution-finder links immediately accessible; category links close the drawer and navigate normally. The desktop mega-menu and all unrelated business modules are unchanged.
+- Added production browser regression coverage at 320px, 390px and 1024px for tap targets, overflow, category switching, navigation, collapse/reset and focus restoration.
