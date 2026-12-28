@@ -86,18 +86,14 @@ html[data-ptenq-density=spacious] .services-wrapper{--services-space:clamp(4rem,
 .business-header .search-dialog{width:min(620px,94vw);max-height:82dvh;overflow:auto}
 .business-header .command-results{padding-top:.5rem}
 .business-header .command-results :is(a,button){min-height:44px;border-radius:var(--pt-radius)}
-.adaptive-mobile-bar{display:none}
 @media(max-width:900px){
  html[data-ptenq-ui] .business-header .nav-row{min-height:64px}
  html[data-ptenq-ui] .business-header .appearance-dropdown{width:100%;max-height:none}
- html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material]) .adaptive-mobile-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:var(--pt-radius);box-shadow:0 8px 28px #0003;z-index:19}
- html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material])[data-ptenq-glass=on] .adaptive-mobile-bar{background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(16px)}
- .adaptive-mobile-bar a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:3px;color:var(--muted);font-size:clamp(10px,2.6vw,12px);line-height:1.2;text-align:center;border-radius:calc(var(--pt-radius) - 4px);overflow-wrap:anywhere}
- .adaptive-mobile-bar a[aria-current=page]{color:var(--text);background:var(--raised);font-weight:700}
- html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material]) body:has(.business-header){padding-bottom:calc(78px + env(safe-area-inset-bottom))}
- html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material]) .contact-launchers{bottom:calc(84px + env(safe-area-inset-bottom))}
- html:is([data-ptenq-ui=fluid],[data-ptenq-ui=material]) .chat-dialog{margin-bottom:calc(145px + env(safe-area-inset-bottom))}
  html:not(.light):has(.business-header) :is([data-business-page=philosophy],[data-business-page=labs]) .business-page-head-visual::after{background:linear-gradient(0deg,#141517fa,#141517d9 48%,#14151755)}
 }
-@media(prefers-reduced-motion:reduce){.adaptive-mobile-bar,.adaptive-controls{scroll-behavior:auto}}
-@media print{.adaptive-mobile-bar{display:none!important}}
+
+/* The shared, top-aligned navigation is the only public navigation shell. */
+@media(max-width:1050px){
+ .business-header .utility{margin-inline-start:auto;flex-shrink:0;justify-content:flex-end}
+ .business-header .menu-toggle{order:2}
+}

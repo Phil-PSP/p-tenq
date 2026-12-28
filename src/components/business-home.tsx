@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Markdown from "react-markdown";
-import { ArrowDown, ArrowUpRight, Boxes, Building2, Cloud, Code2, Network, PanelsTopLeft, Workflow } from "lucide-react";
+import { ArrowUpRight, Boxes, Building2, Cloud, Code2, Network, PanelsTopLeft, Workflow } from "lucide-react";
 import { businessCopy, businessPaths, type BusinessKey } from "@/i18n/business";
 import { localized, type Locale } from "@/i18n/paths";
 import { entries } from "@/lib/content/repository";
@@ -17,7 +17,6 @@ import { MotionReveal } from "@/components/immersive/motion";
 import { entryVisual, ImageCredit, VisualFigure, VisualImage } from "@/components/visual-media";
 import { topicVisual, articleFallbacks } from "@/lib/content/visual-assets";
 import { BusinessHeroCarousel } from "./business-hero-photos";
-import { InterfacePicker, ExperienceLaunchpad } from "./profile-experience";
 import { CinematicBanner, ProductExperience } from "./experience-lab";
 import { ProjectEvidence } from "./project-evidence";
 import { draftPortraitSrc } from "@/lib/content/draft-brand";
@@ -75,7 +74,6 @@ export function BusinessProcess({locale}: {locale:Locale}) {
 export async function BusinessHome({locale}: {locale:Locale}) {
   const c=businessCopy(locale);
   const t=marketingCopy[locale];
-  const experienceLinks={"en":["Try the demos","See public projects"],"fr":["Essayer les démos","Voir les projets publics"],"de":["Demos ausprobieren","Öffentliche Projekte"]}[locale];
   const [projects,articles,skills,founder,homepage]=await Promise.all([
     entries("projects",locale),entries("journal",locale),entries("skills",locale),entries("about",locale).catch(()=>[]),entries("homepage",locale),
   ]);
@@ -104,13 +102,11 @@ export async function BusinessHome({locale}: {locale:Locale}) {
   const enquiryAvailable=requestEnabled||contactEnabled||hasEnquiryChannel;
   const previewPortrait=profile?.status==="draft"||draftFounder?draftPortraitSrc():null;
   return <div className="business profile-home">
-    <InterfacePicker locale={locale}/>
     <section className="business-hero">
-      <BusinessHeroCarousel locale={locale} approvedHero={hero} eyebrow={c.eyebrow} headline={heroEntry?.title||c.headline} intro={heroEntry?.summary||c.intro} launchpad={<ExperienceLaunchpad locale={locale}/>}>
+      <BusinessHeroCarousel locale={locale} approvedHero={hero} eyebrow={c.eyebrow} headline={heroEntry?.title||c.headline} intro={heroEntry?.summary||c.intro}>
         <div className="business-actions"><BusinessLink locale={locale} to={requestEnabled?"quote":enquiryAvailable?"contact":"services"} primary>{enquiryAvailable?c.start:c.labels.services}</BusinessLink>
           {featured.length>0?<BusinessLink locale={locale} to="work">{c.explore}</BusinessLink>:<BusinessLink locale={locale} to="solutions">{t.solutionsLink}</BusinessLink>}</div>
       </BusinessHeroCarousel>
-      <div className="site-width business-hero-bottom"><a href={services.length?"#business-services":"#business-solutions"}><ArrowDown size={17} aria-hidden="true"/>{services.length?c.labels.services:c.labels.solutions}</a><a href="#product-lab">{experienceLinks[0]}<ArrowDown size={17} aria-hidden="true"/></a><a href="#project-evidence">{experienceLinks[1]}<ArrowDown size={17} aria-hidden="true"/></a></div>
     </section>
     <div className="business-intro"><div className="site-width"><h2>{intro?.title||c.introduction}</h2>
       {intro?.summary?<div lang={intro.locale}><Markdown disallowedElements={["img"]}>{intro.summary}</Markdown></div>:<p>{c.purpose}</p>}</div></div>

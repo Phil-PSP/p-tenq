@@ -41,8 +41,8 @@ const copy = {
 const slideInterval=8000;
 const imageSizes="(max-width: 760px) 100vw, 52vw";
 
-export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro,children,launchpad}:{
-  locale:Locale;approvedHero?:VisualAsset;eyebrow:string;headline:string;intro:string;children:ReactNode;launchpad?:ReactNode;
+export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro,children}:{
+  locale:Locale;approvedHero?:VisualAsset;eyebrow:string;headline:string;intro:string;children:ReactNode;
 }){
   const [index,setIndex]=useState(0);
   const [playing,setPlaying]=useState(true);
@@ -123,6 +123,5 @@ export function BusinessHeroCarousel({locale,approvedHero,eyebrow,headline,intro
         {asset.caption&&<p className="visual-credit">{asset.caption[locale]}</p>}
       </figcaption>
     </figure>
-    {launchpad}
   </div>;
 }
