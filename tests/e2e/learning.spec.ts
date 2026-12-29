@@ -5,21 +5,22 @@ test("course paths and search share a filtered catalog without requiring JavaScr
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   try {
     const page = await context.newPage();
+    const catalogStatus = page.locator("#course-catalog").getByRole("status");
     await page.goto("/courses");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Build skills");
-    await expect(page.getByRole("status")).toHaveText("16 courses");
+    await expect(catalogStatus).toHaveText("16 courses");
     await page.getByRole("link", { name: /Data and AI.*SQL/ }).click();
     await expect(page).toHaveURL(/topic=data-ai#course-catalog$/);
-    await expect(page.getByRole("status")).toHaveText("3 courses");
+    await expect(catalogStatus).toHaveText("3 courses");
     await page.getByRole("searchbox", { name: "Search courses" }).fill("SQLBolt");
     await page.getByRole("button", { name: "Apply filters" }).click();
-    await expect(page.getByRole("status")).toHaveText("1 course");
+    await expect(catalogStatus).toHaveText("1 course");
     await expect(page.getByRole("link", { name: "Open course · Learn SQL" })).toHaveAttribute("href", "https://sqlbolt.com/");
     await page.getByRole("searchbox", { name: "Search courses" }).fill("course-that-does-not-exist");
     await page.getByRole("button", { name: "Apply filters" }).click();
     await expect(page.getByText("No courses match these filters.")).toBeVisible();
     await page.getByRole("link", { name: "Clear filters" }).click();
-    await expect(page.getByRole("status")).toHaveText("16 courses");
+    await expect(catalogStatus).toHaveText("16 courses");
   } finally {
     await context.close();
   }
