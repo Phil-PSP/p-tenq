@@ -1,0 +1,15 @@
+.lifecycle{min-width:0}
+.lifecycle-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.lifecycle-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;list-style:none;margin:20px 0}
+.lifecycle-steps li{border-block-start:3px solid var(--line);padding:12px 6px;font-size:.9rem}
+.lifecycle-steps li[data-complete="true"]{border-color:var(--blue);font-weight:650}
+.quotation-editor{padding-top:20px;max-width:none}
+.quote-lines{display:grid;gap:12px;padding:12px;min-width:0}
+.quote-line{display:grid;grid-template-columns:minmax(120px,2fr) minmax(70px,1fr) minmax(90px,1fr) auto;gap:10px;align-items:end}
+.quote-line input{width:100%;min-width:0}
+.quotation-total{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding:18px;border:1px solid var(--line);background:var(--raised);border-radius:8px}
+.quotation-total strong{font-size:clamp(1.15rem,3vw,1.75rem);overflow-wrap:anywhere}
+.quotation-list{list-style:none;padding:0}
+.quotation-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--line)}
+.quotation-list p{margin:5px 0}
+@media(max-width:780px){.quote-line{grid-template-columns:1fr 1fr}.quote-line label:first-child{grid-column:1/-1}.quote-line button{grid-column:1/-1}.lifecycle-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -220,3 +220,10 @@ The owner selected the sunset full-length portrait for the expanded founder stor
 - New English-only guide content uses English canonical metadata and explicit fallback notices on French/German routes; existing translated content and private/draft restrictions remain.
 - Weekly/on-demand public website health workflow records synthetic Chromium metrics and automated accessibility findings, with no user tracking or paid monitoring service. It consumes existing GitHub Actions minutes when enabled.
 - No domain registration, paid resource, private client activation, production database change or live payment integration. Review the new editorial content before publication; run GitHub browser checks and Netlify preview before an explicitly approved release.
+
+### Customer lifecycle and commercial desk
+
+- Added owner/MFA-only private quotation workflow with itemized pricing in integer minor units, server/database-calculated totals, validity dates, optimistic versions and controlled recorded decisions. Branded print/PDF view never becomes public.
+- Recorded acceptance marks the associated lead Won and enables transactional repeat-safe project onboarding; private projects are created without granting access, sending mail, creating invoices or accepting money.
+- Added quotation counts and commercial desk with real invoice amounts by currency and manually recorded status. Existing visitor workflows and portal gates are unchanged.
+- Added isolated migration, authorization/transition and conversion assertions, component checks, public-browser privacy regression checks, and operating/release guidance in CUSTOMER_LIFECYCLE.md. No hosted migration or payment activation.

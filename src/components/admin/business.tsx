@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/admin/auth";
 import { consultationStates, leadStates } from "@/lib/business/intake";
+import { LeadQuotations } from "./proposals";
 import { updateLead } from "@/lib/business/admin-actions";
 
 const appointmentDate=new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"});
@@ -48,6 +49,7 @@ export async function BusinessAdmin({module,id,query}:{module:"leads"|"quote-req
         <label>Internal note<textarea name="note" maxLength={4000} rows={4}/></label>
         <button className="button button-primary" type="submit">Save lead</button>
       </form>
+      <LeadQuotations contact={item} status={lead.data.status}/>
       <section className="section-block"><h2>Lead history</h2>{activity.data?.length?<ol>{activity.data.map(event=><li key={event.id} className="admin-card">
         <time dateTime={event.created_at}>{event.created_at.slice(0,10)}</time>
         {event.old_status!==event.new_status&&<p>{event.old_status} → {event.new_status}</p>}

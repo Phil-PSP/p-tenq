@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Editor } from "@/components/admin/editor";
 import { TrafficChart } from "@/components/admin/chart";
 import { BusinessAdmin } from "@/components/admin/business";
+import { CommercialDesk } from "@/components/admin/proposals";
 import { PortalAdmin } from "@/components/admin/portal";
 import {ExperienceAdmin,experienceAdminRoutes} from "@/components/admin/experience-settings";
 import { activateResume,addResume,approve,editImageMetadata,manageGithub,updateInbox,upload } from "@/lib/admin/actions";
@@ -20,7 +21,7 @@ import type { MediaRow } from "@/lib/supabase/types";
 const modules=["profile","homepage","projects","experience","education","leadership","skills","certifications","services","labs","journal",
   "gallery","workspace","now","resources","media","resume","messages","github","analytics","ai","translations","navigation","seo","settings","audit-logs",
   "philosophy","beyond-the-screen","achievements","roadmap","playground","business-card","presentation","project-architecture","project-changelog",
-  "leads","quote-requests","consultation-requests","solutions","industries","products","faq","clients",
+  "leads","quote-requests","consultation-requests","proposals","solutions","industries","products","faq","clients",
   ...experienceAdminRoutes] as const;
 const title=(value:string)=>value.split("-").map(word=>word[0].toUpperCase()+word.slice(1)).join(" ");
 type Query=Record<string,string|undefined>;
@@ -188,11 +189,13 @@ async function Audit({client}:{client:Client}){
 
 async function Overview({client,owner}:{client:Client;owner:boolean}){
   const today=new Date().toISOString().slice(0,10);
-  const [followUps,openLeads,activeProjects,tickets]=await Promise.all([
+  const [followUps,openLeads,activeProjects,tickets,awaitingDecision,awaitingOnboarding]=await Promise.all([
     client.from("leads").select("contact_id,status,follow_up",{count:"exact"}).lte("follow_up",today).not("status","in","(Won,Lost,Archived)").order("follow_up").limit(8),
     client.from("leads").select("contact_id",{count:"exact",head:true}).not("status","in","(Won,Lost,Archived)"),
     owner?client.from("client_projects").select("id",{count:"exact",head:true}).neq("stage","Completed"):null,
     owner?client.from("project_items").select("id,project_id,title,status",{count:"exact"}).eq("kind","support").in("status",["Open","In Progress"]).order("created_at",{ascending:false}).limit(8):null,
+    owner?client.from("business_proposals").select("id",{count:"exact",head:true}).eq("status","Sent"):null,
+    owner?client.from("business_proposals").select("id",{count:"exact",head:true}).eq("status","Accepted").is("project_id",null):null,
   ]);
   const [projects,posts,messages,media,leads,won,lost]=await Promise.all([client.from("content_entries").select("id",{count:"exact",head:true}).eq("kind","projects").eq("status","published"),
     client.from("content_entries").select("id",{count:"exact",head:true}).eq("kind","journal").eq("status","published"),
@@ -202,7 +205,7 @@ async function Overview({client,owner}:{client:Client;owner:boolean}){
     client.from("leads").select("contact_id",{count:"exact",head:true}).eq("status","Won"),
     client.from("leads").select("contact_id",{count:"exact",head:true}).eq("status","Lost")]);
   const cards=[["Published projects",projects.count,"projects"],["Published articles",posts.count,"journal"],["New enquiries",messages.count,"messages"],["Media awaiting approval",media.count,"media"]] as const;
-  return <><p>Manage enquiries, client delivery and published content in one place. All counts are from authorized database records.</p><div className="feature-grid"><Link className="feature" href="/admin/leads"><h3>{openLeads.count??"Unavailable"}</h3><p>Open leads</p></Link><Link className="feature" href="/admin/leads"><h3>{followUps.count??"Unavailable"}</h3><p>Follow-ups due (UTC)</p></Link>{owner&&<><Link className="feature" href="/admin/clients"><h3>{activeProjects?.count??"Unavailable"}</h3><p>Active client projects</p></Link><Link className="feature" href="/admin/clients"><h3>{tickets?.count??"Unavailable"}</h3><p>Open support tickets</p></Link></>}</div>
+  return <><p>Manage enquiries, client delivery and published content in one place. All counts are from authorized database records.</p><div className="feature-grid"><Link className="feature" href="/admin/leads"><h3>{openLeads.count??"Unavailable"}</h3><p>Open leads</p></Link><Link className="feature" href="/admin/leads"><h3>{followUps.count??"Unavailable"}</h3><p>Follow-ups due (UTC)</p></Link>{owner&&<><Link className="feature" href="/admin/clients"><h3>{activeProjects?.count??"Unavailable"}</h3><p>Active client projects</p></Link><Link className="feature" href="/admin/clients"><h3>{tickets?.count??"Unavailable"}</h3><p>Open support tickets</p></Link><Link className="feature" href="/admin/proposals?status=Sent"><h3>{awaitingDecision?.count??"Unavailable"}</h3><p>Quotations awaiting decision</p></Link><Link className="feature" href="/admin/proposals?status=Accepted"><h3>{awaitingOnboarding?.count??"Unavailable"}</h3><p>Accepted · awaiting onboarding</p></Link></>}</div>
     <section className="section-block"><h2>Action queue</h2><h3>Due lead follow-ups</h3>{followUps.error?<p>Follow-ups unavailable.</p>:!followUps.data?.length?<p>No due follow-ups.</p>:<ul>{followUps.data.map(lead=><li key={lead.contact_id}><Link href={"/admin/leads/"+lead.contact_id}>Review {lead.status.toLowerCase()} lead</Link> · <time dateTime={lead.follow_up??undefined}>{lead.follow_up}</time></li>)}</ul>}{owner&&<><h3>Support inbox</h3>{tickets?.error?<p>Support queue unavailable.</p>:!tickets?.data?.length?<p>No open tickets.</p>:<ul>{tickets.data.map(ticket=><li key={ticket.id}><Link href={"/admin/clients?project="+ticket.project_id}>{ticket.title}</Link> · {ticket.status}</li>)}</ul>}</>}</section>
     <div className="feature-grid">{cards.map(([label,count,path])=><Link className="feature" href={"/admin/"+path} key={path}><h3>{count??"Unavailable"}</h3><p>{label}</p></Link>)}</div>
     <h2 className="subhead">Business overview</h2><p>{leads.count??"Unavailable"} leads · {won.count??"Unavailable"} won · {lost.count??"Unavailable"} lost
@@ -228,16 +231,16 @@ export default async function CommandCentre({params,searchParams}:{params:Promis
   if(!isContent&&segments.length>(group==="leads"?2:1)) notFound();
   const client=session.client;
   const name=group?title(group):"Command Centre";
-  const priorities=["leads","quote-requests","consultation-requests","clients","messages","analytics","homepage","services","solutions","products","industries","resources","settings"];
+  const priorities=["leads","quote-requests","consultation-requests","proposals","clients","messages","analytics","homepage","services","solutions","products","industries","resources","settings"];
   const moduleLink=(module:string)=><Link key={module} href={"/admin/"+module} aria-current={module===group?"page":undefined}>{title(module)}</Link>;
   return <><nav className="admin-nav" aria-label="Administration modules"><Link href="/admin">Overview</Link>
-    {priorities.filter(module=>modules.some(item=>item===module)).map(moduleLink)}
+    {priorities.filter(module=>modules.some(item=>item===module)&&(module!=="proposals"||session.member.role==="owner")).map(moduleLink)}
     <details open={Boolean(group&&!priorities.includes(group))}><summary>All content and settings</summary><div className="admin-nav">{modules.filter(module=>!priorities.includes(module)).map(moduleLink)}</div></details>
     <form action={signOut}><Button variant="quiet" type="submit">Sign out</Button></form></nav>
     <h1>{name}</h1>
     {query.message&&<p className="notice" role="status">{query.message.slice(0,300)}</p>}
     {!group?<Overview client={client} owner={session.member.role==="owner"}/>:isContent?<ContentArea client={client} group={group as keyof typeof groups} route={segments} query={query}/>:
-      businessModule?<BusinessAdmin module={businessModule} id={segments[1]} query={query}/>:group==="clients"?<PortalAdmin query={query}/>:
+      businessModule?<BusinessAdmin module={businessModule} id={segments[1]} query={query}/>:group==="clients"?<PortalAdmin query={query}/>:group==="proposals"?<CommercialDesk status={query.status}/>:
       group==="media"?<Media client={client}/>:group==="resume"?<Resume client={client}/>:group==="messages"?<Inbox client={client} query={query}/>:
       group==="analytics"?<Metrics client={client} query={query}/>:group==="github"?<Github client={client}/>:group==="ai"?<AdminAi/>:
       experienceAdminRoutes.includes(group)?<ExperienceAdmin path={group}/>:<Audit client={client}/>}
