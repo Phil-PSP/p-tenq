@@ -7,7 +7,7 @@ const port=Number(process.env.P_TENQ_TEST_PORT??(production?3211:3210));
 const crossBrowser=process.env.P_TENQ_CROSS_BROWSER==="1";
 export default defineConfig({
   testDir:"./tests/e2e",fullyParallel:true,retries:process.env.CI?1:0,workers:2,
-  testMatch:production?"**/release.spec.ts":"**/*.spec.ts",
+  testMatch:production?["**/release.spec.ts","**/market.spec.ts"]:"**/*.spec.ts",
   testIgnore:production?[]:["**/release.spec.ts"],
   globalSetup:"./tests/fixtures/draft-brand.ts",
   timeout:crossBrowser?90000:30000,expect:{timeout:crossBrowser?12000:5000},

@@ -19,7 +19,9 @@ const directContact=Boolean(businessEmail||businessPhone||whatsappHref);
 const inherentlyPrivate=new Set(["/search","/privacy","/terms","/project-estimator","/open-source","/journey","/newsletter"]);
 
 export const indexableCollection=cache(async (path:string,locale:Locale)=>{
-  if(localDrafts||inherentlyPrivate.has(path)) return false;
+  if(localDrafts) return false;
+  if(["/products","/industries","/resources","/support","/project-estimator"].includes(path)) return locale==="en";
+  if(inherentlyPrivate.has(path)) return false;
   if(path==="/contact") return contactEnabled||directContact;
   if(path==="/consultation"||path==="/request-quote") return businessIntakeEnabled||directContact;
   if(path==="/faq"||path==="/labs"||(path==="/company/founder"&&approvedFounder(locale))) return true;
@@ -40,7 +42,7 @@ export async function indexedLocales(path:string,detail?:Pick<Entry,"kind"|"slug
 }
 
 const optionalNavigation=[
-  ["products","products"],["industries","industries"],["work","projects"],["founder","about"],["insights","journal"],
+  ["work","projects"],["founder","about"],["insights","journal"],
 ] as const;
 
 export const emptyBusinessLinks=cache(async (locale:Locale)=>{

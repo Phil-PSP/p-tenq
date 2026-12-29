@@ -12,6 +12,7 @@ import { learningArt } from "@/lib/content/learning-art";
 import { findEntry } from "@/lib/content/repository";
 import { courses, courseTopics } from "@/lib/courses";
 import { experienceSettings } from "@/lib/immersive/settings";
+import { AcademyPractice } from "@/components/academy-practice";
 import { LearningPathExplorer } from "@/components/learning-path-explorer";
 import "./courses.css";
 
@@ -87,6 +88,7 @@ export default async function CoursesPage({ params, searchParams }: Props) {
       </section>
 
       <LearningPathExplorer key={topic||"web"} locale={locale} initialTopic={topic||"web"}/>
+      <AcademyPractice/>
       <section id="course-catalog" aria-labelledby="course-catalog-title">
         <h2 id="course-catalog-title">{t.catalog}</h2>
         <p className="course-disclaimer">{{en:"These are third-party learning materials selected by P-TENQ, not accredited P-TENQ courses. The listed learning content is free to access; some providers require an account and may charge for optional exams, certificates or cloud usage. Check their terms before signing up.",fr:"Ces ressources sont proposées par des tiers et sélectionnées par P-TENQ, sans accréditation P-TENQ. Le contenu pédagogique est gratuit ; certains fournisseurs exigent un compte ou facturent les examens, certificats et services cloud facultatifs.",de:"Diese Lernmaterialien stammen von Drittanbietern und wurden von P-TENQ ausgewählt; sie sind keine akkreditierten P-TENQ-Kurse. Die Lerninhalte sind kostenlos; optionale Prüfungen, Zertifikate und Cloud-Dienste können kostenpflichtig sein oder ein Konto erfordern."}[locale]}</p>

@@ -112,9 +112,9 @@ function ServiceDesk(){
   </div>;
 }
 
-export function ProductExperience({locale}:{locale:Locale}){
+export function ProductExperience({locale,initialDemo="checkout"}:{locale:Locale;initialDemo?:"checkout"|"desk"}){
   const t=copy[locale];
-  const [active,setActive]=useState<"checkout"|"desk">("checkout");
+  const [active,setActive]=useState<"checkout"|"desk">(initialDemo);
   return <section className="site-width experience-lab" id="product-lab" aria-labelledby="experience-lab-heading">
     <div className="experience-editorial-head"><h2 id="experience-lab-heading">{t.labTitle}</h2><div><p>{t.labText}</p><p className="experience-note">{t.note}</p></div></div>
     <div className="experience-workbench" lang="en">

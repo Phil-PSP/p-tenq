@@ -212,3 +212,11 @@ The owner selected the sunset full-length portrait for the expanded founder stor
 - Separated the mobile catalogue from desktop mega-menu layout, using full-width native disclosure rows, one open category at a time, and the drawer's single scroll surface.
 - Kept the all-solutions and solution-finder links immediately accessible; category links close the drawer and navigate normally. The desktop mega-menu and all unrelated business modules are unchanged.
 - Added production browser regression coverage at 320px, 390px and 1024px for tap targets, overflow, category switching, navigation, collapse/reset and focus restoration.
+### Market-readiness development checkpoint
+
+- Expanded existing authenticated Command Centre and client dashboard using real authorized records, exact lead and ticket counts and bounded actionable lists; no new migrations or changes to private access policy.
+- Added public product demonstrations and an explicitly labelled public prototype, ten industry application guides, downloadable HTML company profile (printable to PDF), three original practical resource guides, support centre, and Academy knowledge checks.
+- Public planning estimator uses explicit person-day assumptions and optional user-entered rates. It does not call a model, create a binding price or submit an enquiry without the existing validated quote flow. This lightweight public estimator is available independently of the experimental estimator flag.
+- New English-only guide content uses English canonical metadata and explicit fallback notices on French/German routes; existing translated content and private/draft restrictions remain.
+- Weekly/on-demand public website health workflow records synthetic Chromium metrics and automated accessibility findings, with no user tracking or paid monitoring service. It consumes existing GitHub Actions minutes when enabled.
+- No domain registration, paid resource, private client activation, production database change or live payment integration. Review the new editorial content before publication; run GitHub browser checks and Netlify preview before an explicitly approved release.
