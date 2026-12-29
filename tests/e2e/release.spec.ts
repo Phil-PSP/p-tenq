@@ -407,3 +407,12 @@ test("mobile Solutions accordion stays readable and navigable at phone and table
     await expect(page.getByRole("button",{name:"Menu",exact:true})).toBeFocused();
   }
 });
+
+
+test("commercial desk and quotation print routes require administrator access",async({page})=>{
+  await page.goto("/admin/proposals");
+  await expect(page).toHaveURL(/\/admin\/login$/);
+  await page.goto("/admin/proposals/5924f402-22d7-41ae-a49b-a55e51653f73/print");
+  await expect(page).toHaveURL(/\/admin\/login$/);
+  await expect(page.locator(".quotation-document")).toHaveCount(0);
+});

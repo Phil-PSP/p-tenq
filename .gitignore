@@ -14,3 +14,4 @@ next-env.d.ts
 /private/draft-media/
 /private/editorial/
 /public/images/ptenq/
+/supabase/.temp/

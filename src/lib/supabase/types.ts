@@ -1,3 +1,4 @@
+import type { ProposalLine,ProposalState } from "../business/proposals";
 import type { EntryInput, Entry } from "../content/model";
 export type Json = string | number | boolean | null | { [key:string]:Json|undefined } | Json[];
 type Table<R,I=Partial<R>,U=Partial<I>> = {
@@ -25,6 +26,7 @@ export type LeadSummary={contact_id:string;reference:string;subject:string;full_
 export type ClientProject={id:string;organization_id:string;name:string;summary:string;stage:string;progress:number;created_at:string};
 export type ProjectItem={id:string;project_id:string;kind:string;title:string;body:string;status:string;due_date:string|null;
   amount:number|null;currency:string|null;author_id:string|null;created_at:string};
+export type BusinessProposal={id:string;reference:number;contact_id:string;title:string;scope:string;terms:string;currency:string;lines:ProposalLine[];total_minor:number;valid_until:string;status:ProposalState;version:number;sent_at:string|null;decided_at:string|null;project_id:string|null;created_at:string;updated_at:string};
 export type Database = {public:{
   Tables:{
     feature_flags:Table<{feature_key:string;enabled:boolean;updated_at:string}>,
@@ -42,6 +44,7 @@ export type Database = {public:{
     enquiry_attachments:Table<{contact_id:string;name:string;data:string}>,
     leads:Table<{contact_id:string;status:string;follow_up:string|null;version:number;updated_at:string}>,
     lead_activity:Table<{id:number;contact_id:string;actor:string|null;created_at:string;old_status:string|null;new_status:string|null;old_appointment:string|null;new_appointment:string|null;appointment_at:string|null;note:string|null}>,
+    business_proposals:Table<BusinessProposal>,
     organizations:Table<{id:string;name:string;created_at:string}>,
     organization_members:Table<{organization_id:string;user_id:string;invited_email:string;created_at:string}>,
     client_projects:Table<ClientProject>,
@@ -74,6 +77,10 @@ export type Database = {public:{
     manage_enterprise_lead:{Args:{target:string;expected:number;next_status:string;next_follow_up:string|null;internal_note:string;appointment?:string;appointment_time?:string};Returns:boolean};
     list_enterprise_leads:{Args:{request_kind:string;lead_status:string;term:string};Returns:LeadSummary[]};
     prune_archived_enterprise_leads:{Args:{retention_days:number};Returns:number};
+    save_proposal:{Args:{lead_id:string;target:string|null;expected:number|null;proposal_title:string;proposal_scope:string;proposal_terms:string;proposal_currency:string;proposal_lines:Json;expiry:string};Returns:string};
+    transition_proposal:{Args:{target:string;expected:number;next_state:string;evidence:string};Returns:boolean};
+    convert_proposal:{Args:{target:string;expected:number;organization:string|null;organization_name:string;project_name:string};Returns:string};
+    invoice_summary:{Args:Record<never,never>;Returns:{currency:string;status:string;record_count:number;total:string}[]};
     set_client_assignment:{Args:{target_project:string;customer:string;address:string;enabled:boolean};Returns:boolean};
     submit_client_note:{Args:{target_project:string;note_kind:string;note_title:string;note_body:string};Returns:string};
     reply_to_client_ticket:{Args:{target:string;message:string};Returns:string};
