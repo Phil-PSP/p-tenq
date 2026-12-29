@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { intakeCopy, type IntakeField } from "@/i18n/intake";
 import { localized, type Locale } from "@/i18n/paths";
+import { estimateEffort } from "@/lib/business/market";
 import { inquirySchema, maxSupportingBytes, type InquiryMode } from "@/lib/business/intake";
 
 const contact=["full_name","organization","email","phone","country"] as const;
@@ -133,11 +134,20 @@ export function BusinessEstimator({locale,enabled,services,industries}: {locale:
   const c=intakeCopy(locale);
   const [summary,setSummary]=useState("");
   const [send,setSend]=useState(false);
+  const [effort,setEffort]=useState<ReturnType<typeof estimateEffort>|null>(null);
+  const [rate,setRate]=useState("");
+  const [currency,setCurrency]=useState("GHS");
+  const [selectedService,setSelectedService]=useState("");
+  const copy={en:{range:"Illustrative effort (person-days)",disclaimer:"Planning assumptions only, not a quote or delivery schedule. Actual effort depends on discovery, testing and team availability. No hosting, third-party or tax costs are included.",rate:"Optional assumed daily rate (your own input)",cost:"Illustrative labour cost",currency:"Currency"},fr:{range:"Effort indicatif (jours-personne)",disclaimer:"Hypothèses uniquement, sans devis ni calendrier garanti. Hors hébergement, services tiers et taxes.",rate:"Tarif journalier hypothétique (facultatif)",cost:"Coût indicatif du travail",currency:"Devise"},de:{range:"Unverbindlicher Aufwand (Personentage)",disclaimer:"Nur Planungsannahmen, kein Angebot oder Liefertermin. Ohne Hosting, Drittanbieter und Steuern.",rate:"Optionaler eigener Tagessatz",cost:"Beispielhafte Arbeitskosten",currency:"Währung"}}[locale];
   function generate(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
     const fields=new FormData(event.currentTarget);
     setSummary((["service","complexity","scope","integrations","hosting","maintenance"] as const).map(key=>
-      [c.field(key),fields.getAll(key).filter(Boolean).join(", ")].filter(Boolean).join(" – ")).join("\n").slice(0,1400));
+      [c.field(key),fields.getAll(key).filter(Boolean).map(item=>typeof item==="string"&&["simple","medium","hard","yes","undecided"].includes(item)?c.text(item as "simple"|"medium"|"hard"|"yes"|"undecided"):item).join(", ")].filter(Boolean).join(" – ")).join("\n").slice(0,1400));
+    const complexity=fields.get("complexity");
+    const level=complexity==="hard"||complexity==="medium"?complexity:"simple";
+    setEffort(estimateEffort(level,fields.get("integrations")==="yes",fields.get("hosting")==="yes",fields.get("maintenance")==="yes"));
+    setSelectedService(String(fields.get("service")??""));
     setSend(false);
   }
   return <>
@@ -145,16 +155,17 @@ export function BusinessEstimator({locale,enabled,services,industries}: {locale:
       <fieldset><legend>{c.field("scope")}</legend>
         <label>{c.field("service")}<select name="service" required><option value="">{c.text("choose")}</option>
           {[...services,c.text("other")].map(value=><option key={value}>{value}</option>)}</select></label>
-        <label>{c.field("complexity")}<select name="complexity">{(["simple","medium","hard"] as const).map(key=><option key={key}>{c.text(key)}</option>)}</select></label>
+        <label>{c.field("complexity")}<select name="complexity">{(["simple","medium","hard"] as const).map(key=><option key={key} value={key}>{c.text(key)}</option>)}</select></label>
         <label>{c.field("scope")}<textarea name="scope" maxLength={700} rows={3}/></label>
         {(["integrations","hosting","maintenance"] as const).map(key=><label key={key}>{c.field(key)}
-          <select name={key}><option>{c.text("undecided")}</option><option>{c.text("yes")}</option></select></label>)}
+          <select name={key}><option value="undecided">{c.text("undecided")}</option><option value="yes">{c.text("yes")}</option></select></label>)}
       </fieldset>
       <button className="business-button business-primary" type="submit">{c.text("prepare")}</button>
     </form>
+    {effort&&<section className="section-block" aria-live="polite"><h3>{copy.range}: {effort.low}–{effort.high}</h3><p>{copy.disclaimer}</p><div className="form-row"><label>{copy.rate}<input type="number" min="0" max="1000000" step="0.01" value={rate} onChange={event=>setRate(event.target.value)}/></label><label>{copy.currency}<select value={currency} onChange={event=>setCurrency(event.target.value)}>{["GHS","USD","EUR","GBP"].map(item=><option key={item}>{item}</option>)}</select></label></div>{rate!==""&&Number(rate)>=0&&Number(rate)<=1000000&&<p><strong>{copy.cost}: {new Intl.NumberFormat(locale,{style:"currency",currency}).format(effort.low*Number(rate))} – {new Intl.NumberFormat(locale,{style:"currency",currency}).format(effort.high*Number(rate))}</strong></p>}</section>}
     {summary&&<div className="notice section-block" role="status"><p style={{whiteSpace:"pre-wrap"}}>{summary}</p>
       {!send&&<button className="business-button business-secondary" type="button" onClick={()=>setSend(true)}>{c.text("manual")}</button>}
     </div>}
-    {send&&<BusinessRequestForm locale={locale} enabled={enabled} mode="quote" services={services} industries={industries} initialScope={summary}/>}
+    {send&&<BusinessRequestForm locale={locale} enabled={enabled} mode="quote" services={services} industries={industries} initialScope={summary} initialFields={{service:selectedService}}/>}
   </>;
 }

@@ -20,6 +20,7 @@ const navigation = [
 ] as const satisfies ReadonlyArray<readonly [BusinessKey,readonly BusinessKey[]]>;
 type CustomLink = {title:string; href:string;description?:string};
 type SolutionCategoryLink = {title:string;id:string;icon:string;items:CustomLink[]};
+const marketLinks={en:[["Project estimator","/project-estimator"],["Resource centre","/resources"],["Support centre","/support"]],fr:[["Estimateur de projet","/project-estimator"],["Ressources","/resources"],["Assistance","/support"]],de:[["Projektschätzung","/project-estimator"],["Ressourcen","/resources"],["Support","/support"]]} as const;
 const solutionIcons:Record<string,typeof Building2>={Building2,BrainCircuit,ShoppingCart,Users,Truck,ShieldCheck};
 const solutionsMenuCopy={en:{heading:"Explore Business Solutions",description:"Technology engineered around the challenges modern organizations face.",all:"View All Solutions",footer:"Not sure where to start?",finder:"Find My Solution"},fr:{heading:"Découvrir les solutions métier",description:"Des technologies conçues pour les défis des organisations modernes.",all:"Voir toutes les solutions",footer:"Vous ne savez pas par où commencer ?",finder:"Trouver ma solution"},de:{heading:"Businesslösungen entdecken",description:"Technologie für die Herausforderungen moderner Organisationen.",all:"Alle Lösungen ansehen",footer:"Sie wissen nicht, wo Sie anfangen sollen?",finder:"Lösung finden"}} as const;
 
@@ -37,7 +38,7 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
   const searchTrigger=useRef<HTMLButtonElement>(null);
   const toggle=useRef<HTMLButtonElement>(null);
   const {setTheme}=useTheme();
-  const publicPages=[{title:c.home,href:"/"},...Object.entries(businessPaths).filter(([key])=>!hidden.includes(key as BusinessKey)&&key!=="estimator").map(([key,href])=>({title:c.labels[key as BusinessKey],href})),{title:learningTitle[locale],href:"/courses"},...solutions.flatMap(category=>category.items),...custom,...immersive];
+  const publicPages=[{title:c.home,href:"/"},...Object.entries(businessPaths).filter(([key])=>!hidden.includes(key as BusinessKey)&&key!=="estimator").map(([key,href])=>({title:c.labels[key as BusinessKey],href})),{title:learningTitle[locale],href:"/courses"},...marketLinks[locale].map(([title,href])=>({title,href})),...solutions.flatMap(category=>category.items),...custom,...immersive];
   const active = (path:string) => path==="/" ? current==="/" : current===path || current.startsWith(path+"/");
   const dismiss = () => {dialog.current?.close();setDrawer(false);};
   const openSearch=()=>{searchDialog.current?.showModal();setPalette(true);searchDialog.current?.querySelector<HTMLInputElement>("input")?.focus();};
@@ -127,6 +128,7 @@ export function Navigation({locale,custom,immersive,solutions,hidden=[],draftArt
         <div className="dropdown">
           {children.map(child=><Link prefetch={false} onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}
             key={child} href={localized(locale,businessPaths[child])} aria-current={current===businessPaths[child]?"page":undefined}>{c.labels[child]}</Link>)}
+          {key==="company"&&marketLinks[locale].map(([title,path])=><Link key={path} prefetch={false} href={localized(locale,path)} onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}>{title}</Link>)}
           {key==="company"&&<Link prefetch={false} href={localized(locale,"/courses")} aria-current={active("/courses")?"page":undefined}
             onClick={event=>{event.currentTarget.closest("details")?.removeAttribute("open");if(mobile)dismiss();}}>{learningTitle[locale]}</Link>}
         </div>

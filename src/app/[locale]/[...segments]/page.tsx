@@ -48,6 +48,8 @@ import { builtInServiceBySlug, servicesPageContent } from "@/lib/business/servic
 import { solutionBySlug } from "@/lib/business/solutions-content";
 import { SolutionsOverview, SolutionDetail } from "@/components/solutions/solutions-page";
 import "../../immersive-features.css";
+import { marketPage, marketPages } from "@/lib/business/market";
+import { MarketCentre } from "@/components/market-centre";
 
 type Params={locale:Locale;segments:string[]};
 type Queries=Record<string,string|string[]|undefined>;
@@ -64,6 +66,8 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   if(!locales.includes(locale)) notFound();
   const [section,slug]=segments;
   const path="/"+segments.join("/");
+  const market=marketPage(path);
+  if(market) return {title:market.title,description:market.summary,alternates:{canonical:localized("en",path)},robots:localDrafts||locale!=="en"?{index:false,follow:!localDrafts}:undefined,openGraph:{title:market.title,description:market.summary,url:localized("en",path),siteName:"P-TENQ",type:"website"}};
   const mapped=sectionPatch(section);
   const c=businessCopy(locale);
   const company=section==="company"&&slug&&Object.hasOwn(companyPages,slug)?companyPages[slug as keyof typeof companyPages]:null;
@@ -211,7 +215,9 @@ async function SectionContent({section,locale,query}:{section:Section;locale:Loc
         return {path:"/"+key,title,description};
       }),
     ];
-    const matching=search?navigation.filter(page=>[page.title,page.description].join(" ").toLocaleLowerCase(locale).includes(search.toLocaleLowerCase(locale))):[];
+    const marketNavigation=marketPages.map(item=>({path:item.path,title:item.title,description:item.summary}));
+    const combined=[...marketNavigation,...navigation.filter(item=>!marketNavigation.some(page=>page.path===item.path))];
+    const matching=search?combined.filter(page=>[page.title,page.description].join(" ").toLocaleLowerCase(locale).includes(search.toLocaleLowerCase(locale))):[];
     return <><form method="get" className="toolbar"><label>{t.search}<input type="search" name="q" maxLength={120} placeholder={t.searchPlaceholder} defaultValue={search}/></label>
       <div style={{alignSelf:"end"}}><Button variant="primary" type="submit">{t.search}</Button></div></form>
       {!!search&&<p role="status" className="notice">{results.length+matching.length} results</p>}
@@ -349,6 +355,8 @@ export default async function Page({params,searchParams}:Props){
     return <ExperiencePage route={route} slug={sub} locale={locale} query={query} draftArtwork={localDrafts}/>;
   }
   if(segments.length>2) notFound();
+  const marketPath="/"+segments.join("/");
+  if(marketPage(marketPath)) return <MarketCentre path={marketPath} locale={locale}/>;
   if(isCatalogKind(section)){
     if(section==="solutions"&&!slug){
       let projects:Entry[]=[];

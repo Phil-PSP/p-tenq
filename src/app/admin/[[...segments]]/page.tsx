@@ -186,7 +186,14 @@ async function Audit({client}:{client:Client}){
       <p>{entry.created_at} · {entry.record_id} · {entry.actor??"Service operation"}</p></li>)}</ul>;
 }
 
-async function Overview({client}:{client:Client}){
+async function Overview({client,owner}:{client:Client;owner:boolean}){
+  const today=new Date().toISOString().slice(0,10);
+  const [followUps,openLeads,activeProjects,tickets]=await Promise.all([
+    client.from("leads").select("contact_id,status,follow_up",{count:"exact"}).lte("follow_up",today).not("status","in","(Won,Lost,Archived)").order("follow_up").limit(8),
+    client.from("leads").select("contact_id",{count:"exact",head:true}).not("status","in","(Won,Lost,Archived)"),
+    owner?client.from("client_projects").select("id",{count:"exact",head:true}).neq("stage","Completed"):null,
+    owner?client.from("project_items").select("id,project_id,title,status",{count:"exact"}).eq("kind","support").in("status",["Open","In Progress"]).order("created_at",{ascending:false}).limit(8):null,
+  ]);
   const [projects,posts,messages,media,leads,won,lost]=await Promise.all([client.from("content_entries").select("id",{count:"exact",head:true}).eq("kind","projects").eq("status","published"),
     client.from("content_entries").select("id",{count:"exact",head:true}).eq("kind","journal").eq("status","published"),
     client.from("contact_messages").select("id",{count:"exact",head:true}).eq("enquiry_status","New"),
@@ -195,7 +202,9 @@ async function Overview({client}:{client:Client}){
     client.from("leads").select("contact_id",{count:"exact",head:true}).eq("status","Won"),
     client.from("leads").select("contact_id",{count:"exact",head:true}).eq("status","Lost")]);
   const cards=[["Published projects",projects.count,"projects"],["Published articles",posts.count,"journal"],["New enquiries",messages.count,"messages"],["Media awaiting approval",media.count,"media"]] as const;
-  return <><div className="feature-grid">{cards.map(([label,count,path])=><Link className="feature" href={"/admin/"+path} key={path}><h3>{count??"Unavailable"}</h3><p>{label}</p></Link>)}</div>
+  return <><p>Manage enquiries, client delivery and published content in one place. All counts are from authorized database records.</p><div className="feature-grid"><Link className="feature" href="/admin/leads"><h3>{openLeads.count??"Unavailable"}</h3><p>Open leads</p></Link><Link className="feature" href="/admin/leads"><h3>{followUps.count??"Unavailable"}</h3><p>Follow-ups due (UTC)</p></Link>{owner&&<><Link className="feature" href="/admin/clients"><h3>{activeProjects?.count??"Unavailable"}</h3><p>Active client projects</p></Link><Link className="feature" href="/admin/clients"><h3>{tickets?.count??"Unavailable"}</h3><p>Open support tickets</p></Link></>}</div>
+    <section className="section-block"><h2>Action queue</h2><h3>Due lead follow-ups</h3>{followUps.error?<p>Follow-ups unavailable.</p>:!followUps.data?.length?<p>No due follow-ups.</p>:<ul>{followUps.data.map(lead=><li key={lead.contact_id}><Link href={"/admin/leads/"+lead.contact_id}>Review {lead.status.toLowerCase()} lead</Link> · <time dateTime={lead.follow_up??undefined}>{lead.follow_up}</time></li>)}</ul>}{owner&&<><h3>Support inbox</h3>{tickets?.error?<p>Support queue unavailable.</p>:!tickets?.data?.length?<p>No open tickets.</p>:<ul>{tickets.data.map(ticket=><li key={ticket.id}><Link href={"/admin/clients?project="+ticket.project_id}>{ticket.title}</Link> · {ticket.status}</li>)}</ul>}</>}</section>
+    <div className="feature-grid">{cards.map(([label,count,path])=><Link className="feature" href={"/admin/"+path} key={path}><h3>{count??"Unavailable"}</h3><p>{label}</p></Link>)}</div>
     <h2 className="subhead">Business overview</h2><p>{leads.count??"Unavailable"} leads · {won.count??"Unavailable"} won · {lost.count??"Unavailable"} lost
       {won.count!==null&&lost.count!==null&&won.count+lost.count>0&&" · "+Intl.NumberFormat("en",{style:"percent",maximumFractionDigits:1}).format(won.count/(won.count+lost.count))+" win rate"}</p>
     <h2 className="subhead">Integrations</h2><p>Contact {contactEnabled?"configured":"unconfigured"} · Optional analytics {analyticsEnabled?"enabled":"disabled"} · AI {aiConfig()?"configured":"disabled"}</p>
@@ -219,12 +228,15 @@ export default async function CommandCentre({params,searchParams}:{params:Promis
   if(!isContent&&segments.length>(group==="leads"?2:1)) notFound();
   const client=session.client;
   const name=group?title(group):"Command Centre";
+  const priorities=["leads","quote-requests","consultation-requests","clients","messages","analytics","homepage","services","solutions","products","industries","resources","settings"];
+  const moduleLink=(module:string)=><Link key={module} href={"/admin/"+module} aria-current={module===group?"page":undefined}>{title(module)}</Link>;
   return <><nav className="admin-nav" aria-label="Administration modules"><Link href="/admin">Overview</Link>
-    {modules.map(module=><Link key={module} href={"/admin/"+module} aria-current={module===group?"page":undefined}>{title(module)}</Link>)}
+    {priorities.filter(module=>modules.some(item=>item===module)).map(moduleLink)}
+    <details open={Boolean(group&&!priorities.includes(group))}><summary>All content and settings</summary><div className="admin-nav">{modules.filter(module=>!priorities.includes(module)).map(moduleLink)}</div></details>
     <form action={signOut}><Button variant="quiet" type="submit">Sign out</Button></form></nav>
     <h1>{name}</h1>
     {query.message&&<p className="notice" role="status">{query.message.slice(0,300)}</p>}
-    {!group?<Overview client={client}/>:isContent?<ContentArea client={client} group={group as keyof typeof groups} route={segments} query={query}/>:
+    {!group?<Overview client={client} owner={session.member.role==="owner"}/>:isContent?<ContentArea client={client} group={group as keyof typeof groups} route={segments} query={query}/>:
       businessModule?<BusinessAdmin module={businessModule} id={segments[1]} query={query}/>:group==="clients"?<PortalAdmin query={query}/>:
       group==="media"?<Media client={client}/>:group==="resume"?<Resume client={client}/>:group==="messages"?<Inbox client={client} query={query}/>:
       group==="analytics"?<Metrics client={client} query={query}/>:group==="github"?<Github client={client}/>:group==="ai"?<AdminAi/>:

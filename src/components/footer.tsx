@@ -19,6 +19,9 @@ export async function Footer({locale,hidden=[],draftArtwork=false,approvedArtwor
     <div className="business-footer-links">{(["services","solutions","products","industries","work","company","founder","insights","contact","faq"] as const).filter(key=>!hidden.includes(key)).map(key=>
       <Link key={key} href={localized(locale,businessPaths[key])} prefetch={false}>{c.labels[key]}</Link>)}
       <Link href={localized(locale,"/courses")} prefetch={false}>{learningTitle[locale]}</Link>
+      <Link href={localized(locale,"/project-estimator")}>{{en:"Project estimator",fr:"Estimateur de projet",de:"Projektschätzung"}[locale]}</Link>
+      <Link href={localized(locale,"/resources")}>{{en:"Resources",fr:"Ressources",de:"Ressourcen"}[locale]}</Link>
+      <Link href={localized(locale,"/support")}>{{en:"Support centre",fr:"Assistance",de:"Support"}[locale]}</Link>
       {businessEmail&&<a href={"mailto:"+businessEmail}>{businessEmail}</a>}
       {businessPhone&&<a href={"tel:"+businessPhone}>{businessPhone}</a>}
       {whatsappHref&&<a href={whatsappHref}>WhatsApp</a>}

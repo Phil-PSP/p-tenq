@@ -11,6 +11,7 @@ import { catalogKinds } from "@/lib/business/catalog";
 import { catalogEntries } from "@/lib/business/public";
 import { indexableCollection } from "@/lib/content/discovery";
 import { builtInServices } from "@/lib/business/services-content";
+import { marketPages } from "@/lib/business/market";
 import { solutions } from "@/lib/business/solutions-content";
 
 export const revalidate=120;
@@ -41,5 +42,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
         lastModified:item.entry.updated_at??item.entry.published_at??undefined});
     }
   }
-  return output;
+  for(const item of marketPages) output.push({url:siteUrl+localized("en",item.path)});
+  const builtIn=new Set(marketPages.map(item=>item.path));
+  return [...new Map(output.filter(item=>!builtIn.has(new URL(item.url).pathname.replace(/^\/(fr|de)(?=\/|$)/,""))||!/^\/(fr|de)(?=\/|$)/.test(new URL(item.url).pathname)).map(item=>[item.url,item])).values()];
 }
